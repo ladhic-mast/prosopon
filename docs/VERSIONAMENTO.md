@@ -112,8 +112,9 @@ Isso só funciona depois da seção 4, e arquiva apenas o código, não o dump d
    `dicionario-de-campos.md`.
 
 2. Dump de dados, **sem as tabelas com usuários e senhas**. Conferido em 01/12/2026: `p_ge_usuario` e
-   `usuario` têm coluna `senha`, e `p_ge_audit` (trilha de auditoria) guarda 1 registro de alteração
-   de senha com valor em texto. As três ficam de fora:
+   `usuario` têm coluna `senha` e ficam de fora. A trilha de auditoria `p_ge_audit` não guarda senha
+   (o único registro de alteração de senha, id 46988, tem o valor mascarado com 8 asteriscos), mas
+   registra os nomes de login de quem editou; por isso também fica de fora, a critério do MAST:
 
    ```bash
    sudo mysqldump --defaults-file=/etc/mysql/debian.cnf --single-transaction \
