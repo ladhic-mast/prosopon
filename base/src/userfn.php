@@ -56,7 +56,7 @@ function Database_Connecting(&$info)
     	$info["db"] = "prosoponf"; 
     	} 
     elseif ($_SERVER["SERVER_NAME"]=="prosopon.mast.br") { // MAST
-    	$info["host"] = "prosopon.mast.br"; 
+    	$info["host"] = "127.0.0.1"; 
     	$info["user"] = "prosopon"; 
     	$info["pass"] = $seg["db.prosopon.mast.br.pass"]; 
     	$info["db"] = "prosoponf";

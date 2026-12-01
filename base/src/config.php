@@ -238,7 +238,7 @@ $CONFIG = [
      * first before calculating hash. Otherwise, existing users will not be able
      * to login. Hashed password is irreversible, it will be reset during password recovery.
      */
-    "ENCRYPTED_PASSWORD" => false, // Use encrypted password
+    "ENCRYPTED_PASSWORD" => true, // Use encrypted password
     "CASE_SENSITIVE_PASSWORD" => false, // Case-sensitive password
 
     // Session timeout time
@@ -308,7 +308,7 @@ $CONFIG = [
     "ALLOW_LOGIN_BY_URL" => false, // Allow login by URL
     "ALLOW_LOGIN_BY_SESSION" => false, // Allow login by session variables
     "PHPASS_ITERATION_COUNT_LOG2" => [10, 8], // For PasswordHash
-    "PASSWORD_HASH" => false, // Use PHP password hashing functions
+    "PASSWORD_HASH" => true, // Use PHP password hashing functions
     "USE_MODAL_LOGIN" => false, // Use modal login
     "USE_MODAL_REGISTER" => false, // Use modal register
     "USE_MODAL_CHANGE_PASSWORD" => true, // Use modal change password
