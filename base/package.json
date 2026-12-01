@@ -1,0 +1,11 @@
+{
+    "name": "prosopon-f-new",
+    "version": "18.12.6",
+    "description": "prosopon f new",
+    "license": "SEE LICENSE IN LICENSE.md",
+    "private": true,
+    "dependencies": {},
+    "engines": {
+        "node": ">=16"
+    }
+}

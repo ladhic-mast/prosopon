@@ -1,0 +1,13 @@
+base/src/segredos.php
+base/src/config.developmentx.php
+base/src/userfnold.php
+base/files/
+base/vendor/
+base/node_modules/
+base/upload/
+.abacusai/
+*.bak
+*.save
+*.log
+*.sql.gz
+senhas_encontradas_expostas.txt

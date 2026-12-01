@@ -1,0 +1,2909 @@
+<?xml version="1.0"?>
+<ew-language version="18.12.0" id="pt-BR" name="Portuguese-prosopon" desc="Portuguese" author="e.World Technology Limited" date="2023/1/12">
+  <!--
+	Portuguse dummy
+    IMPORTANT NOTES:
+    1. Language ID must be RFC 4646 language tags (which use hyphen, not underscore), e.g. en-US, fr-CA, fr-FR,
+    2. Requires PHP Internationalization extension (Intl), see https://www.php.net/manual/en/book.intl.php,
+    3. Locale files are NOT used unless you save customized settings of a locale in the project.
+-->
+  <global>
+    <phrase id="2fadisabled" value="Autenticação de dois fatores desativada" client="1" />
+    <!-- v2022 -->
+    <phrase id="2faenabled" value="Autenticação de dois fatores ativada" client="1" />
+    <!-- v2022 -->
+    <phrase id="2faresetfailed" value="Falha ao desativar a Autenticação de dois fatores" client="1" />
+    <!-- v2022 -->
+    <phrase id="2faverificationfailed" value="Falha na autenticação da Autenticação de dois fatores" client="1" />
+    <!-- v2022 -->
+    <phrase id="accept" value="Aceitar" />
+    <!-- v2019 -->
+    <phrase id="actiondeleted" value="Excluído" />
+    <phrase id="actioninserted" value="Inserido" />
+    <phrase id="actioninsertedgridadd" value="Inserido (Grid-Add)" />
+    <phrase id="actionupdated" value="Atualizado" />
+    <phrase id="actionupdatedgridedit" value="Atualizado (Grid-Edit)" />
+    <phrase id="actionupdatedmultiupdate" value="Atualizado (Multi-Update)" />
+    <phrase id="activateaccount" value="Sua conta está atualizada" />
+    <phrase id="activatefailed" value="Ativação falhou" />
+    <phrase id="add" value="Adicionar" />
+    <phrase id="addblankrow" value="Adicionar linha em branco" class="fas fa-plus ew-icon" />
+    <!-- v2019 -->
+    <phrase id="addbtn" value="Adicionar" client="1" />
+    <!-- v2018 -->
+    <phrase id="addlink" value="Adicionar" class="fas fa-plus ew-icon" />
+    <!-- v2019 -->
+    <phrase id="addmasterdetaillink" value="Adicionar Master/Detail" class="icon-md-add ew-icon" />
+    <!-- v11 -->
+    <phrase id="addsuccess" value="Adicionado com sucesso" />
+    <phrase id="advancedsearch" value="Pesquisa avançada" />
+    <!-- v11 -->
+    <!-- <phrase id="advancedsearchbtn" value="Pesquisa avançada" class="icon-advanced-search ew-icon" /> -->
+    <phrase id="advancedsearchbtn" value="Pesquisa avançada" />
+    <!-- v11 -->
+    <phrase id="aggregatecolon" value=": " />
+    <!-- v2020 -->
+    <phrase id="aggregateequal" value="=" />
+    <!-- v2020 -->
+    <phrase id="allrecords" value="Todos" />
+    <phrase id="allword" value="Todas as palavras" />
+    <phrase id="anyword" value="Qualquer palavra" />
+    <phrase id="apititle" value="REST API" />
+    <!-- v2021 -->
+    <phrase id="audittrailautologin" value="Login automático" />
+    <phrase id="audittrailfailedattempt" value="Tentativa com falha: %n" />
+    <phrase id="audittrailuserloggedin" value="Usuario já está logado" />
+    <phrase id="audittrailpasswordexpired" value="Senha expirada" />
+    <phrase id="audittraillogin" value="Entrar (login)" />
+    <phrase id="audittraillogout" value="Sair (logout)" />
+    <phrase id="autologinfailed" value="Login automático falhou" />
+    <!-- v2018 -->
+    <phrase id="average" value="Média" />
+    <phrase id="backtolist" value="Voltar para a lista" />
+    <phrase id="backtologin" value="Voltar a página de login" />
+    <phrase id="backtomasterrecordpage" value="Voltar a tabela principal (master table)" />
+    <phrase id="backupcodes" value="Backup de código (2FA)" client="1" />
+    <!-- v2022 -->
+    <phrase id="backupcodesmsg" value="Salve seus códigos de backup em algum lugar seguro, mas acessível. Você só pode usar cada código de backup uma vez." client="1" />
+    <!-- v2022 -->
+    <phrase id="batchdeletebegin" value="*** Apagar em lote iniciando ***" />
+    <phrase id="batchdeleterollback" value="***  Exclusão reversa de lote (rollback) ***" />
+    <phrase id="batchdeletesuccess" value="*** Apagar em lote bem suceddido ***" />
+    <phrase id="batchinsertbegin" value="*** Inserir em lote iniciando ***" />
+    <phrase id="batchinsertrollback" value="*** Reversão de insercao de lote (rollback) ***" />
+    <phrase id="batchinsertsuccess" value="*** Inserir em lote bem sucedido ***" />
+    <phrase id="batchupdatebegin" value="*** Atualização de lote iniciando ***" />
+    <phrase id="batchupdaterollback" value="*** Reversão de atualização em lote(rollback) ***" />
+    <phrase id="batchupdatesuccess" value="*** Atualização em lote bem-sucedida ***" />
+    <phrase id="blankoptiontext" value="&amp;nbsp;" />
+    <!-- v2022 -->
+    <phrase id="booleanno" value="Não" />
+    <!-- v2020 -->
+    <phrase id="booleanyes" value="Sim" />
+    <!-- v2020 -->
+    <phrase id="buttonactions" value="Ações" class="fas fa-bars ew-icon" />
+    <!-- v2022 -->
+    <phrase id="buttonaddedit" value="Adicionar / Editar" class="icon-addedit ew-icon" />
+    <!-- v11 -->
+    <phrase id="buttondetails" value="Mestre / Detalhes" class="icon-master-detail ew-icon" />
+    <!-- v11 -->
+    <phrase id="buttonexport" value="Exportar" class="fas fa-download ew-icon" />
+    <!-- v2019 -->
+    <phrase id="buttonimport" value="Importar" class="fas fa-upload ew-icon" />
+    <!-- v2019 -->
+    <phrase id="buttonlistoptions" value="Opções" class="fas fa-bars ew-icon" />
+    <!-- v2022 -->
+    <phrase id="buttonlistoptionscard" value="Opções" class="fas fa-ellipsis-v ew-icon" />
+    <!-- v2022 -->
+    <phrase id="buttonsearch" value="Pesquisar" class="icon-search ew-icon" />
+    <!-- v11 -->
+    <phrase id="cancelbtn" value="Cancelar" client="1" />
+    <!-- v2017 -->
+    <phrase id="cancellink" value="Cancelar" class="fas fa-times ew-icon" />
+    <!-- v2019 -->
+    <phrase id="changepassword" value="Alterar senha" client="1" />
+    <!-- v2020 -->
+    <phrase id="changepasswordmessage" value="Alterar senha" />
+    <!-- v2019 -->
+    <phrase id="changepasswordpage" value="Alterar senha" />
+    <phrase id="changepasswordbtn" value="Alterar" />
+    <phrase id="chartexporterrmsg1" value="Impossível obter %t imagem de %e." />
+    <!-- v2021 -->
+    <phrase id="chartexporterrmsg2" value="Está faltando o nome do arquivo." />
+    <!-- v2021 -->
+    <phrase id="chartexporterrmsg3" value="A pasta de upload não existe." />
+    <!-- v2021 -->
+    <phrase id="chartexporterrmsg4" value="A pasta de upload não é gravável." />
+    <!-- v2021 -->
+    <phrase id="chartorder" value="Ordenar por" />
+    <!-- v2020 -->
+    <phrase id="chartorderxasc" value="Rótulos Ascendentes" />
+    <!-- v2020 -->
+    <phrase id="chartorderxdesc" value="Rótulos Descendentes" />
+    <!-- v2020 -->
+    <phrase id="chartorderyasc" value="Valores Ascendentes" />
+    <!-- v2020 -->
+    <phrase id="chartorderydesc" value="Valores Descendentes" />
+    <!-- v2020 -->
+    <phrase id="choosefilebtn" value="Escolher..." />
+    <!-- v11 -->
+    <phrase id="choosefile" value="Elimine o arquivo ou clique para efetuar o upload" />
+    <!-- v2022 -->
+    <phrase id="choosefiles" value="Elimine os arquivos ou clique para efetuar o upload" />
+    <!-- v2022 -->
+    <phrase id="clear" value="Limpar" />
+    <!-- v2022 -->
+    <phrase id="clickrecaptcha" value="Por favor, clique em reCAPTCHA" client="1" />
+    <!-- v12 -->
+    <phrase id="clicktodrilldown" value="Clique para detalhar" />
+    <!-- v2020 -->
+    <phrase id="closeaccountbtn" value="Apague os dados e feche a minha conta" />
+    <!-- v2019 -->
+    <phrase id="closebtn" value="Fechar" client="1" />
+    <!-- v2017 -->
+    <phrase id="columns" value="Colunas" class="fas fa-columns ew-icon" />
+    <!-- v2022 -->
+    <phrase id="confirm" value="Confirmar" />
+    <phrase id="confirmbtn" value="Confirmar" client="1" />
+    <!-- v2017 -->
+    <phrase id="confirmcancel" value="Deseja cancelar?" client="1" />
+    <!-- v12 -->
+    <phrase id="confirmpassword" value="Confirmar a senha" client="1" />
+    <!-- v2021 -->
+    <phrase id="conflictcancellink" value="Cancelar" />
+    <phrase id="cookieconsenttitle" value="Cookies" client="1" />
+    <!-- v2021 -->
+    <phrase id="cookieconsentsummary" value="Espaço dedicado para o resumo da política de cookies" client="1" />
+    <!-- v2021 -->
+    <phrase id="copy" value="Copiar" />
+    <phrase id="copylink" value="Copiar link" class="icon-copy ew-icon" />
+    <!-- v11 -->
+    <phrase id="copytoclipboard" value="Copiado para área de transferência" client="1" />
+    <!-- v2022 -->
+    <phrase id="copiedtoclipboard" value="Copiado para área de transferência" client="1" />
+    <!-- v2022 -->
+    <phrase id="count" value="Conta" />
+    <phrase id="countselected" value="%s selecionada" client="1" />
+    <!-- v12 -->
+    <phrase id="ctbsumhead" value="Resumo" />
+    <!-- v2020 -->
+    <phrase id="currentfilters" value="Filtro atual:" />
+    <!-- v2020 -->
+    <phrase id="currentpassword" value="Senha atual: " client="1" />
+    <!-- v12 -->
+    <phrase id="customactioncompleted" value="'%s' completo" />
+    <phrase id="customactioncancelled" value="'%s' cancelado" />
+    <phrase id="customactionfailed" value="'%s' falhou" />
+    <!-- v12 -->
+    <phrase id="customactionnotallowed" value="'%s' não permitido" />
+    <!-- v12 -->
+    <phrase id="customview" value="Visualização personalizada" />
+    <phrase id="danger" value="Erro" client="1" />
+    <!-- v2020 -->
+    <phrase id="debug" value="Debug" />
+    <!-- v2021 -->
+    <phrase id="delete" value="Delete" />
+    <phrase id="deletebtn" value="Delete" />
+    <phrase id="deletecancelled" value="Delete cancelado" />
+    <phrase id="deleteconfirmmsg" value="Tem certeza que quer deletar?" client="1" />
+    <phrase id="deletefilter" value="Delete filtro" />
+    <!-- v12 -->
+    <phrase id="deletefilterconfirm" value="Deletar filtro %s?" client="1" />
+    <!-- v12 -->
+    <phrase id="deletelink" value="Delete" class="fas fa-trash ew-icon" />
+    <!-- v2019 -->
+    <phrase id="deleteselectedlink" value="Deletar registros selecionados" class="fas fa-trash ew-icon" />
+    <!-- v2019 -->
+    <phrase id="deletesomerecordsfailed" value="Falha ao excluir registros com chaves: %k" />
+    <!-- v2022 -->
+    <phrase id="deletesuccess" value="Deletado com sucesso" />
+    <phrase id="detaillink" value="Detalhes" />
+    <phrase id="detailcount" value="&lt;span class='badge bg-primary ew-detail-count-%c'&gt;%c&lt;/span&gt;" />
+    <!-- v2022 -->
+    <phrase id="details" value="Detalhes" client="1" />
+    <!-- v2022 -->
+    <phrase id="disable2fa" value="Desabilitar a autenticação de dois fatores" />
+    <!-- v2022 -->
+    <phrase id="disable2famsg" value="Tem certeza que deseja desabilitar a autenticação de dois fatores?" client="1" />
+    <!-- v2022 -->
+    <phrase id="disablenotifications" value="Desabilitar notificações" client="1" />
+    <!-- v2022 -->
+    <phrase id="disablenotificationsmsg" value="Tem certeza que deseja desabilitar as notificações" client="1" />
+    <!-- v2022 -->
+    <phrase id="downloadbtn" value="Download" />
+    <!-- v2019 -->
+    <phrase id="drilldownallrecords" value="Todos os registros" />
+    <!-- v2020 -->
+    <phrase id="drilldownfilters" value="Filtros de detalhamento:" />
+    <!-- v2020 -->
+    <phrase id="dupindex" value="Valor duplicado '%v' for unique index '%f'" />
+    <phrase id="dupkey" value="Chave primaria duplicada: '%f'" />
+    <phrase id="edit" value="Editar" />
+    <phrase id="editbtn" value="Editar" client="1" />
+    <!-- v2018 -->
+    <phrase id="editlink" value="Editar" class="icon-edit ew-icon" />
+    <!-- v11 -->
+    <phrase id="email" value="E-mail" client="1" />
+    <!-- v2021 -->
+    <phrase id="emailformsender" value="De" />
+    <phrase id="emailformrecipient" value="Para" />
+    <phrase id="emailformcc" value="Cc" />
+    <phrase id="emailformbcc" value="Bcc" />
+    <phrase id="emailformsubject" value="Assunto" />
+    <phrase id="emailformmessage" value="Mensagem" />
+    <phrase id="emailformcontenttype" value="Enviar como" />
+    <phrase id="emailformcontenttypeurl" value="URL" />
+    <phrase id="emailformcontenttypehtml" value="HTML" />
+    <phrase id="emptylabel" value="(Vazio)" />
+    <!-- v2020 -->
+    <phrase id="enable2fa" value="Habilitar autenticação de dois fatores" />
+    <!-- v2022 -->
+    <phrase id="enablenotifications" value="Notificações habilitadas" client="1" />
+    <!-- v2022 -->
+    <phrase id="enterfiltername" value="Digite o nome do filtro" client="1" />
+    <!-- v12 -->
+    <phrase id="enternewpassword" value="Por favor, digite a nova senha" client="1" />
+    <phrase id="enteroldpassword" value="Por favor, digite a senha antiga" client="1" />
+    <phrase id="enterpassword" value="Por favor, digite a senha" client="1" />
+    <phrase id="enterrequiredfield" value="Por favor, insira o campo obrigatório - %s" client="1" />
+    <!-- v2021 -->
+    <phrase id="entersearchcriteria" value="Por favor, insira os critérios de pesquisa" />
+    <phrase id="entersecuritycode" value="Insira o código de segurança do Google Authenticator (ou código de backup)" client="1" />
+    <!-- v2022 -->
+    <phrase id="enterusername" value="Por favor, digite o nome de usuário" client="1" />
+    <phrase id="entervalidatecode" value="Insira o código de validação" client="1" />
+    <!-- v11 -->
+    <phrase id="enterpropersenderemail" value="Caixa de e-mail do remetente lotada ou endereço de e-mail incorreto" client="1" />
+    <phrase id="enterproperrecipientemail" value="Caixa de e-mail do destinatário lotada ou endereço de e-mail incorreto" client="1" />
+    <phrase id="enterproperccemail" value="Excede a contagem máxima de e-mail cc ou endereço de e-mail incorreto" client="1" />
+    <phrase id="enterproperbccemail" value="Excede a contagem máxima de e-mails em Cco ou endereço de e-mail incorreto" client="1" />
+    <phrase id="entersubject" value="Por favor, digite o assunto" client="1" />
+    <phrase id="entervalue" value="Por favor, insira o valor" client="1" />
+    <!-- v2021 -->
+    <phrase id="entervalue2" value="Por favor, insira o segundo valor" client="1" />
+    <!-- v2021 -->
+    <phrase id="error" value="Erro" />
+    <!-- v2021 -->
+    <phrase id="exactphrase" value="Frase exata" />
+    <phrase id="exceedmaxretry" value="Contagem máxima de tentativas de login. A conta está bloqueada. Tente novamente em %t minutos" />
+    <phrase id="exceedmaxemailexport" value="Contagem máxima de e-mails de exportação. Por favor, tente novamente mais tarde" />
+    <phrase id="exportchart" value="Exportando gráfico: " client="1" />
+    <!-- v2020 -->
+    <phrase id="exportchartdata" value="Exportando dados do gráfico" client="1" />
+    <!-- v2020 -->
+    <phrase id="exportcharterror" value="Falha ao exportar gráfico: " client="1" />
+    <!-- v2020 -->
+    <phrase id="exportclassnotfound" value="Classe de exportação não encontrada" />
+    <!-- v2019 -->
+    <phrase id="exporting" value="Exportando, por favor aguarde..." client="1" />
+    <!-- v2018 -->
+    <phrase id="exportingchart" value="Exportando gráfico (%c de %t), por favor aguarde..." client="1" />
+    <!-- v2020 -->
+    <phrase id="exporttocsv" value="Exportando como CSV" class="icon-csv ew-icon" />
+    <!-- v11 -->
+    <phrase id="exporttocsvtext" value="CSV" />
+    <phrase id="exporttoemail" value="E-mail" class="icon-email ew-icon" />
+    <!-- v11 -->
+    <phrase id="exporttoemailtext" value="E-mail" client="1" />
+    <phrase id="exporttoexcel" value="Exporta para Excel" class="icon-excel ew-icon" />
+    <!-- v11 -->
+    <phrase id="exporttoexceltext" value="Exporta para Excel" />
+    <phrase id="exporttohtml" value="Exportando como HTML" class="icon-html ew-icon" />
+    <!-- v11 -->
+    <phrase id="exporttohtmltext" value="HTML" />
+    <phrase id="exporttopdf" value="Exportando como PDF" class="icon-pdf ew-icon" />
+    <!-- v11 -->
+    <phrase id="exporttopdftext" value="PDF" />
+    <phrase id="exporttoprinttext" value="Compatível com impressão" />
+    <!-- v2022 -->
+    <phrase id="exporttoword" value="Exportando como Word" class="icon-word ew-icon" />
+    <!-- v11 -->
+    <phrase id="exporttowordtext" value="Word" />
+    <phrase id="exporttoxml" value="Exportando como XML" class="icon-xml ew-icon" />
+    <!-- v11 -->
+    <phrase id="exporttoxmltext" value="XML" />
+    <phrase id="failedtoexport" value="Falha ao exportar" client="1" />
+    <!-- v2018 -->
+    <phrase id="failedtosendmail" value="Falha ao enviar e-mail. " />
+    <phrase id="fieldname" value="Nome do campo" />
+    <phrase id="fieldrequiredindicator" class="fas fa-asterisk ew-required" />
+    <!-- v2019 -->
+    <phrase id="filenotfound" value="Arquivo não encontrado" />
+    <phrase id="filter" value="Filtro" class="fas fa-filter" />
+    <!-- v2022 -->
+    <phrase id="filterallrecords" value="Todos registros" client="1" />
+    <!-- v2022 -->
+    <phrase id="filtercancel" value="Cancelar" client="1" />
+    <!-- v2022 -->
+    <phrase id="filtername" value="Nome do filtro" client="1" />
+    <!-- v12 -->
+    <phrase id="filternovalue" value="Sem valor selecionado" client="1" />
+    <!-- v2022 -->
+    <phrase id="filterok" value="OK" client="1" />
+    <!-- v2022 -->
+    <phrase id="filters" value="Filtros" class="fas fa-filter ew-icon" />
+    <!-- v2022 -->
+    <phrase id="resetpasswordresponse" value="Você receberá instruções de recuperação de senha em breve se seu endereço de e-mail estiver registrado." />
+    <!-- v2019 -->
+    <phrase id="resetpassword" value="Redefinir a senha" client="1" />
+    <!-- v2020 -->
+    <phrase id="generatepassword" value="Gerar senha" class="fas fa-bolt ew-icon" />
+    <!-- v2019 -->
+    <phrase id="getnewcodes" value="Obter novos códigos" client="1" />
+    <!-- v2022 -->
+    <phrase id="goback" value="Voltar" />
+    <phrase id="gridaddcancelled" value="Adição de grade cancelada" />
+    <!-- v11 -->
+    <phrase id="gridaddlink" value="Adicionar grade" class="icon-grid-add ew-icon" />
+    <!-- v11 -->
+    <phrase id="gridcancellink" value="Cancelar" class="fas fa-times ew-icon" />
+    <!-- v2019 -->
+    <phrase id="grideditcancelled" value="Edição de grade cancelada" />
+    <!-- v11 -->
+    <phrase id="grideditlink" value="Editar grade" class="icon-grid-edit ew-icon" />
+    <!-- v11 -->
+    <phrase id="gridinsertlink" value="Inserir" class="fas fa-check ew-icon" />
+    <!-- v2019 -->
+    <phrase id="gridsavelink" value="Salvar" class="fas fa-check ew-icon" />
+    <!-- v2019 -->
+    <phrase id="group" value="Grupos" />
+    <!-- v2020 -->
+    <phrase id="groupsperpage" value="Grupos por pagina" />
+    <!-- v2020 -->
+    <phrase id="highlight" value="Realçar" />
+    <!-- v11 -->
+    <phrase id="highlightbtn" value="Realçar" class="icon-highlight ew-icon" />
+    <!-- v11 -->
+    <phrase id="homepage" value="Home" class="fas fa-home ew-icon" />
+    <!-- v2019 -->
+    <phrase id="import" value="Importar" class="fas fa-upload ew-icon" />
+    <!-- v2019 -->
+    <phrase id="importbtn" value="Importar" />
+    <!-- v2019 -->
+    <phrase id="importmessageerror1" value="Importado %c de %t registros de %f (sucesso: %s, falha: %e)" client="1" />
+    <!-- v2019 -->
+    <phrase id="importmessageerror2" value=", erro: %e" client="1" />
+    <!-- v2019 -->
+    <phrase id="importmessageerror3" value="linha %i: %d" client="1" />
+    <!-- v2019 -->
+    <phrase id="importmessageerror4" value="arquivo de log: %l" client="1" />
+    <!-- v2019 -->
+    <phrase id="importmessageinvalidfileextension" value="Extensão de arquivo inválida '%e'" />
+    <!-- v2019 -->
+    <phrase id="importmessageinvalidfieldname" value="Nome de campo inválido: %f" />
+    <!-- v2019 -->
+    <phrase id="importmessageinvalidfieldvalue" value="Valor de campo inválido (nome do campo %f): %v" />
+    <!-- v2019 -->
+    <phrase id="importmessagemore" value="(%s mais)" client="1" />
+    <!-- v2019 -->
+    <phrase id="importmessagenoheaderrow" value="Nenhuma linha de cabeçalho para importação" />
+    <!-- v2019 -->
+    <phrase id="importmessageprogress" value="Importando %c de %t registros de %f..." client="1" />
+    <!-- v2019 -->
+    <phrase id="importmessageservererror" value="Erro do servidor %s: %t" client="1" />
+    <!-- v2019 -->
+    <phrase id="importmessagesuccess" value="%c de %t registros importados de %f com sucesso" client="1" />
+    <!-- v2019 -->
+    <phrase id="importmessageuploaderror" value="Falha ao carregar %f: %s" client="1" />
+    <!-- v2019 -->
+    <phrase id="importmessageuploadcomplete" value="Upload concluído" client="1" />
+    <!-- v2019 -->
+    <phrase id="importmessageuploadprogress" value="Enviando...(p%)" client="1" />
+    <!-- v2019 -->
+    <phrase id="importmessagepleaseselect" value="Por favor selecione o arquivo" client="1" />
+    <!-- v2019 -->
+    <phrase id="importmessageincorrectfiletype" value="Tipo de arquivo incorreto" client="1" />
+    <!-- v2019 -->
+    <phrase id="importtext" value="Importar" client="1" />
+    <!-- v2019 -->
+    <phrase id="incorrectcreditcard" value="Número de cartão de crédito incorreto" client="1" />
+    <!-- v2021 -->
+    <phrase id="incorrectdate" value="Data incorreta (%s)" client="1" />
+    <!-- v2021 -->
+    <phrase id="incorrectemail" value="E-mail incorreto" client="1" />
+    <phrase id="incorrectfield" value="Campo incorreto" client="1" />
+    <phrase id="incorrectfloat" value="Número de ponto flutuante incorreto" client="1" />
+    <phrase id="incorrectguid" value="GUID incorreto" client="1" />
+    <phrase id="incorrectinteger" value="Número inteiro incorreto" client="1" />
+    <phrase id="incorrectphone" value="Número de telefone incorreto" client="1" />
+    <phrase id="incorrectrange" value="O número deve estar entre %1 e %2" client="1" />
+    <phrase id="incorrectregexp" value="Expressão regular não correspondida" client="1" />
+    <phrase id="incorrectsecuritycode" value="Código de segurança incorreto" />
+    <!-- v2022 -->
+    <phrase id="incorrectssn" value="Número de segurança social incorreto" client="1" />
+    <phrase id="incorrecttime" value="Hora incorreta (%s)" client="1" />
+    <!-- v2022 -->
+    <phrase id="incorrecturl" value="URL inválido" client="1" />
+    <!-- v2022 -->
+    <phrase id="incorrectvalidationcode" value="Código de validação incorreto, digite novamente." client="1" />
+    <!-- v2021 -->
+    <phrase id="incorrectzip" value="Codigo postal incorreto" client="1" />
+    <phrase id="info" value="Informação" client="1" />
+    <!-- v2020 -->
+    <phrase id="inlineaddlink" value="Adicionar na linha" class="icon-inline-add ew-icon" />
+    <!-- v11 -->
+    <phrase id="inlinecopylink" value="Copiar na linha" class="icon-inline-copy ew-icon" />
+    <!-- v11 -->
+    <phrase id="inlineeditlink" value="Editar na linha" class="icon-inline-edit ew-icon" />
+    <!-- v11 -->
+    <phrase id="insertcancelled" value="Inserção cancelada" />
+    <phrase id="insertfailed" value="Inserção falhou" client="1" />
+    <phrase id="insertlink" value="Inserir" class="fas fa-check ew-icon" />
+    <!-- v2019 -->
+    <phrase id="insertsuccess" value="Inserido com sucesso" />
+    <phrase id="invaliddate" value="Data inválida" client="1" />
+    <!-- v2021 -->
+    <phrase id="invalidkeyvalue" value="Valor da chave inválida" />
+    <phrase id="invalidrecord" value="Registro inválido! Chave nula" client="1" />
+    <phrase id="invalidpostrequest" value="Requisição post inválida" />
+    <!-- v11 -->
+    <phrase id="invalidparameter" value="Valor da chave inválida" />
+    <phrase id="invalidpassword" value="Senha inválida" />
+    <phrase id="invalidpasswordchars" value="A senha não deve conter &amp;, &lt;, &gt;, &quot;, ou '" client="1" />
+    <!-- v2021 -->
+    <phrase id="invalidnewpassword" value="Nova senha inválida" />
+    <phrase id="invaliduidpwd" value="Nome de usuário ou senha incorretos" />
+    <phrase id="invalidusernamechars" value="O nome de usuário não deve conter &amp;, &lt;, &gt;, &quot;, ou '" client="1" />
+    <!-- v2021 -->
+    <phrase id="language" value="Idioma" />
+    <phrase id="learnmore" value="Saiba mais" />
+    <!-- v2019 -->
+    <phrase id="lightboxtitle" value=" " client="1" />
+    <!-- v11 -->
+    <phrase id="lightboxcurrent" value="Imagem {current} de {total}" client="1" />
+    <!-- Note: DO NOT translate "{current}" and "{total}" -->
+    <!-- v11 -->
+    <phrase id="lightboxprevious" value="Anterior" client="1" />
+    <!-- v11 -->
+    <phrase id="lightboxnext" value="Próximo" client="1" />
+    <!-- v11 -->
+    <phrase id="lightboxclose" value="Fechar" client="1" />
+    <!-- v11 -->
+    <phrase id="lightboxxhrerror" value="Este conteúdo não foi carregado." client="1" />
+    <!-- v11 -->
+    <phrase id="lightboximgerror" value="Esta imagem falhou ao carregar." client="1" />
+    <!-- v11 -->
+    <phrase id="list" value="" />
+    <!-- v2019 -->
+    <phrase id="listactionbutton" value="Ações" class="fas fa-ellipsis-v" />
+    <!-- v2020 -->
+    <phrase id="loading" value="Carregando..." client="1" />
+    <phrase id="login" value="Login" class="fas fa-sign-in-alt ew-icon" client="1" />
+    <!-- v2022 -->
+    <phrase id="logincancelled" value="Login cancelado" />
+    <phrase id="loginfacebook" value="Login com Facebook" />
+    <!-- v2018 -->
+    <phrase id="loginfailed" value="Login com %p falhou" />
+    <!-- v2018 -->
+    <phrase id="logingoogle" value="Login com Google" />
+    <!-- v2018 -->
+    <phrase id="loginmsg" value="Entre para iniciar sua sessão" />
+    <!-- v2019 -->
+    <phrase id="loginoptions" value="Opções" />
+    <!-- v11 -->
+    <phrase id="loginor" value="- OU -" />
+    <!-- v2018 -->
+    <phrase id="loginpage" value="Entrar" />
+    <phrase id="login2fapage" value="Entrar (autenticação de dois fatores)" />
+    <!-- v2022 -->
+    <phrase id="logout" class="fas fa-sign-out-alt ew-icon" value="Sair" />
+    <!-- v2022 -->
+    <phrase id="lookuptitle" value="Pesquisa - %s" client="1" />
+    <!-- v2022 -->
+    <phrase id="masterdetailcopylink" value="Copiar Master/Detail" class="icon-md-copy ew-icon" />
+    <!-- v11 -->
+    <phrase id="masterdetaileditlink" value="Editar Master/Detail" class="icon-md-edit ew-icon" />
+    <!-- v11 -->
+    <phrase id="masterdetaillistlink" value="Lista de Detalhes" class="icon-table ew-icon" />
+    <!-- v11 -->
+    <phrase id="masterdetailviewlink" value="Visualizar Master/Detail" class="icon-md-view ew-icon" />
+    <!-- v11 -->
+    <phrase id="maxfilesize" value="Tamanho máximo do arquivo (%s bytes) excedido." client="1" />
+    <phrase id="mismatchpassword" value="Senha Incompatível" client="1" />
+    <phrase id="missinglookuptablename" value="Nome da tabela de pesquisa ausente" />
+    <phrase id="missingdisplayfieldname" value="Nome do campo de exibição ausente" />
+    <phrase id="missingdisplayfieldvalue" value="Valor do campo de exibição ausente" />
+    <phrase id="missingpdfobject" value="PDFObject ausente" client="1" />
+    <!-- v2020 -->
+    <phrase id="missinguserlevelid" value="ID do nível de usuário ausente" />
+    <phrase id="missinguserlevelname" value="Nome do nível de usuário ausente" />
+    <phrase id="multicolumncards" value="Visualizar cartões" class="fas fa-th-large ew-icon" />
+    <!-- v2022 -->
+    <phrase id="multicolumntable" value="Visualizar Tabela" class="fas fa-table ew-icon" />
+    <!-- v2022 -->
+    <phrase id="multiplemasterdetails" value="Master/Detail" class="icon-master-detail ew-icon" />
+    <!-- v11 -->
+    <phrase id="newpassword" value="Nova senha" client="1" />
+    <!-- v2021 -->
+    <phrase id="next" value="Próximo" client="1" />
+    <!-- v12 -->
+    <phrase id="noaddrecord" value="Nenhum registro a ser adicionado" client="1" />
+    <phrase id="nofieldselected" value="Nenhum campo selecionado para atualização" client="1" />
+    <phrase id="nopermission" value="Você não tem permissão para acessar %s." />
+    <!-- v12 -->
+    <phrase id="noaddpermission" value="Você não tem permissão para adicionar o registro" />
+    <phrase id="nochartdata" value="Nenhum dado para exibir" client="1" />
+    <!-- v2020 -->
+    <phrase id="nodeletepermission" value="Você não tem permissão para excluir o registro." />
+    <phrase id="nodistinctcolvals" value="Nenhum valor de coluna distinto para SQL: " />
+    <!-- v2020 -->
+    <phrase id="noeditpermission" value="Você não tem permissão para editar o registro." />
+    <phrase id="nohtmlform" value="Formulário HTML não encontrado" />
+    <!-- v2022 -->
+    <phrase id="norecord" value="Nenhum registro foi encontrado" client="1" />
+    <!-- v2017 -->
+    <phrase id="norecordforkey" value="Nenhum registro encontrado para chave = " />
+    <phrase id="noreportorcharts" value="Nenhum relatório ou gráfico está disponível para esta página." />
+    <!-- v2020 -->
+    <phrase id="norecordselected" value="Nenhum registro selecionado" client="1" />
+    <phrase id="nosubscription" value="Você não tem assinatura" client="1" />
+    <!-- v2022 -->
+    <phrase id="nosubscriptions" value="Nenhuma assinatura encontrada" client="1" />
+    <!-- v2022 -->
+    <phrase id="notablegenerated" value="Nenhuma tabela gerada" />
+    <phrase id="notice" value="Notice" />
+    <!-- v2021 -->
+    <phrase id="notifications" value="Notificações" class="fas fa-bell ew-icon" />
+    <!-- v2022 -->
+    <phrase id="notificationsdisabled" value="Notificações desativadas" client="1" />
+    <!-- v2022 -->
+    <phrase id="notificationsenabled" value="Notificações ativadas" client="1" />
+    <!-- v2022 -->
+    <phrase id="nouserlevel" value="Nenhuma configuracao de nivel de usuario." />
+    <phrase id="nulllabel" value="(Nulo)" />
+    <!-- v2020 -->
+    <phrase id="of" value="de" client="1" />
+    <!-- v2017 -->
+    <phrase id="okbtn" value="OK" client="1" />
+    <!-- v2021 -->
+    <phrase id="old" value="Antigo" />
+    <phrase id="oldpassword" value="Senha Antiga" client="1" />
+    <!-- v2021 -->
+    <phrase id="overwritebtn" value="Substituir" client="1" />
+    <!-- v2017 -->
+    <phrase id="overwritelink" value="Substituir" />
+    <phrase id="page" value="Página" client="1" />
+    <!-- v2017 -->
+    <phrase id="pagenotfound" value="Rota '%p' não encontrada." />
+    <!-- v2021 -->
+    <phrase id="pagerfirst" value="Primeira" />
+    <phrase id="pagerlast" value="Última" />
+    <phrase id="pagernext" value="Proxima" />
+    <phrase id="pagerprevious" value="Anterior" />
+    <phrase id="password" value="Senha" client="1" />
+    <!-- v2021 -->
+    <phrase id="passwordmask" value="********" />
+    <!-- v12 -->
+    <phrase id="passwordrequest" value="Pedido de senha" />
+    <phrase id="passwordchanged" value="Senha alterada" />
+    <phrase id="passwordexpired" value="Senha expirada. Por favor, altere a senha." />
+    <phrase id="passwordstrength" value="Força: %p" client="1" />
+    <!-- v12 -->
+    <phrase id="passwordtoosimple" value="Sua senha é muito simples" client="1" />
+    <!-- v12 -->
+    <phrase id="permission" value="Permissões" class="icon-user ew-icon" />
+    <!-- v11 -->
+    <phrase id="permissionadd" value="Adicionar / Copiar" client="1" />
+    <!-- v2020 -->
+    <phrase id="permissionadmin" value="Admin" client="1" />
+    <!-- v2019 -->
+    <phrase id="permissiondelete" value="Excluir" client="1" />
+    <!-- v2018 -->
+    <phrase id="permissionedit" value="Editar" client="1" />
+    <!-- v2018 -->
+    <phrase id="permissionimport" value="Importar" client="1" />
+    <!-- v2020 -->
+    <phrase id="permissionlistsearchview" value="Lista / Pesquisa / Visualiza" client="1" />
+    <!-- v2018 -->
+    <phrase id="permissionlist" value="Lista" client="1" />
+    <!-- v2018 -->
+    <phrase id="permissionlookup" value="Procurar" client="1" />
+    <!-- v2020 -->
+    <phrase id="permissionsearch" value="Pesquisar" client="1" />
+    <!-- v2018 -->
+    <phrase id="permissionview" value="Ver" client="1" />
+    <!-- v2018 -->
+    <phrase id="personaldatabtn" value="Dados pessoais" />
+    <!-- v2019 -->
+    <phrase id="personaldatacontent" value="Sua conta contém dados pessoais que você nos forneceu. Esta página permite baixar ou excluir esses dados." />
+    <!-- v2019 -->
+    <phrase id="personaldatadeletefailure" value="Ocorreu um erro inesperado ao excluir usuário" />
+    <!-- v2019 -->
+    <phrase id="personaldatadeletesuccess" value="Dados pessoais excluídos com sucess" />
+    <!-- v2019 -->
+    <phrase id="personaldatatitle" value="Dados pessoais" />
+    <!-- v2019 -->
+    <phrase id="personaldatawarning" value="Excluindo esses dados permanentemente removerá sua conta, e isso não poderá ser recuperado." />
+    <!-- v2019 -->
+    <phrase id="pleaseselect" value="Por favor, selecione" client="1" />
+    <!-- v12 -->
+    <phrase id="prev" value="Anterior" client="1" />
+    <!-- v12 -->
+    <phrase id="primarykeyunspecified" value="Chave primária não especificada" />
+    <phrase id="printerfriendly" value="Compatível com impressão" class="icon-print ew-icon" />
+    <!-- v11 -->
+    <phrase id="privacypolicy" value="Política de Privacidade" />
+    <!-- v2019 -->
+    <phrase id="privacypolicycontent" value="Use esta página para detalhar a política de privacidade do seu site." />
+    <!-- v2019 -->
+    <phrase id="pushnotificationdefaulttitle" value="Nova notificação" />
+    <!-- v2022 -->
+    <phrase id="pushnotificationformtitle" value="Título" client="1" />
+    <!-- v2022 -->
+    <phrase id="pushnotificationformbody" value="Corpo" client="1" />
+    <!-- v2022 -->
+    <phrase id="pushnotificationfailure" value="Falha ao enviar notificações push (falha = %f)" client="1" />
+    <!-- v2022 -->
+    <phrase id="pushnotificationsent" value="As notificações push são enviadas&lt;br&gt;(sucesso = %s, falha = %f)" client="1" />
+    <!-- v2022 -->
+    <phrase id="pushnotificationsuccess" value="Todas as notificações push são enviadas (sucesso = %s)" client="1" />
+    <!-- v2022 -->
+    <phrase id="quicksearchauto" value="Automático" client="1" />
+    <!-- v11 -->
+    <phrase id="quicksearchautoshort" value="" client="1" />
+    <!-- v11 -->
+    <phrase id="quicksearchall" value="Todos os termos" client="1" />
+    <!-- v11 -->
+    <phrase id="quicksearchallshort" value="Todos" client="1" />
+    <!-- v11 -->
+    <phrase id="quicksearchany" value="Qualquer termo" client="1" />
+    <!-- v11 -->
+    <phrase id="quicksearchanyshort" value="Qualquer" client="1" />
+    <!-- v11 -->
+    <phrase id="quicksearchexact" value="Combinação exata" client="1" />
+    <!-- v11 -->
+    <phrase id="quicksearchexactshort" value="Exato" client="1" />
+    <!-- v11 -->
+    <phrase id="recipient" value="Destinatário(s)" client="1" />
+    <!-- v2021 -->
+    <phrase id="record" value="Registro" client="1" />
+    <!-- v2022 -->
+    <phrase id="recordchangedbyotheruser" value="Os dados foram alterados por outro usuário. Clique em [Recarregar] para recuperar os dados alterados (seus dados no formulário serão substituídos) ou clique em [Substituir] para substituir os dados alterados." />
+    <phrase id="recorddeleted" value="Registro(s) excluído(s)" />
+    <phrase id="recordinserted" value="Registro(s) inserido(s)" />
+    <phrase id="recordupdated" value="Registro(s) atualizado(s)" />
+    <phrase id="recordsperpage" value="Tamanho da página" client="1" />
+    <!-- v2017 -->
+    <phrase id="register" value="Registro" client="1" />
+    <!-- v2020 -->
+    <phrase id="registerbtn" value="Registro" />
+    <phrase id="registersuccess" value="Registro bem-sucedido" />
+    <phrase id="registersuccessactivate" value="Registro bem-sucedido. Um e-mail foi enviado para o seu endereço de e-mail, clique no link no e-mail para ativar sua conta." />
+    <phrase id="registerpage" value="Cadastro" />
+    <phrase id="relatedrecordrequired" value="Você não pode adicionar ou atualizar um registro porque o valor da chave estrangeira não existe na tabela mestre '%t'" />
+    <phrase id="relatedrecordexists" value="Você não pode excluir um registro porque existem registros relacionados na tabela de detalhes '%t'" />
+    <phrase id="reloadbtn" value="Recarregar" client="1" />
+    <!-- v2017 -->
+    <phrase id="reloadlink" value="Recarregar" />
+    <phrase id="rememberme" value="Lembre de mim" />
+    <phrase id="remove" value="Remover" />
+    <phrase id="replace" value="Substituir" />
+    <phrase id="report" value="Relatório" />
+    <phrase id="resetpwd" value="Redefinir senha" />
+    <!-- v2020 -->
+    <phrase id="resetpwdmsg" value="Redefinir senha" />
+    <!-- v2020 -->
+    <phrase id="resendregisteremailbtn" value="Reenviar e-mail de registro" />
+    <!-- v12 -->
+    <phrase id="resendregisteremailsuccess" value="O email de registro do usuário '%u' foi reenviado" />
+    <!-- v12 -->
+    <phrase id="resendregisteremailfailure" value="Falha ao reenviar e-mail de registro para o usuário '%u'" />
+    <!-- v12 -->
+    <phrase id="reset" value="Limpar" />
+    <phrase id="resetallfilter" value="Redefinir todos os filtros" class="icon-reset-search ew-icon" />
+    <!-- v2020 -->
+    <phrase id="resetconcurrentuserbtn" value="Redefinir sessão de usuário simultâneo" />
+    <!-- v12 -->
+    <phrase id="resetconcurrentusersuccess" value="A sessão do usuário '%u' foi redefinida" />
+    <!-- v12 -->
+    <phrase id="resetconcurrentuserfailure" value="Falha ao redefinir a sessão do usuário '%u'" />
+    <!-- v12 -->
+    <phrase id="resetloginretrybtn" value="Redefinir contagem de tentativas de login" />
+    <!-- v12 -->
+    <phrase id="resetloginretrysuccess" value="A contagem de tentativas de login para o usuário '%u' foi redefinida" />
+    <!-- v12 -->
+    <phrase id="resetloginretryfailure" value="Falha ao redefinir a contagem de tentativas de login para o usuário '%u'" />
+    <!-- v12 -->
+    <phrase id="resetsearchbtn" value="Limpar a pesquisa" />
+    <!-- v11 -->
+    <phrase id="resetsearch" value="Limpar a pesquisa e mostrar todos os registros" />
+    <phrase id="resetusersecretbtn" value="Redefinir segredo do usuário" />
+    <!-- v2022 -->
+    <phrase id="resetusersecretsuccess" value="O segredo do usuário '%u' foi redefinido" />
+    <!-- v2022 -->
+    <phrase id="resetusersecretfailure" value="Falha ao redefinir o segredo do usuário '%u'" />
+    <!-- v2022 -->
+    <phrase id="rptavg" value="MÉDIA" />
+    <!-- v2020 -->
+    <phrase id="rptcnt" value="CONTAGEM" />
+    <!-- v2020 -->
+    <phrase id="rptdtlrec" value=" Registros de detalhes" />
+    <!-- v2020 -->
+    <phrase id="rptgrandsummary" value="Resumo geral" />
+    <!-- v2020 -->
+    <phrase id="rptmax" value="MAX" />
+    <!-- v2020 -->
+    <phrase id="rptmin" value="MIN" />
+    <!-- v2020 -->
+    <phrase id="rptpagesummary" value="Resumo da página" />
+    <!-- v2020 -->
+    <phrase id="rptsum" value="SOMA" />
+    <!-- v2020 -->
+    <phrase id="rptsumhead" value="Resumo para %c: %v" />
+    <!-- v2020 -->
+    <phrase id="savebtn" value="Salvar" client="1" />
+    <!-- v2018 -->
+    <phrase id="savecurrentfilter" value="Salvar filtro atual" />
+    <!-- v12 -->
+    <phrase id="scan2faqrcode" value="Após instalar o Google Authenticator, escaneie o QR Code acima e insira o código de verificação" client="1" />
+    <!-- v2022 -->
+    <phrase id="search" value="Pesquisar" client="1" />
+    <!-- v2017 -->
+    <phrase id="searchbtn" value="Pesquisar" client="1" />
+    <!-- v2018 -->
+    <!-- <phrase id="searchlink" value="Pesquisar" class="fas fa-search ew-icon" /> -->
+    <phrase id="searchlink" value="Pesquisa Simples" />
+    <!-- v2019 -->
+    <phrase id="searchpanel" value="Exibe/esconde o painel de pesquisa" />
+    <!-- v11 -->
+    <phrase id="securitycode" value="Código de segurança" client="1" />
+    <!-- v2022 -->
+    <phrase id="securitycodeverified" value="Código de segurança verificado, redirecionando..." client="1" />
+    <!-- v2022 -->
+    <phrase id="selectall" value="Selecionar todos" />
+    <!-- v2022 -->
+    <phrase id="selectbtn" value="Selecionar" client="1" />
+    <!-- v2017 -->
+    <phrase id="sendemailbtn" value="Enviar" />
+    <phrase id="sendemailsuccess" value="E-mail enviado com sucesso" client="1" />
+    <phrase id="sender" value="Remetente" client="1" />
+    <!-- v2021 -->
+    <phrase id="sendpushnotification" value="Enviar notificações push" class="fas fa-bell ew-icon" client="1" />
+    <!-- v2022 -->
+    <phrase id="sendpushnotificationbtn" value="Enviar" />
+    <!-- v2022 -->
+    <phrase id="sendpushnotificationstoall" value="Nenhuma assinatura selecionada. Enviar notificações push para todos?" client="1" />
+    <!-- v2022 -->
+    <phrase id="sendpwd" value="Enviar" client="1" />
+    <!-- v2020 -->
+    <phrase id="sequencenumber" value="%s." />
+    <phrase id="servercommunicationerror" value="Ocorreu um erro durante a comunicação com o servidor." client="1" />
+    <!-- v2022 -->
+    <phrase id="servererror" value="Ocorreu um erro interno ao processar sua solicitação." />
+    <!-- v2021 -->
+    <phrase id="sessionwillexpire" value="Sua sessão irá expirar em %s segundos. Clique em OK para continuar sua sessão." client="1" />
+    <!-- v12 -->
+    <phrase id="sessionexpired" value="Sua sessao expirou." client="1" />
+    <!-- v12 -->
+    <phrase id="setpasswordexpiredbtn" value="Definir senha expirada" />
+    <!-- v12 -->
+    <phrase id="setpasswordexpiredsuccess" value="A senha para o usuário '%u' foi definida como expirada" />
+    <!-- v12 -->
+    <phrase id="setpasswordexpiredfailure" value="Falha ao definir senha para o usuario '%u' como expirado" />
+    <!-- v12 -->
+    <!-- <phrase id="showallbtn" value="Mostrar todos" class="icon-reset-search ew-icon" /> -->
+    <phrase id="showallbtn" value="Limpar a pesquisa" />
+    <!-- v11 -->
+    <phrase id="showall" value="Limpar a pesquisa e mostrar todos os registros" />
+    <!-- v11 -->
+    <phrase id="sortup" value="Ascendente" class="fas fa-sort-up" client="1" />
+    <!-- v2022 -->
+    <phrase id="sortdown" value="Descendente" class="fas fa-sort-down" client="1" />
+    <!-- v2022 -->
+    <phrase id="subject" value="Sujeito" client="1" />
+    <!-- v2021 -->
+    <phrase id="success" value="Sucesso" client="1" />
+    <!-- v2020 -->
+    <phrase id="summary" value="Resumo" />
+    <!-- v2020 -->
+    <phrase id="summarycolon" value=": " />
+    <!-- v2020 -->
+    <phrase id="table" value="Tabela" />
+    <phrase id="tables" value="Tabelas" client="1" />
+    <!-- v2022 -->
+    <phrase id="to" value="para" />
+    <phrase id="top" value="Topo" />
+    <!-- v2020 -->
+    <phrase id="total" value="Total" />
+    <phrase id="unauthorizeduserid" value="O usuário atual (%c) não está autorizado a atribuir o ID do usuário (%u)." />
+    <phrase id="unauthorizedparentuserid" value="O usuário atual (%c) não está autorizado a atribuir o ID de usuário pai (%p)." />
+    <phrase id="unauthorizedmasteruserid" value="O usuário atual (%c) não está autorizado a inserir o registro. Filtro mestre: %f" />
+    <phrase id="unsupportedbrowser" value="Seu navegador não é compatível com esta página" client="1" />
+    <!-- v2021 -->
+    <phrase id="update" value="Atualizar" />
+    <phrase id="updatebtn" value="Atualizar" client="1" />
+    <!-- v2017 -->
+    <phrase id="updatecancelled" value="Atualização cancelada" />
+    <phrase id="updatefailed" value="Atualização falhou" />
+    <phrase id="updatelink" value="Atualizar" class="fas fa-check ew-icon" />
+    <!-- v2019 -->
+    <phrase id="updateselectedlink" value="Atualizar registros selecionados" class="icon-edit ew-icon" />
+    <!-- v11 -->
+    <phrase id="updatesomerecordsfailed" value="Falha na atualização para registros com chaves: %k" />
+    <!-- v2022 -->
+    <phrase id="updatesuccess" value="Atualizado com sucesso" />
+    <phrase id="uploading" value="Atualizando..." client="1" />
+    <phrase id="uploadstart" value="Iniciar" client="1" />
+    <phrase id="uploadcancel" value="Cancelar" client="1" />
+    <phrase id="uploaddelete" value="Delete" client="1" />
+    <phrase id="uploadoverwrite" value="Substituir arquivo antigo?" client="1" />
+    <phrase id="uploaderrmsg1" value="O tamanho do arquivo carregado excede o estabelecido em upload_max_filesize em php.ini" />
+    <phrase id="uploaderrmsg2" value="O tamanho do arquivo carregado excede a diretiva MAX_FILE_SIZE especificada no formulário HTML" />
+    <phrase id="uploaderrmsg3" value="O arquivo enviado foi carregado apenas parcialmente" />
+    <phrase id="uploaderrmsg4" value="Nenhum arquivo foi carregado" />
+    <phrase id="uploaderrmsg6" value="Faltando uma pasta temporária" />
+    <phrase id="uploaderrmsg7" value="Falha ao gravar arquivo no disco" />
+    <phrase id="uploaderrmsg8" value="Uma extensão PHP interrompeu o upload do arquivo" />
+    <phrase id="uploaderrmsgpostmaxsize" value="O tamanho do arquivo carregado excede a diretiva post_max_size no php.ini" />
+    <phrase id="uploaderrmsgmaxfilesize" value="O arquivo é muito grande" client="1" />
+    <phrase id="uploaderrmsgminfilesize" value="O arquivo é muito pequeno" client="1" />
+    <phrase id="uploaderrmsgacceptfiletypes" value="Tipo de arquivo não permitido" client="1" />
+    <phrase id="uploaderrmsgmaxnumberoffiles" value="Número máximo de arquivos excedido" client="1" />
+    <phrase id="uploaderrmsgmaxwidth" value="A imagem excede a largura máxima" />
+    <phrase id="uploaderrmsgminwidth" value="A imagem requer uma largura mínima" />
+    <phrase id="uploaderrmsgmaxheight" value="A imagem excede a altura máxima" />
+    <phrase id="uploaderrmsgminheight" value="A imagem requer uma altura mínima" />
+    <phrase id="uploaderrmsgmaxfilelength" value="O comprimento total dos nomes de arquivo excede o comprimento do campo" client="1" />
+    <phrase id="useradministrator" value="Administrador" client="1" />
+    <!-- v12 -->
+    <phrase id="useranonymous" value="Anônimo" client="1" />
+    <!-- v12 -->
+    <phrase id="userdefault" value="Padrão" client="1" />
+    <!-- v12 -->
+    <phrase id="useremail" value="E-mail" />
+    <phrase id="userexists" value="Usuário já existente" />
+    <phrase id="userlevel" value="Nível de usuário: " />
+    <phrase id="userleveladministratorname" value="O nome do nível de usuário para o nível de usuário -1 deve ser 'Administrador'" client="1" />
+    <phrase id="userlevelanonymousname" value="O nome do nível de usuário para o nível de usuário -2 deve ser 'Anônimo'" client="1" />
+    <!-- v12 -->
+    <phrase id="userlevelpermission" value="Permissões de nível de usuário" />
+    <phrase id="userlevelidinteger" value="O ID de nível de usuário deve ser número inteiro" client="1" />
+    <phrase id="userleveldefaultname" value="O nome do nível de usuário, para o nível de usuário 0, deve ser 'Padrão'" client="1" />
+    <phrase id="userlevelidincorrect" value="O ID de nível de usuário deve ser maior que 0" client="1" />
+    <phrase id="userlevelnameincorrect" value="O nome de nível de usuário não pode ser 'Anônimo', 'Administrador' ou 'Padrão'" client="1" />
+    <phrase id="userloggedin" value="Usuário '%u' já esta logado" />
+    <phrase id="username" value="Nome do usuário" client="1" />
+    <!-- v2021 -->
+    <phrase id="usernotfound" value="Usuário '%u' não encontrado" />
+    <!-- v2018 -->
+    <phrase id="userprofilecorrupted" value="O perfil do usuário está corrompido. Por favor, saia e faça login novamente" />
+    <phrase id="valuenotexist" value="O valor não existe" client="1" />
+    <!-- v11 -->
+    <phrase id="verify" value="Verificar" client="1" />
+    <!-- v2022 -->
+    <phrase id="view" value="Visualizar" />
+    <phrase id="viewimagegallery" value="Clique para ver a imagem" />
+    <!-- v12 -->
+    <phrase id="viewlink" value="Visualizar" class="icon-view ew-icon" />
+    <!-- v11 -->
+    <phrase id="viewpageaddlink" value="Adicionar" class="fas fa-plus ew-icon" />
+    <!-- v2019 -->
+    <phrase id="viewpagecopylink" value="Copiar" class="icon-copy ew-icon" />
+    <!-- v11 -->
+    <phrase id="viewpagedeletelink" value="Deletar" class="fas fa-trash ew-icon" />
+    <!-- v2019 -->
+    <phrase id="viewpagedetaillink" value="" />
+    <phrase id="viewpageeditlink" value="Editar" class="icon-edit ew-icon" />
+    <!-- v11 -->
+    <phrase id="warning" value="Cuidado" client="1" />
+    <!-- v2020 -->
+    <phrase id="week" value="Semana" />
+    <!-- v2020 -->
+    <phrase id="wrongfiletype" value="File type is not allowed." client="1" />
+    <phrase id="year" value="Ano" />
+    <!-- v2020 -->
+    <phrase id="=" value="&amp;nbsp;" />
+    <!-- v12 -->
+    <phrase id="equal" value="=" />
+    <!-- v12 -->
+    <phrase id="&lt;&gt;" value="&amp;lt;&amp;gt;" />
+    <phrase id="&lt;" value="&amp;lt;" />
+    <phrase id="&lt;=" value="&amp;lt;=" />
+    <phrase id="&gt;" value="&amp;gt;" />
+    <phrase id="&gt;=" value="&amp;gt;=" />
+    <phrase id="like" value="contém" />
+    <phrase id="not like" value="não contém" />
+    <!-- v11 -->
+    <phrase id="starts with" value="começa com" />
+    <phrase id="ends with" value="termina com" />
+    <phrase id="is null" value="é nulo" />
+    <phrase id="is not null" value="não é nulo" />
+    <phrase id="between" value="entre" />
+    <phrase id="and" value="e" />
+    <phrase id="or" value="ou" />
+    <!-- Advanced Filter -->
+    <!-- v2020 -->
+    <phrase id="future" value="Futuro" />
+    <phrase id="past" value="Passado" />
+    <phrase id="last14days" value="últimos 14 dias" />
+    <phrase id="last30days" value="últimos 30 dias" />
+    <phrase id="last7days" value="últimos 7 dias" />
+    <phrase id="next14days" value="Próximos 14 dias" />
+    <phrase id="next30days" value="Próximos30 dias" />
+    <phrase id="next7days" value="Próximos7 dias" />
+    <phrase id="today" value="Hoje" />
+    <phrase id="tomorrow" value="Amanhã" />
+    <phrase id="yesterday" value="Ontem" />
+    <phrase id="lastmonth" value="Último mês" />
+    <phrase id="nextmonth" value="Próximo mês" />
+    <phrase id="thismonth" value="Este mês" />
+    <phrase id="lasttwoweeks" value="últimas duas semanas" />
+    <phrase id="lastweek" value="Semana passada" />
+    <phrase id="nexttwoweeks" value="Proximas duas semanas" />
+    <phrase id="nextweek" value="Semana que vem" />
+    <phrase id="thisweek" value="Esta semana" />
+    <phrase id="lastyear" value="Ano passado" />
+    <phrase id="nextyear" value="Ano que vem" />
+    <phrase id="thisyear" value="Este ano" />
+    <!-- Exceptions -->
+    <!-- v2021 -->
+    <phrase id="400" value="Solicitação inválida" />
+    <phrase id="400desc" value="O servidor não pode ou não processará a solicitação devido a um aparente erro do cliente." />
+    <phrase id="401" value="Desautorizado" />
+    <phrase id="401desc" value="A solicitação requer autenticação de usuário válida." />
+    <phrase id="403" value="Proibido" />
+    <phrase id="403desc" value="Você não tem permissão para realizar a operação solicitada." />
+    <phrase id="404" value="Não encontrado" />
+    <phrase id="404desc" value="O recurso solicitado não foi encontrado. Verifique o URI e tente novamente." />
+    <phrase id="405" value="Método não permitido" />
+    <phrase id="405desc" value="O método de solicitação não é compatível com o recurso solicitado." />
+    <phrase id="500" value="Erro do Servidor Interno." />
+    <phrase id="500desc" value="Condição inesperada encontrada impedindo o servidor de atender à solicitação." />
+    <phrase id="501" value="Não implementado" />
+    <phrase id="501desc" value="O servidor não oferece suporte à funcionalidade necessária, para atender à solicitação." />
+    <!-- Select2 -->
+    <!-- v2022 -->
+    <phrase id="errorloading" value="Os resultados não puderam ser carregados." client="1" />
+    <phrase id="inputtoolong" value="Por favor, exclua o(s) caractere(s) %s" client="1" />
+    <phrase id="inputtooshort" value="Por favor, insira %s ou mais caracteres" client="1" />
+    <phrase id="loadingmore" value="Carregando mais..." class="spinner-border spinner-border-sm text-primary" client="1" />
+    <phrase id="maximumselected" value="Você só pode selecionar %s item(s)" client="1" />
+    <phrase id="noresults" value="Nenhum resultado encontrado" client="1" />
+    <phrase id="searching" value="Procurando..." class="spinner-border spinner-border-sm text-primary" client="1" />
+    <phrase id="removeallitems" value="Remover todos os itens" client="1" />
+    <phrase id="removeitem" value="Remover item" client="1" />
+  </global>
+  <project>
+    <phrase id="footertext" value="&amp;copy; 2022 - Museu de Astronomia e Ciências Afins - MAST" />
+    <menu id="476">
+      <phrase id="menutext" value="p pe v abreviados" />
+    </menu>
+    <menu id="477">
+      <phrase id="menutext" value="p pe v mudada ori" />
+    </menu>
+    <menu id="25">
+      <phrase id="menutext" value="Administração" />
+    </menu>
+    <menu id="472">
+      <phrase id="menutext" value="p pe lattes validado" />
+    </menu>
+    <menu id="241">
+      <phrase id="menutext" value="Tabelas principais" />
+    </menu>
+    <menu id="52">
+      <phrase id="menutext" value="Sobre pessoas" />
+    </menu>
+    <menu id="10">
+      <phrase id="menutext" value="Tabela pessoas " />
+    </menu>
+    <menu id="26">
+      <phrase id="menutext" value="Unificação de nomes de pessoas" />
+    </menu>
+    <menu id="54">
+      <phrase id="menutext" value="Log de nomes já acertados" />
+    </menu>
+    <menu id="108">
+      <phrase id="menutext" value="Dados dos processos" />
+    </menu>
+    <menu id="11">
+      <phrase id="menutext" value="Nº e datas das Atas" />
+    </menu>
+    <menu id="12">
+      <phrase id="menutext" value="Nº dos processos" />
+    </menu>
+    <menu id="210">
+      <phrase id="menutext" value="Sobre benefícios" />
+    </menu>
+    <menu id="83">
+      <phrase id="menutext" value="Tabela Benefícios" />
+    </menu>
+    <menu id="6">
+      <phrase id="menutext" value="Consulta em benefícíos" />
+    </menu>
+    <menu id="160">
+      <phrase id="menutext" value="Sobre instituições" />
+    </menu>
+    <menu id="13">
+      <phrase id="menutext" value="Instituições concatenadas" />
+    </menu>
+    <menu id="138">
+      <phrase id="menutext" value="Edição de instituições" />
+    </menu>
+    <menu id="167">
+      <phrase id="menutext" value="Unificação de instituições" />
+    </menu>
+    <menu id="166">
+      <phrase id="menutext" value="Log da unificação de instituições" />
+    </menu>
+    <menu id="284">
+      <phrase id="menutext" value="Sobre localidades" />
+    </menu>
+    <menu id="242">
+      <phrase id="menutext" value="Edição de localidades" />
+    </menu>
+    <menu id="14">
+      <phrase id="menutext" value="Localidades concatenadas" />
+    </menu>
+    <menu id="285">
+      <phrase id="menutext" value="Regiões/continentes" />
+    </menu>
+    <menu id="288">
+      <phrase id="menutext" value="Unificação de localidades" />
+    </menu>
+    <menu id="291">
+      <phrase id="menutext" value="Localidades das instituições" />
+    </menu>
+    <menu id="286">
+      <phrase id="menutext" value="Log das localidades unificadas" />
+    </menu>
+    <menu id="473">
+      <phrase id="menutext" value="p v be local n 1" />
+    </menu>
+    <menu id="137">
+      <phrase id="menutext" value="Tabelas de apoio" />
+    </menu>
+    <menu id="9">
+      <phrase id="menutext" value="Comissões" />
+    </menu>
+    <menu id="15">
+      <phrase id="menutext" value="Outros atributos" />
+    </menu>
+    <menu id="474" />
+    <menu id="369">
+      <phrase id="menutext" value="Tabelas auxiliares" />
+    </menu>
+    <menu id="292">
+      <phrase id="menutext" value="Planilhão" />
+    </menu>
+    <menu id="397">
+      <phrase id="menutext" value="Sobre Lattes" />
+    </menu>
+    <menu id="27">
+      <phrase id="menutext" value="Resumos do Lattes" />
+    </menu>
+    <menu id="17">
+      <phrase id="menutext" value="Planilha USP Lattes x Prosopon" />
+    </menu>
+    <menu id="398">
+      <phrase id="menutext" value="Tabelas originais" />
+    </menu>
+    <menu id="399">
+      <phrase id="menutext" value="Pessoas (p pe pessoa ori)" />
+    </menu>
+    <menu id="400">
+      <phrase id="menutext" value="Instituições (p in instituicao tree ori)" />
+    </menu>
+    <menu id="401">
+      <phrase id="menutext" value="Localidades (p be localidade tree ori)" />
+    </menu>
+    <menu id="469">
+      <phrase id="menutext" value="Acerto de instituições" />
+    </menu>
+    <menu id="82">
+      <phrase id="menutext" value="Operações especiais" />
+    </menu>
+    <menu id="55">
+      <phrase id="menutext" value="Reversão do acerto de nomes" />
+    </menu>
+    <menu id="408">
+      <phrase id="menutext" value="Atualizações no BD" />
+    </menu>
+    <menu id="168">
+      <phrase id="menutext" value="Informações do sistema" />
+    </menu>
+    <menu id="475">
+      <phrase id="menutext" value="Repositório do projeto" />
+    </menu>
+    <menu id="900">
+      <phrase id="menutext" value="Cadastros" />
+    </menu>
+    <menu id="901">
+      <phrase id="menutext" value="Anexos" />
+    </menu>
+    <menu id="902">
+      <phrase id="menutext" value="Biografias" />
+    </menu>
+    <menu id="468">
+      <phrase id="menutext" value="Atualizações no BD" />
+    </menu>
+    <menu id="346">
+      <phrase id="menutext" value="Segurança" />
+    </menu>
+    <menu id="1">
+      <phrase id="menutext" value="Usuários" />
+    </menu>
+    <menu id="287">
+      <phrase id="menutext" value="Auditoria" />
+    </menu>
+    <menu id="470">
+      <phrase id="menutext" value="p pe v pessoa comissao 2" />
+    </menu>
+    <menu id="471">
+      <phrase id="menutext" value="acertoinstn 1n 2" />
+    </menu>
+    <menu id="409" />
+    <menu id="402">
+      <phrase id="menutext" value="p es v totalprocesso aprovado" />
+    </menu>
+    <menu id="403">
+      <phrase id="menutext" value="p be v tipobenef concat" />
+    </menu>
+    <menu id="404">
+      <phrase id="menutext" value="p pe area conhecimento" />
+    </menu>
+    <menu id="405">
+      <phrase id="menutext" value="p es v ata processo aprovado" />
+    </menu>
+    <menu id="406">
+      <phrase id="menutext" value="Biografias" />
+    </menu>
+    <menu id="407">
+      <phrase id="menutext" value="Diagramas" />
+    </menu>
+    <menu id="289">
+      <phrase id="menutext" value="p v be local id 1" />
+    </menu>
+    <menu id="290">
+      <phrase id="menutext" value="Estatísticas2" />
+    </menu>
+    <menu id="162">
+      <phrase id="menutext" value="p v in instituicao n 1" />
+    </menu>
+    <menu id="163">
+      <phrase id="menutext" value="p pe superado revertido" />
+    </menu>
+    <menu id="18">
+      <phrase id="menutext" value="Início" />
+    </menu>
+    <menu id="53">
+      <phrase id="menutext" value="p pe superado" />
+    </menu>
+    <menu id="19" />
+    <menu id="21">
+      <phrase id="menutext" value="Exibe tree" />
+    </menu>
+    <menu id="22">
+      <phrase id="menutext" value="Exibe filtro" />
+    </menu>
+    <menu id="23" />
+    <menu id="24" />
+    <menu id="20">
+      <phrase id="menutext" value="Cria filtro tree" />
+    </menu>
+    <menu id="16">
+      <phrase id="menutext" value="p be setor" />
+    </menu>
+    <menu id="2">
+      <phrase id="menutext" value="p ge pein" />
+    </menu>
+    <menu id="3">
+      <phrase id="menutext" value="Pessoas" />
+    </menu>
+    <menu id="4">
+      <phrase id="menutext" value="Processos" />
+    </menu>
+    <menu id="5">
+      <phrase id="menutext" value="mosta" />
+    </menu>
+    <table id="acertoinstn1n2">
+      <phrase id="tblcaption" value="acertoinstn 1n 2" />
+      <field id="id">
+        <phrase id="fldcaption" value="id" />
+      </field>
+      <field id="acao">
+        <phrase id="fldcaption" value="acao" />
+      </field>
+      <field id="idnivel1">
+        <phrase id="fldcaption" value="id Nivel 1" />
+      </field>
+      <field id="idpain2">
+        <phrase id="fldcaption" value="id Pai N2" />
+      </field>
+      <field id="idnivel2">
+        <phrase id="fldcaption" value="id Nivel 2" />
+      </field>
+    </table>
+    <table id="admin">
+      <phrase id="tblcaption" value="Administração do Banco de Dados" />
+    </table>
+    <table id="atualizabd">
+      <phrase id="tblcaption" value="Atualizações no BD" />
+    </table>
+    <table id="c_ajax" />
+    <table id="c_cria_filtro_tree">
+      <phrase id="tblcaption" value="Cria filtro tree" />
+    </table>
+    <table id="c_exibe_filtro">
+      <phrase id="tblcaption" value="Exibe filtro" />
+    </table>
+    <table id="c_exibe_tree">
+      <phrase id="tblcaption" value="Exibe tree" />
+    </table>
+    <table id="c_get_instit" />
+    <table id="c_info">
+      <phrase id="tblcaption" value="Informações do sistema" />
+    </table>
+    <table id="confirma" />
+    <table id="diagrama">
+      <phrase id="tblcaption" value="Diagramas" />
+    </table>
+    <table id="estatistica" />
+    <table id="inicio" />
+    <table id="mast" />
+    <table id="p_at_atributo">
+      <phrase id="tblcaption" value="Outros atributos" />
+      <field id="idatributo">
+        <phrase id="fldcaption" value="#" />
+      </field>
+      <field id="nmatributo">
+        <phrase id="fldcaption" value="Nome do atributo" />
+        <phrase id="fldtagvalue1" value="categoriaAuxílio" />
+        <phrase id="fldtagcaption1" value="Categoria de auxílio" />
+        <phrase id="fldtagvalue2" value="categoriaBolsa" />
+        <phrase id="fldtagcaption2" value="Categoria de bolsa" />
+        <phrase id="fldtagvalue3" value="moeda" />
+        <phrase id="fldtagcaption3" value="Moeda" />
+        <phrase id="fldtagvalue4" value="nivel" />
+        <phrase id="fldtagcaption4" value="Nível de bolsa" />
+        <phrase id="fldtagvalue5" value="setor" />
+        <phrase id="fldtagcaption5" value="Setor" />
+        <phrase id="fldtagvalue6" value="tipoBenefício" />
+        <phrase id="fldtagcaption6" value="Tipo de benefício" />
+        <phrase id="fldtagvalue7" value="tipoDeliberação" />
+        <phrase id="fldtagcaption7" value="Tipo de deliberação" />
+        <phrase id="fldtagvalue8" value="tipoTrecho" />
+        <phrase id="fldtagcaption8" value="Tipo de trecho da viagem" />
+      </field>
+      <field id="vlatributo">
+        <phrase id="fldcaption" value="Valor do atributo" />
+      </field>
+      <field id="idsuperior">
+        <phrase id="fldcaption" value="id Superior" />
+      </field>
+    </table>
+    <table id="p_be_ata">
+      <phrase id="tblcaption" value="Nº e datas das Atas" />
+      <field id="idnumeroata">
+        <phrase id="fldcaption" value="#" />
+      </field>
+      <field id="numeroata">
+        <phrase id="fldcaption" value=" Nº da Ata" />
+      </field>
+      <field id="dtata">
+        <phrase id="fldcaption" value="Dt da  Ata" />
+      </field>
+    </table>
+    <table id="p_be_beneficio">
+      <phrase id="tblcaption" value="Benefícios" />
+      <field id="idgeral">
+        <phrase id="fldcaption" value="#" />
+      </field>
+      <field id="ano">
+        <phrase id="fldcaption" value="Ano" />
+      </field>
+      <field id="seqano">
+        <phrase id="fldcaption" value="Seq. no ano" />
+      </field>
+      <field id="idnumeroata">
+        <phrase id="fldcaption" value="Nº da Ata" />
+      </field>
+      <field id="pagprocesso">
+        <phrase id="fldcaption" value="Página do&lt;br&gt;processo" />
+      </field>
+      <field id="idnumeroprocesso">
+        <phrase id="fldcaption" value="Nº do processo" />
+      </field>
+      <field id="idnumeroprocessopai">
+        <phrase id="fldcaption" value="Nº do processo Pai" />
+      </field>
+      <field id="idcomissao">
+        <phrase id="fldcaption" value="Comissão" />
+      </field>
+      <field id="idsetor">
+        <phrase id="fldcaption" value="Setor" />
+      </field>
+      <field id="idnomebenefpf">
+        <phrase id="fldcaption" value="Nome do beneficiário" />
+      </field>
+      <field id="idinstit_vinculpf">
+        <phrase id="fldcaption" value="Instituição do beneficiário" />
+      </field>
+      <field id="idlocaliz_institvinculpf">
+        <phrase id="fldcaption" value="Localidade &lt;br&gt;da instituição" />
+      </field>
+      <field id="idinstit_benefpj">
+        <phrase id="fldcaption" value="Instituição beneficiária" />
+      </field>
+      <field id="idlocaliz_instit_benefpj">
+        <phrase id="fldcaption" value="Localidade &lt;br&gt;da instituição" />
+      </field>
+      <field id="idnomesolic">
+        <phrase id="fldcaption" value="Nome do solicitante" />
+      </field>
+      <field id="idinstit_vinculsolic">
+        <phrase id="fldcaption" value="Instituição do solicitante" />
+      </field>
+      <field id="idlocaliz_institvinculsolic">
+        <phrase id="fldcaption" value="Localidade da&lt;br&gt;instituição" />
+      </field>
+      <field id="idbenefdeliberacaotipo">
+        <phrase id="fldcaption" value="Deliberação" />
+      </field>
+      <field id="benefdeliberacaodescricao">
+        <phrase id="fldcaption" value="Texto da deliberação" />
+      </field>
+      <field id="idbeneftipo">
+        <phrase id="fldcaption" value="Tipo de benefício" />
+      </field>
+      <field id="infocomplementar">
+        <phrase id="fldcaption" value="Informações complementares" />
+      </field>
+      <field id="idbenefbolsacategoria">
+        <phrase id="fldcaption" value="Categoria de bolsa" />
+      </field>
+      <field id="idbenefbolsanivel">
+        <phrase id="fldcaption" value="Nível de bolsa" />
+      </field>
+      <field id="idbenefauxiliocategoria">
+        <phrase id="fldcaption" value="Categoria de auxílio" />
+      </field>
+      <field id="benefauxilionomeevento">
+        <phrase id="fldcaption" value="Nome do Evento" />
+      </field>
+      <field id="benefquantidade">
+        <phrase id="fldcaption" value="Quantidade" />
+      </field>
+      <field id="benefvalormensal">
+        <phrase id="fldcaption" value="Valor Mensal" />
+      </field>
+      <field id="benefcomplmensal">
+        <phrase id="fldcaption" value="Complemento Mensal" />
+      </field>
+      <field id="benefduracao">
+        <phrase id="fldcaption" value="Duração" />
+      </field>
+      <field id="idbenefbolsamoeda">
+        <phrase id="fldcaption" value="Bolsa - moeda" />
+      </field>
+      <field id="benefbolsamontante">
+        <phrase id="fldcaption" value="Bolsa - montante" />
+      </field>
+      <field id="idbenefauxiliomoeda">
+        <phrase id="fldcaption" value="Auxílio - moeda" />
+      </field>
+      <field id="benefauxiliomontante">
+        <phrase id="fldcaption" value="Auxílio - montante" />
+      </field>
+      <field id="idnomeorient">
+        <phrase id="fldcaption" value="Nome do orientador" />
+      </field>
+      <field id="idinstit_vinculorient">
+        <phrase id="fldcaption" value="Instituição&lt;br&gt;do orientador" />
+      </field>
+      <field id="idlocaliz_institvinculorient">
+        <phrase id="fldcaption" value="Localidade &lt;br&gt;da instituição" />
+      </field>
+      <field id="idbenefviagemorigem">
+        <phrase id="fldcaption" value="Viagem - Origem" />
+      </field>
+      <field id="idbenefviagemdestino">
+        <phrase id="fldcaption" value="Viagem - Destino" />
+      </field>
+      <field id="idbenefviagemtipotrecho">
+        <phrase id="fldcaption" value="Viagem - Tipo de  Trecho" />
+      </field>
+      <field id="idbenefviagempassagemmoeda">
+        <phrase id="fldcaption" value="Viagem -  Moeda da passagem" />
+      </field>
+      <field id="benefviagempassagemvalor">
+        <phrase id="fldcaption" value="Viagem -  Valor da passagem" />
+      </field>
+      <field id="idinstit_visitada">
+        <phrase id="fldcaption" value="Instituição visitada" />
+      </field>
+      <field id="idinstitvisitada_local">
+        <phrase id="fldcaption" value="Localidade &lt;br&gt;da instituição" />
+      </field>
+      <field id="idinstit_ministrante">
+        <phrase id="fldcaption" value="Instituição ministrante" />
+      </field>
+      <field id="idinstitministrante_local">
+        <phrase id="fldcaption" value="Localidade &lt;br&gt;da instituição" />
+      </field>
+    </table>
+    <table id="p_be_comissao_padrao">
+      <phrase id="tblcaption" value="Comissões" />
+      <field id="idcomissaopadrao">
+        <phrase id="fldcaption" value="#" />
+      </field>
+      <field id="comissaopadrao">
+        <phrase id="fldcaption" value="Comissão" />
+      </field>
+      <field id="idareacon">
+        <phrase id="fldcaption" value="id Area Con" />
+      </field>
+    </table>
+    <table id="p_be_localidade_superada">
+      <phrase id="tblcaption" value="Log das localidades unificadas" />
+      <field id="idsuperada">
+        <phrase id="fldcaption" value="#" />
+      </field>
+      <field id="idcorreto">
+        <phrase id="fldcaption" value="Localidade adotada" />
+      </field>
+      <field id="idori">
+        <phrase id="fldcaption" value="id Ori" />
+      </field>
+      <field id="nmlocalori">
+        <phrase id="fldcaption" value="Localidade substituída" />
+      </field>
+      <field id="idpaiori">
+        <phrase id="fldcaption" value="id Pai Ori" />
+      </field>
+      <field id="ondeori">
+        <phrase id="fldcaption" value="onde Ori" />
+      </field>
+      <field id="nivelori">
+        <phrase id="fldcaption" value="Nível" />
+      </field>
+      <field id="idregiaocontinenteori">
+        <phrase id="fldcaption" value="id Regiao Continente Ori" />
+      </field>
+      <field id="latitudeori">
+        <phrase id="fldcaption" value="latitude Ori" />
+      </field>
+      <field id="longitudeori">
+        <phrase id="fldcaption" value="longitude Ori" />
+      </field>
+      <field id="por">
+        <phrase id="fldcaption" value="por" />
+      </field>
+      <field id="quando">
+        <phrase id="fldcaption" value="quando" />
+      </field>
+    </table>
+    <table id="p_be_localidade_tree">
+      <phrase id="tblcaption" value="Localidades" />
+      <field id="id">
+        <phrase id="fldcaption" value="#" />
+      </field>
+      <field id="nmlocal">
+        <phrase id="fldcaption" value="Localidade" />
+      </field>
+      <field id="idpai">
+        <phrase id="fldcaption" value="Acima" />
+      </field>
+      <field id="onde">
+        <phrase id="fldcaption" value="Brasil/Exterior" />
+        <phrase id="fldtagvalue1" value="BRASIL" />
+        <phrase id="fldtagcaption1" value="Brasil" />
+        <phrase id="fldtagvalue2" value="EXTERIOR" />
+        <phrase id="fldtagcaption2" value="Exterior" />
+      </field>
+      <field id="nivel">
+        <phrase id="fldcaption" value="Nível" />
+        <phrase id="fldtagvalue1" value="1" />
+        <phrase id="fldtagcaption1" value="1" />
+        <phrase id="fldtagvalue2" value="2" />
+        <phrase id="fldtagcaption2" value="2" />
+      </field>
+      <field id="idregiaocontinente">
+        <phrase id="fldcaption" value="Região/Continente" />
+      </field>
+      <field id="latitude">
+        <phrase id="fldcaption" value="Latitude" />
+      </field>
+      <field id="longitude">
+        <phrase id="fldcaption" value="Longitude" />
+      </field>
+      <field id="flagnomecorreto">
+        <phrase id="fldcaption" value="Ações" />
+      </field>
+      <field id="idpaiold">
+        <phrase id="fldcaption" value="id Pai Old" />
+      </field>
+    </table>
+    <table id="p_be_localidade_tree_ori">
+      <phrase id="tblcaption" value="Localidades (p be localidade tree ori)" />
+      <field id="id">
+        <phrase id="fldcaption" value="#" />
+      </field>
+      <field id="nmlocal">
+        <phrase id="fldcaption" value="Localidade" />
+      </field>
+      <field id="idpai">
+        <phrase id="fldcaption" value="Acima" />
+      </field>
+      <field id="onde">
+        <phrase id="fldcaption" value="Brasil/Exterior" />
+        <phrase id="fldtagvalue1" value="BRASIL" />
+        <phrase id="fldtagcaption1" value="Brasil" />
+        <phrase id="fldtagvalue2" value="EXTERIOR" />
+        <phrase id="fldtagcaption2" value="Exterior" />
+      </field>
+      <field id="nivel">
+        <phrase id="fldcaption" value="Nível" />
+        <phrase id="fldtagvalue1" value="1" />
+        <phrase id="fldtagcaption1" value="1" />
+        <phrase id="fldtagvalue2" value="2" />
+        <phrase id="fldtagcaption2" value="2" />
+      </field>
+      <field id="idregiaocontinente">
+        <phrase id="fldcaption" value="Região/Continente" />
+      </field>
+      <field id="latitude">
+        <phrase id="fldcaption" value="Latitude" />
+      </field>
+      <field id="longitude">
+        <phrase id="fldcaption" value="Longitude" />
+      </field>
+      <field id="flagnomecorreto">
+        <phrase id="fldcaption" value="Ações" />
+      </field>
+      <field id="idpaiold">
+        <phrase id="fldcaption" value="id Pai Old" />
+      </field>
+    </table>
+    <table id="p_be_processo">
+      <phrase id="tblcaption" value="Nº dos processos" />
+      <field id="idnumeroprocesso">
+        <phrase id="fldcaption" value="#" />
+      </field>
+      <field id="numeroprocesso">
+        <phrase id="fldcaption" value="Nº do  Processo" />
+      </field>
+      <field id="idprocessopai">
+        <phrase id="fldcaption" value="Processo pai" />
+      </field>
+    </table>
+    <table id="p_be_regiao_continente">
+      <phrase id="tblcaption" value="Regiões/Continentes" />
+      <field id="idregiaocontinente">
+        <phrase id="fldcaption" value="#" />
+      </field>
+      <field id="regiaocontinente">
+        <phrase id="fldcaption" value="Região/Continente" />
+      </field>
+    </table>
+    <table id="p_be_setor">
+      <phrase id="tblcaption" value="p be setor" />
+      <field id="idsetor">
+        <phrase id="fldcaption" value="id Setor" />
+      </field>
+      <field id="setor">
+        <phrase id="fldcaption" value="setor" />
+      </field>
+    </table>
+    <table id="p_be_v_beneficio_semid">
+      <phrase id="tblcaption" value="Consulta em benefícíos" />
+      <field id="idgeral">
+        <phrase id="fldcaption" value="#" />
+      </field>
+      <field id="ano">
+        <phrase id="fldcaption" value="Ano" />
+      </field>
+      <field id="seqano">
+        <phrase id="fldcaption" value="Seq. no ano" />
+      </field>
+      <field id="numeroata">
+        <phrase id="fldcaption" value="Nº da ata" />
+      </field>
+      <field id="pagprocesso">
+        <phrase id="fldcaption" value="Página do&lt;br&gt;processo" />
+      </field>
+      <field id="numeroprocesso">
+        <phrase id="fldcaption" value="Nª do Processo" />
+      </field>
+      <field id="idnumeroprocessopai">
+        <phrase id="fldcaption" value="Nº do processo Pai" />
+      </field>
+      <field id="comissaopadrao">
+        <phrase id="fldcaption" value="Comissão" />
+      </field>
+      <field id="setor">
+        <phrase id="fldcaption" value="Setor" />
+      </field>
+      <field id="nmbenefpf">
+        <phrase id="fldcaption" value="Nome do beneficiário" />
+      </field>
+      <field id="nminstitbenefpf">
+        <phrase id="fldcaption" value="Instituição do beneficiário" />
+      </field>
+      <field id="nmlocalbenefpf">
+        <phrase id="fldcaption" value="Localidade da instituição do beneficiário" />
+      </field>
+      <field id="nminstitbenefpj">
+        <phrase id="fldcaption" value="Instituição beneficiária" />
+      </field>
+      <field id="nmlocalbenefpj">
+        <phrase id="fldcaption" value="Localidade da instituição beneficiária" />
+      </field>
+      <field id="nmsolic">
+        <phrase id="fldcaption" value="Nome do Solicitante" />
+      </field>
+      <field id="nminstitsolic">
+        <phrase id="fldcaption" value="Instituição do solicitante" />
+      </field>
+      <field id="nmlocalsolic">
+        <phrase id="fldcaption" value="Localidade da instituição do solicitante" />
+      </field>
+      <field id="benefdeliberacaotipo">
+        <phrase id="fldcaption" value="Tipo de deliberação" />
+      </field>
+      <field id="benefdeliberacaodescricao">
+        <phrase id="fldcaption" value="Texto da deliberação" />
+      </field>
+      <field id="benetipo">
+        <phrase id="fldcaption" value="Tipo de benefício" />
+      </field>
+      <field id="benefbolsacategoria">
+        <phrase id="fldcaption" value=" Bolsa -  Categoria" />
+      </field>
+      <field id="benefbolsanivel">
+        <phrase id="fldcaption" value="Bolsa - Nível" />
+      </field>
+      <field id="benefauxiliocategoria">
+        <phrase id="fldcaption" value="Auxílio -  Categoria" />
+      </field>
+      <field id="benefauxilionomeevento">
+        <phrase id="fldcaption" value="Nome do Evento" />
+      </field>
+      <field id="benefquantidade">
+        <phrase id="fldcaption" value="Quantidade" />
+      </field>
+      <field id="benefvalormensal">
+        <phrase id="fldcaption" value="Valor Mensal" />
+      </field>
+      <field id="benefcomplmensal">
+        <phrase id="fldcaption" value="Complemento Mensal" />
+      </field>
+      <field id="benefduracao">
+        <phrase id="fldcaption" value="Duração" />
+      </field>
+      <field id="benefbolsamoeda">
+        <phrase id="fldcaption" value="Bolsa - Moeda" />
+      </field>
+      <field id="benefbolsamontante">
+        <phrase id="fldcaption" value="Bolsa - Montante" />
+      </field>
+      <field id="benefauxiliomoeda">
+        <phrase id="fldcaption" value="Auxílio - Moeda" />
+      </field>
+      <field id="benefauxiliomontante">
+        <phrase id="fldcaption" value="Auxílio - montante" />
+      </field>
+      <field id="nmorient">
+        <phrase id="fldcaption" value="Nome do orientador" />
+      </field>
+      <field id="nminstitorient">
+        <phrase id="fldcaption" value="Instituição do orientador" />
+      </field>
+      <field id="nmlocalorient">
+        <phrase id="fldcaption" value="Localidade da instituição do orientador" />
+      </field>
+      <field id="benefviagemorigem">
+        <phrase id="fldcaption" value="Viagem - Origem" />
+      </field>
+      <field id="benefviagemdestino">
+        <phrase id="fldcaption" value="Viagem -  Destino" />
+      </field>
+      <field id="benefviagemtipotrecho">
+        <phrase id="fldcaption" value="Viagem - Tipo de Trecho" />
+      </field>
+      <field id="benefviagempassagemmoeda">
+        <phrase id="fldcaption" value="Viagem -  Moeda da passagem" />
+      </field>
+      <field id="benefviagempassagemvalor">
+        <phrase id="fldcaption" value="Viagem -  Valor da passagem" />
+      </field>
+      <field id="instit_visitada">
+        <phrase id="fldcaption" value="Instituição visitada" />
+      </field>
+      <field id="institvisitada_local">
+        <phrase id="fldcaption" value="Localidade da instituição visitada" />
+      </field>
+      <field id="instit_ministrante">
+        <phrase id="fldcaption" value="Instituição Ministrante" />
+      </field>
+      <field id="institministrante_local">
+        <phrase id="fldcaption" value="Localidade da instituição ministrante" />
+      </field>
+    </table>
+    <table id="p_be_v_in1_loc1">
+      <phrase id="tblcaption" value="Localidades das instituições" />
+      <field id="idinstitn1">
+        <phrase id="fldcaption" value="Instituição Principal" />
+      </field>
+      <field id="idlocaln1">
+        <phrase id="fldcaption" value="UF/País" />
+      </field>
+    </table>
+    <table id="p_be_v_tipobenef_concat">
+      <phrase id="tblcaption" value="p be v tipobenef concat" />
+      <field id="idgeral">
+        <phrase id="fldcaption" value="id Geral" />
+      </field>
+      <field id="tipoconcat">
+        <phrase id="fldcaption" value="tipo Concat" />
+      </field>
+    </table>
+    <table id="p_es_v_ata_processo_aprovado">
+      <phrase id="tblcaption" value="p es v ata processo aprovado" />
+      <field id="idnumeroata">
+        <phrase id="fldcaption" value="IDnumero Ata" />
+      </field>
+      <field id="idnumeroprocesso">
+        <phrase id="fldcaption" value="IDnumero Processo" />
+      </field>
+    </table>
+    <table id="p_es_v_resumo">
+      <phrase id="tblcaption" value="Estatísticas3" />
+      <field id="grupo">
+        <phrase id="fldcaption" value="TÓPICO" />
+      </field>
+      <field id="rotulo">
+        <phrase id="fldcaption" value="ÍTEM" />
+      </field>
+      <field id="quantidade">
+        <phrase id="fldcaption" value="QUANTIDADE" />
+      </field>
+      <field id="fracao">
+        <phrase id="fldcaption" value="% DO TOTAL DE&lt;BR&gt; PROCESOS APROVADOS" />
+      </field>
+    </table>
+    <table id="p_es_v_totalprocesso_aprovado">
+      <phrase id="tblcaption" value="p es v totalprocesso aprovado" />
+      <field id="totalprocessoaprovado">
+        <phrase id="fldcaption" value="total Processo Aprovado" />
+      </field>
+    </table>
+    <table id="p_ex_lattescvs">
+      <phrase id="tblcaption" value="Resumos do Lattes" />
+      <field id="id">
+        <phrase id="fldcaption" value="#" />
+      </field>
+      <field id="nmlattes">
+        <phrase id="fldcaption" value="Nome ou&lt;br&gt; parte do nome" />
+      </field>
+      <field id="nmreduzido">
+        <phrase id="fldcaption" value="Nome ou&lt;br&gt; parte do nome" />
+      </field>
+      <field id="titulacao">
+        <phrase id="fldcaption" value="Titulação" />
+      </field>
+      <field id="area">
+        <phrase id="fldcaption" value="Área" />
+      </field>
+      <field id="instituicao">
+        <phrase id="fldcaption" value="Instituição" />
+      </field>
+      <field id="ano">
+        <phrase id="fldcaption" value="Ano &lt;br&gt;titulação" />
+      </field>
+      <field id="resumo">
+        <phrase id="fldcaption" value="Resumo do currículo" />
+      </field>
+      <field id="codigo">
+        <phrase id="fldcaption" value="codigo" />
+      </field>
+      <field id="id10">
+        <phrase id="fldcaption" value="Acesso ao Lattes" />
+      </field>
+    </table>
+    <table id="p_ex_planilha">
+      <phrase id="tblcaption" value="Planilhão" />
+      <field id="idgeral">
+        <phrase id="fldcaption" value="id Geral" />
+      </field>
+      <field id="ano">
+        <phrase id="fldcaption" value="ano" />
+      </field>
+      <field id="seqano">
+        <phrase id="fldcaption" value="seq Ano" />
+      </field>
+      <field id="observbenef">
+        <phrase id="fldcaption" value="observbenef" />
+      </field>
+      <field id="numeroata">
+        <phrase id="fldcaption" value="numero Ata" />
+      </field>
+      <field id="dataata">
+        <phrase id="fldcaption" value="data Ata" />
+      </field>
+      <field id="paginaprocesso">
+        <phrase id="fldcaption" value="pagina Processo" />
+      </field>
+      <field id="numeroprocesso">
+        <phrase id="fldcaption" value="numero Processo" />
+      </field>
+      <field id="processopai">
+        <phrase id="fldcaption" value="processo Pai" />
+      </field>
+      <field id="comissao">
+        <phrase id="fldcaption" value="comissao" />
+      </field>
+      <field id="setor">
+        <phrase id="fldcaption" value="setor" />
+      </field>
+      <field id="nomebenefpf">
+        <phrase id="fldcaption" value="nome Benef PF" />
+      </field>
+      <field id="sexobenefpf">
+        <phrase id="fldcaption" value="sexo Benef PF" />
+      </field>
+      <field id="institn1vinculpf">
+        <phrase id="fldcaption" value="instit N1Vincul PF" />
+      </field>
+      <field id="institn2vinculpf">
+        <phrase id="fldcaption" value="instit N2Vincul PF" />
+      </field>
+      <field id="institn3vinculpf">
+        <phrase id="fldcaption" value="instit N3Vincul PF" />
+      </field>
+      <field id="localizbrasilinstitvinculpf">
+        <phrase id="fldcaption" value="localiz Brasil Instit Vincul PF" />
+      </field>
+      <field id="localizextinstitvinculpf">
+        <phrase id="fldcaption" value="localiz Ext Instit Vincul PF" />
+      </field>
+      <field id="institn1benefpj">
+        <phrase id="fldcaption" value="instit N1Benef PJ" />
+      </field>
+      <field id="institn2benefpj">
+        <phrase id="fldcaption" value="instit N2Benef PJ" />
+      </field>
+      <field id="institn3benefpj">
+        <phrase id="fldcaption" value="instit N3Benef PJ" />
+      </field>
+      <field id="localizbrasilinstitbenefpj">
+        <phrase id="fldcaption" value="localiz Brasil Instit Benef PJ" />
+      </field>
+      <field id="localizextinstitbenefpj">
+        <phrase id="fldcaption" value="localiz Ext Instit Benef PJ" />
+      </field>
+      <field id="nomesolic">
+        <phrase id="fldcaption" value="nome Solic" />
+      </field>
+      <field id="sexosolic">
+        <phrase id="fldcaption" value="sexo Solic" />
+      </field>
+      <field id="institn1vinculsolic">
+        <phrase id="fldcaption" value="instit N1Vincul Solic" />
+      </field>
+      <field id="institn2vinculsolic">
+        <phrase id="fldcaption" value="instit N2Vincul Solic" />
+      </field>
+      <field id="institn3vinculsolic">
+        <phrase id="fldcaption" value="instit N3Vincul Solic" />
+      </field>
+      <field id="localizbrasilinstitvinculsolic">
+        <phrase id="fldcaption" value="localiz Brasil Instit Vincul Solic" />
+      </field>
+      <field id="localizextinstitvinculsolic">
+        <phrase id="fldcaption" value="localiz Ext Instit Vincul Solic" />
+      </field>
+      <field id="benefdeliberacaotipo">
+        <phrase id="fldcaption" value="benef Deliberacao Tipo" />
+      </field>
+      <field id="benefdeliberacaodescricao">
+        <phrase id="fldcaption" value="benef Deliberacao Descricao" />
+      </field>
+      <field id="beneftipo">
+        <phrase id="fldcaption" value="benef Tipo" />
+      </field>
+      <field id="benefbolsacategoria">
+        <phrase id="fldcaption" value="benef Bolsa Categoria" />
+      </field>
+      <field id="benefbolsanivel">
+        <phrase id="fldcaption" value="benef Bolsa Nivel" />
+      </field>
+      <field id="benefauxiliocategoria">
+        <phrase id="fldcaption" value="benef Auxilio Categoria" />
+      </field>
+      <field id="benefauxilionomeevento">
+        <phrase id="fldcaption" value="benef Auxilio Nome Evento" />
+      </field>
+      <field id="benefquantidade">
+        <phrase id="fldcaption" value="benef Quantidade" />
+      </field>
+      <field id="benefvalormensal">
+        <phrase id="fldcaption" value="benef Valor Mensal" />
+      </field>
+      <field id="benefcomplementomensal">
+        <phrase id="fldcaption" value="benef Complemento Mensal" />
+      </field>
+      <field id="benefduracao">
+        <phrase id="fldcaption" value="benef Duracao" />
+      </field>
+      <field id="benefbolsamoeda">
+        <phrase id="fldcaption" value="benef Bolsa Moeda" />
+      </field>
+      <field id="benefbolsamontante">
+        <phrase id="fldcaption" value="benef Bolsa Montante" />
+      </field>
+      <field id="benefauxiliomoeda">
+        <phrase id="fldcaption" value="benef Auxilio Moeda" />
+      </field>
+      <field id="benefauxiliomontante">
+        <phrase id="fldcaption" value="benef Auxilio Montante" />
+      </field>
+      <field id="nomeorient">
+        <phrase id="fldcaption" value="nome Orient" />
+      </field>
+      <field id="sexoorient">
+        <phrase id="fldcaption" value="sexo Orient" />
+      </field>
+      <field id="institn1vinculorient">
+        <phrase id="fldcaption" value="instit N1Vincul Orient" />
+      </field>
+      <field id="institn2vinculorient">
+        <phrase id="fldcaption" value="instit N2Vincul Orient" />
+      </field>
+      <field id="institn3vinculorient">
+        <phrase id="fldcaption" value="instit N3Vincul Orient" />
+      </field>
+      <field id="benefviagembrasilouext">
+        <phrase id="fldcaption" value="benef Viagem Brasil Ou Ext" />
+      </field>
+      <field id="localizbrasilinstitvinculorient">
+        <phrase id="fldcaption" value="localiz Brasil Instit Vincul Orient" />
+      </field>
+      <field id="localizextinstitvinculorient">
+        <phrase id="fldcaption" value="localiz Ext Instit Vincul Orient" />
+      </field>
+      <field id="benefviagemorigembrasiluf">
+        <phrase id="fldcaption" value="benef Viagem Origem Brasil UF" />
+      </field>
+      <field id="benefviagemorigembrasilcidade">
+        <phrase id="fldcaption" value="benef Viagem Origem Brasil Cidade" />
+      </field>
+      <field id="benefviagemorigemextpais">
+        <phrase id="fldcaption" value="benef Viagem Origem Ext Pais" />
+      </field>
+      <field id="benefviagemorigemextcidade">
+        <phrase id="fldcaption" value="benef Viagem Origem Ext Cidade" />
+      </field>
+      <field id="benefviagemdestinobrasilouext">
+        <phrase id="fldcaption" value="benef Viagem Destino Brasil Ou Ext" />
+      </field>
+      <field id="benefviagemdestinobrasiluf">
+        <phrase id="fldcaption" value="benef Viagem Destino Brasil UF" />
+      </field>
+      <field id="benefviagemdestinobrasilcidade">
+        <phrase id="fldcaption" value="benef Viagem Destino Brasil Cidade" />
+      </field>
+      <field id="benefviagemdestinoextpais">
+        <phrase id="fldcaption" value="benef Viagem Destino Ext Pais" />
+      </field>
+      <field id="benefviagemdestinoextcidade">
+        <phrase id="fldcaption" value="benef Viagem Destino Ext Cidade" />
+      </field>
+      <field id="benefviagemtipotrecho">
+        <phrase id="fldcaption" value="benef Viagem Tipo Trecho" />
+      </field>
+      <field id="benefviagempassagemmoeda">
+        <phrase id="fldcaption" value="benef Viagem Passagem Moeda" />
+      </field>
+      <field id="benefviagempassagemvalor">
+        <phrase id="fldcaption" value="benef Viagem Passagem Valor" />
+      </field>
+      <field id="institn1visitada">
+        <phrase id="fldcaption" value="instit N1Visitada" />
+      </field>
+      <field id="institn2visitada">
+        <phrase id="fldcaption" value="instit N2Visitada" />
+      </field>
+      <field id="institn3visitada">
+        <phrase id="fldcaption" value="instit N3Visitada" />
+      </field>
+      <field id="institvisitadabrasilouext">
+        <phrase id="fldcaption" value="instit Visitada Brasil Ou Ext" />
+      </field>
+      <field id="institvisitadabrasilcidade">
+        <phrase id="fldcaption" value="instit Visitada Brasil Cidade" />
+      </field>
+      <field id="institvisitadabrasiluf">
+        <phrase id="fldcaption" value="instit Visitada Brasil UF" />
+      </field>
+      <field id="institvisitadaextpais">
+        <phrase id="fldcaption" value="instit Visitada Ext Pais" />
+      </field>
+      <field id="institvisitadaextcidade">
+        <phrase id="fldcaption" value="instit Visitada Ext Cidade" />
+      </field>
+      <field id="institn1ministrante">
+        <phrase id="fldcaption" value="instit N1Ministrante" />
+      </field>
+      <field id="institn2ministrante">
+        <phrase id="fldcaption" value="instit N2Ministrante" />
+      </field>
+      <field id="institn3ministrante">
+        <phrase id="fldcaption" value="instit N3Ministrante" />
+      </field>
+      <field id="institministrantebrasilouext">
+        <phrase id="fldcaption" value="instit Ministrante Brasil Ou Ext" />
+      </field>
+      <field id="institministrantebrasiluf">
+        <phrase id="fldcaption" value="instit Ministrante Brasil UF" />
+      </field>
+      <field id="institministrantebrasilcidade">
+        <phrase id="fldcaption" value="instit Ministrante Brasil Cidade" />
+      </field>
+      <field id="institministranteextpais">
+        <phrase id="fldcaption" value="instit Ministrante Ext Pais" />
+      </field>
+      <field id="institministranteextcidade">
+        <phrase id="fldcaption" value="instit Ministrante Ext Cidade" />
+      </field>
+    </table>
+    <table id="p_ge_audit">
+      <phrase id="tblcaption" value="Auditoria" />
+      <field id="idaudit">
+        <phrase id="fldcaption" value="#" />
+      </field>
+      <field id="dttransacao">
+        <phrase id="fldcaption" value="Dt da transação" />
+      </field>
+      <field id="script">
+        <phrase id="fldcaption" value="Script" />
+      </field>
+      <field id="usuario">
+        <phrase id="fldcaption" value="Usuário" />
+      </field>
+      <field id="acao">
+        <phrase id="fldcaption" value="Ação" />
+      </field>
+      <field id="tabela">
+        <phrase id="fldcaption" value="Tabela" />
+      </field>
+      <field id="campo">
+        <phrase id="fldcaption" value="Campo" />
+      </field>
+      <field id="chave">
+        <phrase id="fldcaption" value="Chave" />
+      </field>
+      <field id="valoranterior">
+        <phrase id="fldcaption" value="Valor anterior" />
+      </field>
+      <field id="valornovo">
+        <phrase id="fldcaption" value="Valor novo" />
+      </field>
+    </table>
+    <table id="p_ge_pein">
+      <phrase id="tblcaption" value="p ge pein" />
+      <field id="idpein">
+        <phrase id="fldcaption" value="id Pe In" />
+      </field>
+      <field id="idgeral">
+        <phrase id="fldcaption" value="id Geral" />
+      </field>
+      <field id="idpessoa">
+        <phrase id="fldcaption" value="id Pessoa" />
+      </field>
+      <field id="sexo">
+        <phrase id="fldcaption" value="sexo" />
+      </field>
+      <field id="areaconhecimento">
+        <phrase id="fldcaption" value="area Conhecimento" />
+      </field>
+      <field id="isbenef">
+        <phrase id="fldcaption" value="is Benef" />
+      </field>
+      <field id="issolic">
+        <phrase id="fldcaption" value="is Solic" />
+      </field>
+      <field id="isorient">
+        <phrase id="fldcaption" value="is Orient" />
+      </field>
+      <field id="ano">
+        <phrase id="fldcaption" value="ano" />
+      </field>
+      <field id="nmpessoa">
+        <phrase id="fldcaption" value="nm Pessoa" />
+      </field>
+      <field id="nmlocal">
+        <phrase id="fldcaption" value="nm Local" />
+      </field>
+      <field id="idareacon">
+        <phrase id="fldcaption" value="id Area Con" />
+      </field>
+      <field id="procano">
+        <phrase id="fldcaption" value="proc Ano" />
+      </field>
+      <field id="procnminstitut">
+        <phrase id="fldcaption" value="proc Nm Institut" />
+      </field>
+    </table>
+    <table id="p_ge_usuario">
+      <phrase id="tblcaption" value="Usuários" />
+      <field id="idusuario">
+        <phrase id="fldcaption" value="#" />
+      </field>
+      <field id="nmusuario">
+        <phrase id="fldcaption" value="Login" />
+      </field>
+      <field id="senha">
+        <phrase id="fldcaption" value="Senha" />
+      </field>
+      <field id="_userlevel">
+        <phrase id="fldcaption" value="UserLlevel" />
+        <phrase id="fldtagvalue1" value="-2" />
+        <phrase id="fldtagcaption1" value="Anonymous" />
+        <phrase id="fldtagvalue2" value="-1" />
+        <phrase id="fldtagcaption2" value="Administrator" />
+        <phrase id="fldtagvalue3" value="0" />
+        <phrase id="fldtagcaption3" value="Default" />
+        <phrase id="fldtagvalue4" value="1" />
+        <phrase id="fldtagcaption4" value="Edita" />
+        <phrase id="fldtagvalue5" value="2" />
+        <phrase id="fldtagcaption5" value="Consulta" />
+      </field>
+      <field id="_email">
+        <phrase id="fldcaption" value="email" />
+      </field>
+    </table>
+    <table id="p_ge_v_log_acerto">
+      <phrase id="tblcaption" value="Reversão do acerto de nomes" />
+      <field id="idsuperado">
+        <phrase id="fldcaption" value="ID no Log de acertos" />
+      </field>
+      <field id="nmpessoaori">
+        <phrase id="fldcaption" value="Nome substituida a reverter" />
+      </field>
+      <field id="por">
+        <phrase id="fldcaption" value="por" />
+      </field>
+      <field id="idlog">
+        <phrase id="fldcaption" value="ID no log de transações" />
+      </field>
+      <field id="nmtabela">
+        <phrase id="fldcaption" value="Tabela Alterada" />
+      </field>
+      <field id="idchave">
+        <phrase id="fldcaption" value="Chave primária" />
+      </field>
+      <field id="nmcampo">
+        <phrase id="fldcaption" value="Campo a reverter" />
+      </field>
+      <field id="intold">
+        <phrase id="fldcaption" value="ID anterior" />
+      </field>
+      <field id="intnew">
+        <phrase id="fldcaption" value="ID novo" />
+      </field>
+      <field id="strold">
+        <phrase id="fldcaption" value="String anterior" />
+      </field>
+      <field id="strnew">
+        <phrase id="fldcaption" value="String anterior" />
+      </field>
+      <field id="dtupdate">
+        <phrase id="fldcaption" value="Data do log" />
+      </field>
+      <field id="nmchave">
+        <phrase id="fldcaption" value="Nome do Campo chave" />
+      </field>
+    </table>
+    <table id="p_in_instituicao_tree">
+      <phrase id="tblcaption" value="Edição de instituições" />
+      <field id="idinstit">
+        <phrase id="fldcaption" value="#" />
+      </field>
+      <field id="nivel">
+        <phrase id="fldcaption" value="Nível" />
+        <phrase id="fldtagvalue1" value="1" />
+        <phrase id="fldtagcaption1" value="1" />
+        <phrase id="fldtagvalue2" value="2" />
+        <phrase id="fldtagcaption2" value="2" />
+        <phrase id="fldtagvalue3" value="3" />
+        <phrase id="fldtagcaption3" value="3" />
+      </field>
+      <field id="nminstit">
+        <phrase id="fldcaption" value="Instituição" />
+      </field>
+      <field id="nmrelacionado">
+        <phrase id="fldcaption" value="Nome relacionado" />
+      </field>
+      <field id="idpai">
+        <phrase id="fldcaption" value="Nível acima" />
+      </field>
+      <field id="flagnomecorreto">
+        <phrase id="fldcaption" value="flag Nome Correto" />
+      </field>
+    </table>
+    <table id="p_in_instituicao_tree_ori">
+      <phrase id="tblcaption" value="Instituições (p in instituicao tree ori)" />
+      <field id="idinstit">
+        <phrase id="fldcaption" value="#" />
+      </field>
+      <field id="idpai">
+        <phrase id="fldcaption" value="Nível acima" />
+      </field>
+      <field id="nivel">
+        <phrase id="fldcaption" value="Nível" />
+        <phrase id="fldtagvalue1" value="1" />
+        <phrase id="fldtagcaption1" value="1" />
+        <phrase id="fldtagvalue2" value="2" />
+        <phrase id="fldtagcaption2" value="2" />
+        <phrase id="fldtagvalue3" value="3" />
+        <phrase id="fldtagcaption3" value="3" />
+      </field>
+      <field id="nminstit">
+        <phrase id="fldcaption" value="Instituição" />
+      </field>
+      <field id="flagnomecorreto">
+        <phrase id="fldcaption" value="flag Nome Correto" />
+      </field>
+    </table>
+    <table id="p_in_superada">
+      <phrase id="tblcaption" value="Log da unificação de instituições" />
+      <field id="idsup">
+        <phrase id="fldcaption" value="#" />
+      </field>
+      <field id="idfica">
+        <phrase id="fldcaption" value="Instituição adotada" />
+      </field>
+      <field id="nmsai">
+        <phrase id="fldcaption" value="Instituição substituída" />
+      </field>
+      <field id="idsai">
+        <phrase id="fldcaption" value="ID da Instituição&lt;br&gt; substituída" />
+      </field>
+      <field id="por">
+        <phrase id="fldcaption" value="por" />
+      </field>
+      <field id="quando">
+        <phrase id="fldcaption" value="quando" />
+      </field>
+    </table>
+    <table id="p_pe_area_conhecimento">
+      <phrase id="tblcaption" value="p pe area conhecimento" />
+      <field id="idareacon">
+        <phrase id="fldcaption" value="id Area Con" />
+      </field>
+      <field id="areaconhecimento">
+        <phrase id="fldcaption" value="area Conhecimento" />
+      </field>
+    </table>
+    <table id="p_pe_lattes_usp">
+      <phrase id="tblcaption" value="Planilha USP Lattes x Prosopon" />
+      <field id="criterioderesolucaodenomes">
+        <phrase id="fldcaption" value="Criterio De&lt;br&gt; Resolucao&lt;br&gt;De Nomes" />
+      </field>
+      <field id="nomeoriginal">
+        <phrase id="fldcaption" value="Nome Original - Prosopon" />
+      </field>
+      <field id="linklattes">
+        <phrase id="fldcaption" value="Link Lattes" />
+      </field>
+      <field id="nomelattes">
+        <phrase id="fldcaption" value="Nome Lattes" />
+      </field>
+      <field id="cidadenatal">
+        <phrase id="fldcaption" value="Cidade Natal" />
+      </field>
+      <field id="dataatualizacao">
+        <phrase id="fldcaption" value="Data Atualizacao" />
+      </field>
+      <field id="horaatualizacao">
+        <phrase id="fldcaption" value="Hora Atualizacao" />
+      </field>
+      <field id="estadonatal">
+        <phrase id="fldcaption" value="Estado Natal" />
+      </field>
+      <field id="nacionalidade">
+        <phrase id="fldcaption" value="Nacionalidade" />
+      </field>
+      <field id="paisnatal">
+        <phrase id="fldcaption" value="Pais Natal" />
+      </field>
+      <field id="estadoenderecoprofissional">
+        <phrase id="fldcaption" value="Estado Endereco Profissional" />
+      </field>
+      <field id="paisenderecoprofissional">
+        <phrase id="fldcaption" value="Pais Endereco Profissional" />
+      </field>
+      <field id="cep">
+        <phrase id="fldcaption" value="CEP" />
+      </field>
+      <field id="cidadeenderecoprofissional">
+        <phrase id="fldcaption" value="Cidade Endereco Profissional" />
+      </field>
+      <field id="codigoinstituicaoprofissional">
+        <phrase id="fldcaption" value="Codigo Instituicao Profissional" />
+      </field>
+      <field id="codigodepartamento">
+        <phrase id="fldcaption" value="Codigo Departamento" />
+      </field>
+      <field id="nomedainstituicao">
+        <phrase id="fldcaption" value="Nome Da Instituicao" />
+      </field>
+      <field id="codigoorgao">
+        <phrase id="fldcaption" value="Codigo Orgao" />
+      </field>
+      <field id="nomedepartamento">
+        <phrase id="fldcaption" value="Nome Departamento" />
+      </field>
+      <field id="grandearea">
+        <phrase id="fldcaption" value="Grande Area" />
+      </field>
+      <field id="nomeorgao">
+        <phrase id="fldcaption" value="Nome Orgao" />
+      </field>
+      <field id="area">
+        <phrase id="fldcaption" value="Area" />
+      </field>
+      <field id="maiorformacaotitulacao">
+        <phrase id="fldcaption" value="Maior Formacao Titulacao" />
+      </field>
+      <field id="subarea">
+        <phrase id="fldcaption" value="Sub Area" />
+      </field>
+      <field id="iniciotitulacao">
+        <phrase id="fldcaption" value="Inicio Titulacao" />
+      </field>
+      <field id="localmaiorformacao">
+        <phrase id="fldcaption" value="Local Maior Formacao" />
+      </field>
+      <field id="fimtitulacao">
+        <phrase id="fldcaption" value="Fim Titulacao" />
+      </field>
+      <field id="nomedocargofuncao">
+        <phrase id="fldcaption" value="Nome Do Cargo Funcao" />
+      </field>
+      <field id="possuilivredocencia">
+        <phrase id="fldcaption" value="Possui Livre Docencia" />
+      </field>
+      <field id="inicioatuacao">
+        <phrase id="fldcaption" value="Inicio Atuacao" />
+      </field>
+      <field id="localatuacao">
+        <phrase id="fldcaption" value="Local Atuacao" />
+      </field>
+      <field id="fimatuacao">
+        <phrase id="fldcaption" value="Fim Atuacao" />
+      </field>
+      <field id="horassemanais">
+        <phrase id="fldcaption" value="Horas Semanais" />
+      </field>
+      <field id="identificacao">
+        <phrase id="fldcaption" value="Identificação" />
+      </field>
+      <field id="numvezesprofessorvisitante">
+        <phrase id="fldcaption" value="Num Vezes Professor Visitante" />
+      </field>
+      <field id="idlattes16">
+        <phrase id="fldcaption" value="id Lattes 16" />
+      </field>
+    </table>
+    <table id="p_pe_lattes_validado">
+      <phrase id="tblcaption" value="p pe lattes validado" />
+      <field id="idpessoa">
+        <phrase id="fldcaption" value="id Pessoa" />
+      </field>
+      <field id="lattesok">
+        <phrase id="fldcaption" value="lattes OK" />
+      </field>
+      <field id="idlattes16">
+        <phrase id="fldcaption" value="id Lattes 16" />
+      </field>
+    </table>
+    <table id="p_pe_pessoa">
+      <phrase id="tblcaption" value="Tabela pessoas " />
+      <field id="idpessoa">
+        <phrase id="fldcaption" value="ID" />
+      </field>
+      <field id="nmpessoa">
+        <phrase id="fldcaption" value="Nome" />
+      </field>
+      <field id="nmreduzido">
+        <phrase id="fldcaption" value="Nome reduzido" />
+      </field>
+      <field id="sexo">
+        <phrase id="fldcaption" value="Sexo" />
+      </field>
+      <field id="flagnomecorreto">
+        <phrase id="fldcaption" value="Campo auxiliar 2" />
+      </field>
+      <field id="idlattes10">
+        <phrase id="fldcaption" value="Link Lattes ID10" />
+      </field>
+      <field id="idlattes16">
+        <phrase id="fldcaption" value="Link Lates ID16" />
+      </field>
+      <field id="idlattes16back">
+        <phrase id="fldcaption" value="Link Lates ID16Backup" />
+      </field>
+      <field id="idcaso2">
+        <phrase id="fldcaption" value="id Caso 2" />
+      </field>
+      <field id="idareacon">
+        <phrase id="fldcaption" value="Área de conhecimento" />
+      </field>
+    </table>
+    <table id="p_pe_pessoa_ori">
+      <phrase id="tblcaption" value="Pessoas (p pe pessoa ori)" />
+      <field id="idpessoa">
+        <phrase id="fldcaption" value="#" />
+      </field>
+      <field id="nmpessoa">
+        <phrase id="fldcaption" value="Nome" />
+      </field>
+      <field id="nmreduzido">
+        <phrase id="fldcaption" value="Nome reduzido" />
+      </field>
+      <field id="sexo">
+        <phrase id="fldcaption" value="Sexo" />
+      </field>
+      <field id="idlattes10">
+        <phrase id="fldcaption" value="Link Lattes ID10" />
+      </field>
+    </table>
+    <table id="p_pe_superado">
+      <phrase id="tblcaption" value="p pe superado" />
+      <field id="idsuperado">
+        <phrase id="fldcaption" value="#" />
+      </field>
+      <field id="idpessoa">
+        <phrase id="fldcaption" value="id Pessoa" />
+      </field>
+      <field id="idpessoaori">
+        <phrase id="fldcaption" value="id Pessoa Ori" />
+      </field>
+      <field id="nmpessoaori">
+        <phrase id="fldcaption" value="nm Pessoa Ori" />
+      </field>
+      <field id="por">
+        <phrase id="fldcaption" value="por" />
+      </field>
+      <field id="quando">
+        <phrase id="fldcaption" value="ID da Pessoa" />
+      </field>
+    </table>
+    <table id="p_pe_superado_revertido">
+      <phrase id="tblcaption" value="p pe superado revertido" />
+      <field id="idrevertido">
+        <phrase id="fldcaption" value="id Revertido" />
+      </field>
+      <field id="idsuperado">
+        <phrase id="fldcaption" value="id Superado" />
+      </field>
+      <field id="idpessoa">
+        <phrase id="fldcaption" value="id Pessoa" />
+      </field>
+      <field id="idpessoaori">
+        <phrase id="fldcaption" value="id Pessoa Ori" />
+      </field>
+      <field id="nmpessoaori">
+        <phrase id="fldcaption" value="nm Pessoa Ori" />
+      </field>
+      <field id="por">
+        <phrase id="fldcaption" value="por" />
+      </field>
+      <field id="quando">
+        <phrase id="fldcaption" value="quando" />
+      </field>
+    </table>
+    <table id="p_pe_v_abreviados">
+      <phrase id="tblcaption" value="p pe v abreviados" />
+      <field id="idpessoa">
+        <phrase id="fldcaption" value="id Pessoa" />
+      </field>
+      <field id="nmpessoa">
+        <phrase id="fldcaption" value="nm Pessoa" />
+      </field>
+    </table>
+    <table id="p_pe_v_biografia">
+      <phrase id="tblcaption" value="Biografias" />
+      <field id="idpessoa">
+        <phrase id="fldcaption" value="#" />
+      </field>
+      <field id="nmpessoa">
+        <phrase id="fldcaption" value="CIENTISTA" />
+      </field>
+      <field id="arquivobio">
+        <phrase id="fldcaption" value="arquivo Bio" />
+      </field>
+    </table>
+    <table id="p_pe_v_mudada_ori">
+      <phrase id="tblcaption" value="p pe v mudada ori" />
+      <field id="idpessoa">
+        <phrase id="fldcaption" value="id Pessoa" />
+      </field>
+      <field id="nomeoriginal">
+        <phrase id="fldcaption" value="Nome original" />
+      </field>
+      <field id="nomemodificado">
+        <phrase id="fldcaption" value="Nome modificado" />
+      </field>
+    </table>
+    <table id="p_pe_v_pessoa_beneficio">
+      <phrase id="tblcaption" value="Processos" />
+      <phrase id="tblpagecaption1" value="Pessoas x benefícios" />
+      <field id="idgeral">
+        <phrase id="fldcaption" value="#" />
+      </field>
+      <field id="idpessoa">
+        <phrase id="fldcaption" value="PESSOA" />
+      </field>
+      <field id="idnumeroprocesso">
+        <phrase id="fldcaption" value="Nº DO PROCESSO" />
+      </field>
+      <field id="idbeneftipo">
+        <phrase id="fldcaption" value="TIPO DE BENEFÍCIO" />
+      </field>
+      <field id="ano">
+        <phrase id="fldcaption" value="ANO" />
+      </field>
+      <field id="seqano">
+        <phrase id="fldcaption" value="SEQ ANO" />
+      </field>
+      <field id="idnumeroata">
+        <phrase id="fldcaption" value="ATA DA DECISÃO DO CD" />
+      </field>
+      <field id="pagprocesso">
+        <phrase id="fldcaption" value="VISUALIZAR ATA" />
+      </field>
+      <field id="idnumeroprocessopai">
+        <phrase id="fldcaption" value="IDnumero Processo Pai" />
+      </field>
+      <field id="idcomissao">
+        <phrase id="fldcaption" value="COMISSÃO" />
+      </field>
+      <field id="idsetor">
+        <phrase id="fldcaption" value="Setor" />
+      </field>
+      <field id="idnomebenefpf">
+        <phrase id="fldcaption" value="BENEFICIÁRIO" />
+      </field>
+      <field id="idinstit_vinculpf">
+        <phrase id="fldcaption" value="INSTITUIÇÃO DO BENEFICIÁRIO" />
+      </field>
+      <field id="idlocaliz_institvinculpf">
+        <phrase id="fldcaption" value="LOCALIDADE DA INSTITUIÇÃO&lt;BR&gt; DO BENEFICIÁRIO" />
+      </field>
+      <field id="idinstit_benefpj">
+        <phrase id="fldcaption" value="INSTITUIÇÃO BENEFICIÁRIA" />
+      </field>
+      <field id="idlocaliz_instit_benefpj">
+        <phrase id="fldcaption" value="LOCALIDADE DA INSTITUIÇÃO&lt;BR&gt; BENEFICIÁRIA" />
+      </field>
+      <field id="idnomesolic">
+        <phrase id="fldcaption" value=" SOLICITANTE" />
+      </field>
+      <field id="idinstit_vinculsolic">
+        <phrase id="fldcaption" value="INSTITUIÇÃO DO SOLICITANTE" />
+      </field>
+      <field id="idlocaliz_institvinculsolic">
+        <phrase id="fldcaption" value="LOCALIDADE DA INSTITUIÇÃO&lt;BR&gt; DO SOLICITANTE" />
+      </field>
+      <field id="idbenefdeliberacaotipo">
+        <phrase id="fldcaption" value="DELIBERAÇÃO" />
+      </field>
+      <field id="benefdeliberacaodescricao">
+        <phrase id="fldcaption" value="DESCRIÇÃO DA DELIBERAÇÃO" />
+      </field>
+      <field id="infocomplementar">
+        <phrase id="fldcaption" value="Informações complementares" />
+      </field>
+      <field id="idbenefbolsacategoria">
+        <phrase id="fldcaption" value="CATEGORIA DE BOLSA" />
+      </field>
+      <field id="idbenefbolsanivel">
+        <phrase id="fldcaption" value="NÍVEL DE BOLSA" />
+      </field>
+      <field id="idbenefauxiliocategoria">
+        <phrase id="fldcaption" value="CATEGORIA DE AUXÍLIO" />
+      </field>
+      <field id="benefauxilionomeevento">
+        <phrase id="fldcaption" value="NOME DO EVENTO" />
+      </field>
+      <field id="benefquantidade">
+        <phrase id="fldcaption" value="QUANTIDADE" />
+      </field>
+      <field id="benefvalormensal">
+        <phrase id="fldcaption" value="VALOR MENSAL" />
+      </field>
+      <field id="benefcomplmensal">
+        <phrase id="fldcaption" value="COMPLEMENTO MENSAL" />
+      </field>
+      <field id="benefduracao">
+        <phrase id="fldcaption" value="DURAÇÃO" />
+      </field>
+      <field id="idbenefbolsamoeda">
+        <phrase id="fldcaption" value="MOEDA (BOLSA)" />
+      </field>
+      <field id="benefbolsamontante">
+        <phrase id="fldcaption" value="MONTANTE DA BOLSA" />
+      </field>
+      <field id="idbenefauxiliomoeda">
+        <phrase id="fldcaption" value="MOEDA DO AUXÍLIO" />
+      </field>
+      <field id="benefauxiliomontante">
+        <phrase id="fldcaption" value="MONTANTE DO AUXÍLIO" />
+      </field>
+      <field id="idnomeorient">
+        <phrase id="fldcaption" value="ORIENTADOR" />
+      </field>
+      <field id="idinstit_vinculorient">
+        <phrase id="fldcaption" value="INSTITUIÇÃO DO ORIENTADOR" />
+      </field>
+      <field id="idlocaliz_institvinculorient">
+        <phrase id="fldcaption" value="LOCALIDADE DA INSTITUIÇÃO&lt;BR&gt; DO ORIENTADOR" />
+      </field>
+      <field id="idbenefviagemorigem">
+        <phrase id="fldcaption" value="ORIGEM DA VIAGEM" />
+      </field>
+      <field id="idbenefviagemdestino">
+        <phrase id="fldcaption" value="DESTINO DA VIAGEM" />
+      </field>
+      <field id="idbenefviagemtipotrecho">
+        <phrase id="fldcaption" value="TIPO DE TRECHO DA VIAGEM" />
+      </field>
+      <field id="idbenefviagempassagemmoeda">
+        <phrase id="fldcaption" value="MOEDA DA PASSAGEM" />
+      </field>
+      <field id="benefviagempassagemvalor">
+        <phrase id="fldcaption" value="VALOR DA PASSAGEM" />
+      </field>
+      <field id="idinstit_visitada">
+        <phrase id="fldcaption" value="INSTITUIÇÃO VISITADA" />
+      </field>
+      <field id="idinstitvisitada_local">
+        <phrase id="fldcaption" value="LOCALIDADE DA INSTITUIÇÃO VISITADA" />
+      </field>
+      <field id="idinstit_ministrante">
+        <phrase id="fldcaption" value="INSTITUIÇÃO MINISTRANTE" />
+      </field>
+      <field id="idinstitministrante_local">
+        <phrase id="fldcaption" value="LOCALIDADE DA INSTITUIÇÃO&lt;BR&gt;MINISTRANTE" />
+      </field>
+    </table>
+    <table id="p_pe_v_pessoa_comissao2">
+      <phrase id="tblcaption" value="p pe v pessoa comissao 2" />
+      <field id="idpessoa">
+        <phrase id="fldcaption" value="id Pessoa" />
+      </field>
+      <field id="nmpessoa">
+        <phrase id="fldcaption" value="nm Pessoa" />
+      </field>
+      <field id="comissao1">
+        <phrase id="fldcaption" value="Comissao 1" />
+      </field>
+      <field id="comissao2">
+        <phrase id="fldcaption" value="Comissao 2" />
+      </field>
+      <field id="quant">
+        <phrase id="fldcaption" value="Quant" />
+      </field>
+    </table>
+    <table id="p_pe_v_pessoa_info">
+      <phrase id="tblcaption" value="Pessoas" />
+      <field id="idpessoa">
+        <phrase id="fldcaption" value="#" />
+      </field>
+      <field id="nmpessoa">
+        <phrase id="fldcaption" value="CIENTISTA" />
+      </field>
+      <field id="sexo">
+        <phrase id="fldcaption" value="GÊNERO" />
+        <phrase id="fldtagvalue1" value="F" />
+        <phrase id="fldtagcaption1" value="Feminino" />
+        <phrase id="fldtagvalue2" value="M" />
+        <phrase id="fldtagcaption2" value="Masculino" />
+      </field>
+      <field id="isbenef">
+        <phrase id="fldcaption" value="FUNÇÃO" />
+      </field>
+      <field id="idareacon">
+        <phrase id="fldcaption" value="COMISSÃO" />
+      </field>
+      <field id="areaconhecimento">
+        <phrase id="fldcaption" value="COMISSÃO" />
+      </field>
+      <field id="procnminstitut">
+        <phrase id="fldcaption" value="INSTITUIÇÃO" />
+      </field>
+      <field id="quant">
+        <phrase id="fldcaption" value="Contagem" />
+      </field>
+      <field id="campoextra">
+        <phrase id="fldcaption" value="campo Extra" />
+      </field>
+      <field id="issolic">
+        <phrase id="fldcaption" value="is Solic" />
+      </field>
+      <field id="isorient">
+        <phrase id="fldcaption" value="is Orient" />
+      </field>
+      <field id="procano">
+        <phrase id="fldcaption" value="ANO DO PROCESSO" />
+      </field>
+    </table>
+    <table id="p_pe_v_substitui_nome">
+      <phrase id="tblcaption" value="Unificação de nomes de pessoas" />
+      <field id="idpessoa">
+        <phrase id="fldcaption" value="#" />
+      </field>
+      <field id="nmpessoa">
+        <phrase id="fldcaption" value="Nome a adotar" />
+      </field>
+      <field id="flagnomecorreto">
+        <phrase id="fldcaption" value="Ações" />
+        <phrase id="fldtagvalue1" value="1" />
+        <phrase id="fldtagcaption1" value="Adotar" />
+        <phrase id="fldtagvalue2" value="2" />
+        <phrase id="fldtagcaption2" value="Substituir" />
+        <phrase id="fldtagvalue3" value="0" />
+        <phrase id="fldtagcaption3" value="Ignorar" />
+      </field>
+    </table>
+    <table id="p_pe_v_superados">
+      <phrase id="tblcaption" value="Log de nomes já acertados" />
+      <field id="idsuperado">
+        <phrase id="fldcaption" value="#" />
+      </field>
+      <field id="idpessoa">
+        <phrase id="fldcaption" value="ID da pessoa" />
+      </field>
+      <field id="nmpessoa">
+        <phrase id="fldcaption" value="Nome adotado" />
+      </field>
+      <field id="nmpessoaori">
+        <phrase id="fldcaption" value="Nome na Planilha" />
+      </field>
+      <field id="por">
+        <phrase id="fldcaption" value="por" />
+      </field>
+      <field id="quando">
+        <phrase id="fldcaption" value="quando" />
+      </field>
+    </table>
+    <table id="p_v_be_local_concat">
+      <phrase id="tblcaption" value="Localidades concatenadas" />
+      <field id="idlocal">
+        <phrase id="fldcaption" value="#" />
+      </field>
+      <field id="onde">
+        <phrase id="fldcaption" value="Brasil/Exterior" />
+        <phrase id="fldtagvalue1" value="BRASIL" />
+        <phrase id="fldtagcaption1" value="Brasil" />
+        <phrase id="fldtagvalue2" value="EXTERIOR" />
+        <phrase id="fldtagcaption2" value="Exterior" />
+      </field>
+      <field id="nmlocal">
+        <phrase id="fldcaption" value="Localidade" />
+      </field>
+    </table>
+    <table id="p_v_be_local_id1">
+      <phrase id="tblcaption" value="p v be local id 1" />
+      <field id="id">
+        <phrase id="fldcaption" value="id" />
+      </field>
+      <field id="idlocaln1">
+        <phrase id="fldcaption" value="id Local N1" />
+      </field>
+    </table>
+    <table id="p_v_be_local_n1">
+      <phrase id="tblcaption" value="p v be local n 1" />
+      <field id="idlocal">
+        <phrase id="fldcaption" value="id Local" />
+      </field>
+      <field id="onde">
+        <phrase id="fldcaption" value="onde" />
+      </field>
+      <field id="nmlocal">
+        <phrase id="fldcaption" value="nm Local" />
+      </field>
+    </table>
+    <table id="p_v_be_local_substituir">
+      <phrase id="tblcaption" value="Unificação de localidades" />
+      <field id="id">
+        <phrase id="fldcaption" value="%" />
+      </field>
+      <field id="nivel">
+        <phrase id="fldcaption" value="Nível" />
+        <phrase id="fldtagvalue1" value="1" />
+        <phrase id="fldtagcaption1" value="1" />
+        <phrase id="fldtagvalue2" value="2" />
+        <phrase id="fldtagcaption2" value="2" />
+      </field>
+      <field id="onde">
+        <phrase id="fldcaption" value="Brasil/Exterior" />
+        <phrase id="fldtagvalue1" value="BRASIL" />
+        <phrase id="fldtagcaption1" value="Brasil" />
+        <phrase id="fldtagvalue2" value="EXTERIOR" />
+        <phrase id="fldtagcaption2" value="Exterior" />
+      </field>
+      <field id="idpai">
+        <phrase id="fldcaption" value="UF/País" />
+      </field>
+      <field id="nmlocal">
+        <phrase id="fldcaption" value="Localidade a ser unificada" />
+      </field>
+      <field id="flagnomecorreto">
+        <phrase id="fldcaption" value="Ações" />
+        <phrase id="fldtagvalue1" value="1" />
+        <phrase id="fldtagcaption1" value="Adotar" />
+        <phrase id="fldtagvalue2" value="2" />
+        <phrase id="fldtagcaption2" value="Substituir" />
+        <phrase id="fldtagvalue3" value="0" />
+        <phrase id="fldtagcaption3" value="Ignorar" />
+        <phrase id="fldtagvalue4" value="" />
+        <phrase id="fldtagcaption4" value="" />
+      </field>
+      <field id="idpaiold">
+        <phrase id="fldcaption" value="id Pai Old" />
+      </field>
+    </table>
+    <table id="p_v_in_instituicao_concat">
+      <phrase id="tblcaption" value="Instituições concatenadas" />
+      <field id="idinstit">
+        <phrase id="fldcaption" value="#" />
+      </field>
+      <field id="nminstit_concat">
+        <phrase id="fldcaption" value="Instituição" />
+      </field>
+    </table>
+    <table id="p_v_in_instituicao_n1">
+      <phrase id="tblcaption" value="p v in instituicao n 1" />
+      <field id="idinstit">
+        <phrase id="fldcaption" value="id Instit" />
+      </field>
+      <field id="nminstit">
+        <phrase id="fldcaption" value="nm Instit" />
+      </field>
+    </table>
+    <table id="p_v_in_substitui_institut">
+      <phrase id="tblcaption" value="Unificação de instituições" />
+      <field id="idinstit">
+        <phrase id="fldcaption" value="#" />
+      </field>
+      <field id="nivel">
+        <phrase id="fldcaption" value="Nível" />
+        <phrase id="fldtagvalue1" value="1" />
+        <phrase id="fldtagcaption1" value="1" />
+        <phrase id="fldtagvalue2" value="2" />
+        <phrase id="fldtagcaption2" value="2" />
+        <phrase id="fldtagvalue3" value="3" />
+        <phrase id="fldtagcaption3" value="3" />
+      </field>
+      <field id="idpai">
+        <phrase id="fldcaption" value="ID do &lt;br&gt;Superior" />
+      </field>
+      <field id="nminstit">
+        <phrase id="fldcaption" value="Instituição a ser unificada" />
+      </field>
+      <field id="flagnomecorreto">
+        <phrase id="fldcaption" value="Ações" />
+        <phrase id="fldtagvalue1" value="1" />
+        <phrase id="fldtagcaption1" value="Adotar" />
+        <phrase id="fldtagvalue2" value="2" />
+        <phrase id="fldtagcaption2" value="Substituir" />
+        <phrase id="fldtagvalue3" value="0" />
+        <phrase id="fldtagcaption3" value="Ignorar" />
+      </field>
+    </table>
+    <table id="acertoinst">
+      <phrase id="tblcaption" value="Acerto de instituições" />
+    </table>
+    <table id="contato" />
+    <table id="lista_repositorio" />
+    <table id="cadastros">
+      <phrase id="tblcaption" value="Cadastros" />
+    </table>
+    <table id="acervo">
+      <phrase id="tblcaption" value="Acervo digital" />
+    </table>
+  </project>
+</ew-language>
