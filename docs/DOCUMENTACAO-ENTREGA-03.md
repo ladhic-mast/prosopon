@@ -20,8 +20,8 @@ separa o que foi observado do que não pôde ser testado.
 | 5 | Filtro por Tipo de deliberação | Atendido |
 | 6 | URLs permanentes (registro e busca) | Atendido |
 | 7 | Gestão de biografias | Atendido (página administrativa nova) |
-| 8 | Analytics / Google Tag Manager | Implementado em todas as páginas com a tag definitiva GTM-PF8CHRXG; validação no painel do Google pelo MAST pendente |
-| 9 | Versionamento e sanitização de credenciais | Parcial: Git e senhas fora do código feitos; auditoria em `/root`, troca das senhas e publicação no GitHub/Zenodo dependem do MAST |
+| 8 | Analytics / Google Tag Manager | Implementado em todas as páginas com a tag **provisória de teste** GTM-PF8CHRXG; falta o script/tag oficial do MAST (a troca é mecânica, nos 12 arquivos) |
+| 9 | Versionamento e sanitização de credenciais | Parcial: Git, senhas fora do código, senhas de usuário em hash e troca da maior parte das credenciais feitos (01/12/2026, etiqueta `entrega-03-r2`); troca da senha de SMTP e das contas `root`/`zenit156_admin` do MySQL, auditoria em `/root` e publicação no GitHub/Zenodo dependem do MAST |
 | 10 | Vínculo com o Zenith e dump com DOI | Campo editável criado; preenchimento das atas e depósito no Zenodo pendentes |
 
 ---
@@ -40,7 +40,7 @@ separa o que foi observado do que não pôde ser testado.
 - **Direitos de uso e como citar**: página `sobre-direitos-de-uso.html`, mesmo layout das
   demais páginas "Sobre". O item "DIREITOS DE USO E COMO CITAR" está no menu SOBRE de
   `index.html`, `sobre-*.html`, `contato.html`, `estatistica.php`, `pesquisa.php` e
-  `biografias.php`. **O texto é provisório**: deve ser elaborado/fornecido pela equipe do MAST.
+  `biografias.php`. **A página existe, mas sem o texto definitivo**: o texto deve ser fornecido pela equipe do MAST para ser inserido.
 - **Nova busca sem clicar em "Limpar"**: ao escolher um filtro novo, a pesquisa anterior é
   descartada automaticamente (`limparPesquisaAnterior()` em
   `base/models/PPeVPessoaInfoList.php`, acionado pelo parâmetro `novo=1`).
@@ -114,8 +114,8 @@ separa o que foi observado do que não pôde ser testado.
   todas as páginas públicas: `index.html`, `contato.html`, `mensagem-enviada.html`,
   `sobre-*.html` (5), `estatistica.php`, `pesquisa.php`, `biografias.php`, e no layout do
   painel (`base/views/layout.php`).
-- A tag inicial (GTM-P6P3T6KV) foi substituída em 01/12/2026 pela tag definitiva fornecida
-  pelo MAST (**GTM-PF8CHRXG**), nos mesmos 12 arquivos. Pacote: `correcao-tag-gtm/`
+- A tag inicial (GTM-P6P3T6KV) foi substituída em 01/12/2026 pela tag de teste
+  (**GTM-PF8CHRXG**), usada até o MAST fornecer o script oficial,, nos mesmos 12 arquivos. Pacote: `correcao-tag-gtm/`
   (`aplicar.sh`, `restaurar.sh`). O `noscript` usa o novo ID.
 - Observação técnica: o trecho fornecido carrega `gtm.js` e define `gtag()`, padrão do Google
   Analytics, e não o snippet oficial do Tag Manager (`dataLayer.push({'gtm.start': ...})`).
@@ -162,7 +162,7 @@ separa o que foi observado do que não pôde ser testado.
 | 404 "Rota 'biografias_admin'" | Rota registrada é `biografiasadmin` | Corrigido no model e na view |
 | "Várias comissões" ainda aparecia | Regex sem modificador UTF-8 | `/iu` em 3 arquivos |
 | GTM ausente em 9 páginas | Só havia em 3 | Tag adicionada em todas |
-| Troca da tag do Google | Tag definitiva fornecida pelo MAST | GTM-P6P3T6KV substituída por GTM-PF8CHRXG em 12 arquivos |
+| Troca da tag do Google | Tag de teste, até o MAST fornecer a oficial | GTM-P6P3T6KV substituída por GTM-PF8CHRXG em 12 arquivos |
 | Senhas no código | Credenciais literais em 6 arquivos | Movidas para `segredos.php` |
 
 ---
@@ -189,33 +189,38 @@ separa o que foi observado do que não pôde ser testado.
 
 - Nada foi testado em navegador: cliques nos filtros, menu SOBRE, página Biografias após
   login e botões de link permanente foram conferidos apenas pelo código e pelo HTML/HTTP.
-- Envio de e-mail pela página de Contato após a troca da senha SMTP.
+- Envio de e-mail pela página de Contato: testado pelo responsável em 01/12/2026 depois da rotação das credenciais (funcionou); a senha SMTP em si ainda não foi trocada.
 - Recebimento de dados no painel do Google Tag Manager.
 - Relatório da auditoria de credenciais: está em `/root` (sem acesso do usuário `dev`); o
   conteúdo não foi lido por este agente.
 - Funcionamento de "Acervo MAST"/Texto da ata para cada ata: os PDFs dependem de
   `arquivoZenith` ou do padrão histórico.
 
+**Atualização de 01/12/2026 (segurança):** o responsável aplicou as correções de segurança
+(senhas de usuário em hash, porta do banco fechada, bloqueio de `/.git` e `/docs`, remoção do arquivo
+`config.developmentx.php`, rotação de credenciais), com login, troca de senha, Contato e pesquisa
+pública testados. Detalhes restritos em `RECOMENDACOES-SEGURANCA-ENTREGA-03.md` (fora do Git).
+
 ---
 
 ## 5. Pendências do MAST
 
-1. **Texto** da página "Direitos de uso e como citar" (hoje provisório).
-2. **Validar a tag** GTM-PF8CHRXG no painel do Google (requisito condicionado à validação).
-3. **Trocar as credenciais** que estiveram expostas no código antigo: senha do MySQL
-   (incluindo `root`), conta de administração do painel, `API_LOGIN_PASSWORD` (fraca), chaves
-   JWT de `config.production.php`, `config.development.php` e `config.developmentx.php`, e
-   senha do SMTP. Registrar as novas no relatório restrito ou em um cofre de senhas.
-4. **Apagar** `base/src/config.developmentx.php` (tem senhas e erro de sintaxe; já está no
-   `.gitignore`).
+1. **Texto** da página "Direitos de uso e como citar" (página criada e publicada, aguardando o texto do MAST).
+2. **Fornecer o script/tag oficial do Google Tag Manager do MAST**, para substituir a tag de teste GTM-PF8CHRXG nos 12 arquivos (procedimento em `correcao-tag-gtm/`), e validar o recebimento no painel do Google.
+3. **Trocar as credenciais restantes**. Já trocadas em 01/12/2026: senha da conta `prosopon` do
+   MySQL, administração do painel, `API_LOGIN_PASSWORD` e chaves JWT. Faltam: senha do SMTP e
+   contas `root` e `zenit156_admin` do MySQL. Registrar as novas em um cofre de senhas.
+4. ~~Apagar `base/src/config.developmentx.php`~~ **Feito em 01/12/2026.**
 5. **Preencher `arquivoZenith`** das atas que não seguem o padrão `CNPq.T.1.2.002_<ano>.pdf`
    (hoje 0 de 689 atas têm o campo preenchido; todas usam o padrão histórico).
-6. **Criar o repositório no GitHub** e enviar:
-   `git remote add origin <url> && git push -u origin master --tags`
-   (a ramificação atual se chama `master`).
-7. **Zenodo (LADHIC)**: ligar o repositório ao Zenodo, gerar o dump atualizado
-   (estrutura + dados + dicionário, sem tabelas de usuários/senhas) e depositar nova versão
-   para obter o DOI, conforme `docs/VERSIONAMENTO.md`.
+6. **Criar o repositório no GitHub (conta do MAST) e compartilhar o acesso de escrita** com a pessoa
+   responsável pelo envio. O versionamento existe hoje apenas no servidor (etiquetas `entrega-03`,
+   `entrega-03-r1`, `entrega-03-r2`). Envio: `git remote add origin <url> && git push -u origin master --tags`
+   (a ramificação atual se chama `master`). Ver `docs/VERSIONAMENTO.md`.
+7. **Zenodo (LADHIC)**: compartilhar o acesso ao depósito existente (ou autorizar o envio) para a
+   primeira nova versão; gerar o dump atualizado (estrutura + dados + dicionário, sem as tabelas
+   `p_ge_usuario`, `usuario` e `p_ge_audit`) e depositar a versão para obter o DOI, conforme
+   `docs/VERSIONAMENTO.md`.
 8. **Revisar a base de proveniência**: só 2 de 3 anexos existentes têm proveniência
    preenchida.
 
@@ -236,3 +241,5 @@ Em `/home/dev/prosopon_entregas/entrega3/`:
 
 Backups das aplicações: `/var/backups/prosopon/` (um por etapa, com `restaurar.sh` para
 voltar).
+
+**Documentação para futuras implementações:** em andamento; `docs/VERSIONAMENTO.md` (rotina de entregas, GitHub e Zenodo) já está atualizado.
