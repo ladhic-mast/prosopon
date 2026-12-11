@@ -1,7 +1,7 @@
 # 4.5. Entrega 03 — Evolução Funcional, UX, Analytics e Versionamento
 
 Projeto Prosopon (MAST) — aplicação em `/var/www/html` (PHPMaker 2022, PHP/MySQL, Apache).
-Data de fechamento desta documentação: 01/12/2026.
+Data de fechamento desta documentação: 01/12/2026. Atualizada em 11/12/2026 com as correções pedidas na reunião do dia (seção 7).
 
 Este documento descreve, requisito por requisito, o que foi feito, onde está no código, o que
 foi conferido e o que ainda depende de ação do MAST. A seção "Estado de verificação" (item 4)
@@ -37,10 +37,12 @@ separa o que foi observado do que não pôde ser testado.
   `Texto da ata | Acervo MAST na pág. N`. Os dois links abrem o PDF da ata no Zenith
   (o primeiro na página do processo).
 - **"Documentos do processo" → "Anexos"**: `base/views/PPeVPessoaBeneficioView.php`.
-- **Direitos de uso e como citar**: página `sobre-direitos-de-uso.html`, mesmo layout das
-  demais páginas "Sobre". O item "DIREITOS DE USO E COMO CITAR" está no menu SOBRE de
-  `index.html`, `sobre-*.html`, `contato.html`, `estatistica.php`, `pesquisa.php` e
-  `biografias.php`. **A página existe, mas sem o texto definitivo**: o texto deve ser fornecido pela equipe do MAST para ser inserido.
+- **Direitos de uso** e **Como citar**: duas páginas separadas, `sobre-direitos-de-uso.html`
+  e `sobre-como-citar.html`, com o mesmo layout das demais páginas "Sobre". Os itens
+  "DIREITOS DE USO" e "COMO CITAR" estão no menu SOBRE de `index.html`, `sobre-*.html`,
+  `contato.html`, `estatistica.php`, `pesquisa.php` e `biografias.php`. **As páginas existem,
+  mas sem os textos definitivos**: os textos devem ser fornecidos pela equipe do MAST para
+  serem inseridos.
 - **Nova busca sem clicar em "Limpar"**: ao escolher um filtro novo, a pesquisa anterior é
   descartada automaticamente (`limparPesquisaAnterior()` em
   `base/models/PPeVPessoaInfoList.php`, acionado pelo parâmetro `novo=1`).
@@ -243,3 +245,31 @@ Backups das aplicações: `/var/backups/prosopon/` (um por etapa, com `restaurar
 voltar).
 
 **Documentação para futuras implementações:** em andamento; `docs/VERSIONAMENTO.md` (rotina de entregas, GitHub e Zenodo) já está atualizado.
+
+---
+
+## 7. Correções após a reunião de 11/12/2026 (ainda Entrega 03)
+
+Itens pedidos na reunião de 11/12/2026 e solicitações do mesmo dia. Fazem parte da Entrega 03.
+
+| # | Pedido | O que foi feito | Onde |
+|---|---|---|---|
+| 7.1 | Filtros da pesquisa cumulativos, aplicados só ao clicar em "Pesquisar" | Filtros da barra lateral (sexo, letra, auxílio, bolsa, estado, país, comissão, deliberação) deixam de aplicar ao selecionar; botão "Pesquisar" aplica todos de uma vez (E entre eles), somados à pesquisa simples/avançada. Valores validados no servidor | `pesquisa.php`; `base/models/PPeVPessoaInfo.php` (`recordsetSearching`) |
+| 7.2 | "Link permanente da busca" vira "Copiar link da busca", acima dos resultados, à direita | Botão inserido na barra da lista (dentro do iframe, por script) e removido da barra lateral. O link inclui filtros da barra e pesquisa simples. Pesquisa avançada (POST) não é incluída no link | `pesquisa.php` |
+| 7.3 | Comissões listadas uma abaixo da outra | Separador "; " trocado por quebra de linha, com os nomes escapados, no quadro do cientista e na ficha do processo | `PPeVPessoaInfo.php`, `PPeVPessoaBeneficio.php` |
+| 7.4 | Comissão "---" passa a "Informação não identificada" | Alteração de dados, feita no banco pelo responsável: `UPDATE p_be_comissao_padrao SET comissaoPadrao='Informação não identificada' WHERE idComissaoPadrao=0` | banco |
+| 7.5 | E-mail da página de Contato configurável no painel | Cartão "Página de contato do site" em `/base/admin` (só administrador), com e-mail de destino e cópia. Valores na tabela `p_ge_config` (criada por SQL); o formulário lê de lá, com os endereços antigos como padrão | `views/Admin.php`, `src/userfn.php` (`configSiteLer/Gravar`, `emailContatoDestino/Copia`), `views/Contato.php` |
+| 7.6 | Ficha: tirar "\| Acervo MAST" de "Visualizar ata" e mostrar "Proveniência" logo abaixo | Texto removido. Novo campo "Proveniência da Ata" no cadastro do benefício (coluna `p_be_beneficio.provenienciaAta`); a ficha mostra a linha "Proveniência" quando preenchida | `PBeBeneficio*.php` (models e views), `PPeVPessoaBeneficioView.php`, `lang/portuguese-prosopon.xml` |
+| 7.7 | Filtro lento (consulta de 40 min observada) | Provável causa: o filtro anterior era colado ao novo a cada chamada, repetindo subconsultas. Agora só é somado se ainda não estiver presente | `PPeVPessoaInfo.php` |
+| 7.8 | "Tipo de benefício" em caixa de seleção, como "Tipo de deliberação" | Título solto, caixa "Auxílio" e seletor "Bolsa" viraram um único seletor "Tipo de benefício" (Auxílio, Estágio/iniciação científica, Pesquisa, Pós-Graduação). Um tipo por vez. Espaçamento igualado ao das demais caixas (classe `lista-de-selecao-area-conhecimento`; a classe usada antes não tinha regra de CSS) | `pesquisa.php` |
+| 7.9 | Os dois botões "Pesquisar" fazerem a mesma busca | Botão ao lado do campo de texto passa a executar a busca completa (texto + filtros da barra lateral), e o botão dos filtros inclui o texto digitado. Interceptação do envio do formulário da lista (iframe) feita por script em `pesquisa.php`. Testados pelo responsável em 11/12/2026: botão dos filtros (filtros, texto+filtros, só texto) e botão superior, após reajuste | `pesquisa.php` |
+
+**Banco (aplicado pelo responsável em 11/12/2026):** `ALTER TABLE p_be_beneficio ADD COLUMN provenienciaAta VARCHAR(255)` (coluna confirmada com `SHOW COLUMNS`); tabela `p_ge_config` criada (`chave`, `valor`, `atualizadoEm`) com `contato.destino` e `contato.copia`. O `ALTER` ficou preso por bloqueio de metadados causado por uma consulta de filtro de 40 min (sessão encerrada com `KILL`).
+
+**Problema em aberto: envio de e-mail do Contato.** Em 11/12/2026 o formulário falha com "SMTP connect() failed ... Connection timed out". Teste feito a partir do servidor (IP interno omitido nesta versão pública): portas 465, 587 e 25 para `email-ssl.com.br` (191.252.112.194) sem resposta; portas 80 e 443 funcionam; `iptables` local sem regras (política ACCEPT). Hipótese: bloqueio de saída SMTP na rede/firewall do MAST ou do provedor (em 01/12/2026 o envio funcionava). Ação: solicitar à equipe de rede a liberação da saída TCP 465 para `email-ssl.com.br`. O formulário agora tem tempo limite de 15 s e mostra o erro em vez de ficar carregando.
+
+**Testes (11/12/2026, pelo responsável, em navegador):** todos os itens 7.1 a 7.9 foram testados e passaram, exceto o envio de e-mail do Contato (problema em aberto acima, encaminhado à chefia/TI do MAST em 11/12/2026). O tempo da consulta do item 7.7 não foi medido no banco.
+
+**Verificação de segurança antes da publicação (GitHub/Zenodo), 11/12/2026:** `base/src/segredos.php` está no `.gitignore` e nunca apareceu no histórico do Git; `Contato.php` e `config.*.php` leem as senhas de `segredos.php`; `userfnold.php`, `base/files/`, `base/upload/`, `*.bak` e `*.log` estão ignorados; nenhum remoto configurado e 5 commits com um único autor (`prosopon@mast.br`). Varreduras de senhas literais executadas pelo responsável em 11/12/2026 (padrões `password/pwd/secret/token/api_key` nos arquivos versionados, excluindo bibliotecas de terceiros): só retornaram o modelo `segredos.exemplo.php` (valores de exemplo) e bibliotecas (`bootstrap`, `swagger`); além disso, a chave `USER_PROFILE_SECRET` em `base/src/config.php` (6 caracteres, aparentemente o padrão do PHPMaker; origem a confirmar). No histórico dos 5 commits, duas varreduras (`Password`, `SERVER_PASSWORD`, `ADMIN_PASSWORD`, `['pass']`, `SECRET_KEY`, `API_LOGIN_PASSWORD`, `JWT_SECRET`, `DB_PASS`, `SERVER_USERNAME`) não encontraram segredos. Limite: são buscas por padrões comuns; para cobertura maior, usar `gitleaks detect --source . --redact`. A senha do SMTP não está no código versionado, mas ainda não foi trocada. Antes de publicar: fazer o commit das alterações de 11/12, não incluir no dump do Zenodo as tabelas `p_ge_usuario`, `usuario` e `p_ge_audit` (e, por precaução, `p_ge_config`), e não versionar `Contato.php.bak`.
+
+Pacote com `aplicar.sql` e `Contato.php` em `/home/dev/prosopon_entregas/entrega3/correcao-reuniao-20261211/`.

@@ -515,6 +515,7 @@ class PBeBeneficioAdd extends PBeBeneficio
         $this->benefDeliberacaoDescricao->setVisibility();
         $this->IDbenefTipo->setVisibility();
         $this->infoComplementar->setVisibility();
+        $this->provenienciaAta->setVisibility();
         $this->IDbenefBolsaCategoria->setVisibility();
         $this->IDbenefBolsaNivel->setVisibility();
         $this->IDbenefAuxilioCategoria->setVisibility();
@@ -987,6 +988,16 @@ class PBeBeneficioAdd extends PBeBeneficio
             }
         }
 
+        // Check field name 'provenienciaAta' first before field var 'x_provenienciaAta'
+        $val = $CurrentForm->hasValue("provenienciaAta") ? $CurrentForm->getValue("provenienciaAta") : $CurrentForm->getValue("x_provenienciaAta");
+        if (!$this->provenienciaAta->IsDetailKey) {
+            if (IsApi() && $val === null) {
+                $this->provenienciaAta->Visible = false; // Disable update for API request
+            } else {
+                $this->provenienciaAta->setFormValue($val);
+            }
+        }
+
         // Check field name 'IDbenefTipo' first before field var 'x_IDbenefTipo'
         $val = $CurrentForm->hasValue("IDbenefTipo") ? $CurrentForm->getValue("IDbenefTipo") : $CurrentForm->getValue("x_IDbenefTipo");
         if (!$this->IDbenefTipo->IsDetailKey) {
@@ -1264,6 +1275,7 @@ class PBeBeneficioAdd extends PBeBeneficio
         $this->benefDeliberacaoDescricao->CurrentValue = $this->benefDeliberacaoDescricao->FormValue;
         $this->IDbenefTipo->CurrentValue = $this->IDbenefTipo->FormValue;
         $this->infoComplementar->CurrentValue = $this->infoComplementar->FormValue;
+        $this->provenienciaAta->CurrentValue = $this->provenienciaAta->FormValue;
         $this->IDbenefBolsaCategoria->CurrentValue = $this->IDbenefBolsaCategoria->FormValue;
         $this->IDbenefBolsaNivel->CurrentValue = $this->IDbenefBolsaNivel->FormValue;
         $this->IDbenefAuxilioCategoria->CurrentValue = $this->IDbenefAuxilioCategoria->FormValue;
@@ -1358,6 +1370,7 @@ class PBeBeneficioAdd extends PBeBeneficio
         $this->benefDeliberacaoDescricao->setDbValue($row['benefDeliberacaoDescricao']);
         $this->IDbenefTipo->setDbValue($row['IDbenefTipo']);
         $this->infoComplementar->setDbValue($row['infoComplementar']);
+        $this->provenienciaAta->setDbValue($row['provenienciaAta']);
         $this->IDbenefBolsaCategoria->setDbValue($row['IDbenefBolsaCategoria']);
         $this->IDbenefBolsaNivel->setDbValue($row['IDbenefBolsaNivel']);
         $this->IDbenefAuxilioCategoria->setDbValue($row['IDbenefAuxilioCategoria']);
@@ -1409,6 +1422,7 @@ class PBeBeneficioAdd extends PBeBeneficio
         $row['benefDeliberacaoDescricao'] = $this->benefDeliberacaoDescricao->DefaultValue;
         $row['IDbenefTipo'] = $this->IDbenefTipo->DefaultValue;
         $row['infoComplementar'] = $this->infoComplementar->DefaultValue;
+        $row['provenienciaAta'] = $this->provenienciaAta->DefaultValue;
         $row['IDbenefBolsaCategoria'] = $this->IDbenefBolsaCategoria->DefaultValue;
         $row['IDbenefBolsaNivel'] = $this->IDbenefBolsaNivel->DefaultValue;
         $row['IDbenefAuxilioCategoria'] = $this->IDbenefAuxilioCategoria->DefaultValue;
@@ -1526,6 +1540,9 @@ class PBeBeneficioAdd extends PBeBeneficio
 
         // infoComplementar
         $this->infoComplementar->RowCssClass = "row";
+
+        // provenienciaAta
+        $this->provenienciaAta->RowCssClass = "row";
 
         // IDbenefBolsaCategoria
         $this->IDbenefBolsaCategoria->RowCssClass = "row";
@@ -1927,6 +1944,10 @@ class PBeBeneficioAdd extends PBeBeneficio
             // infoComplementar
             $this->infoComplementar->ViewValue = $this->infoComplementar->CurrentValue;
             $this->infoComplementar->ViewCustomAttributes = "";
+
+            // provenienciaAta
+            $this->provenienciaAta->ViewValue = $this->provenienciaAta->CurrentValue;
+            $this->provenienciaAta->ViewCustomAttributes = "";
 
             // IDbenefTipo
             $curVal = strval($this->IDbenefTipo->CurrentValue);
@@ -2457,6 +2478,10 @@ class PBeBeneficioAdd extends PBeBeneficio
             $this->infoComplementar->LinkCustomAttributes = "";
             $this->infoComplementar->HrefValue = "";
 
+            // provenienciaAta
+            $this->provenienciaAta->LinkCustomAttributes = "";
+            $this->provenienciaAta->HrefValue = "";
+
             // IDbenefTipo
             $this->IDbenefTipo->LinkCustomAttributes = "";
             $this->IDbenefTipo->HrefValue = "";
@@ -2945,6 +2970,11 @@ class PBeBeneficioAdd extends PBeBeneficio
             $this->infoComplementar->setupEditAttributes();
             $this->infoComplementar->EditCustomAttributes = "";
             $this->infoComplementar->EditValue = HtmlEncode($this->infoComplementar->CurrentValue);
+
+            // provenienciaAta
+            $this->provenienciaAta->setupEditAttributes();
+            $this->provenienciaAta->EditCustomAttributes = "";
+            $this->provenienciaAta->EditValue = HtmlEncode($this->provenienciaAta->CurrentValue);
 
             // IDbenefTipo
             $this->IDbenefTipo->setupEditAttributes();
@@ -3574,6 +3604,10 @@ class PBeBeneficioAdd extends PBeBeneficio
             $this->infoComplementar->LinkCustomAttributes = "";
             $this->infoComplementar->HrefValue = "";
 
+            // provenienciaAta
+            $this->provenienciaAta->LinkCustomAttributes = "";
+            $this->provenienciaAta->HrefValue = "";
+
             // IDbenefTipo
             $this->IDbenefTipo->LinkCustomAttributes = "";
             $this->IDbenefTipo->HrefValue = "";
@@ -3811,6 +3845,11 @@ class PBeBeneficioAdd extends PBeBeneficio
                 $this->infoComplementar->addErrorMessage(str_replace("%s", $this->infoComplementar->caption(), $this->infoComplementar->RequiredErrorMessage));
             }
         }
+        if ($this->provenienciaAta->Required) {
+            if (!$this->provenienciaAta->IsDetailKey && EmptyValue($this->provenienciaAta->FormValue)) {
+                $this->provenienciaAta->addErrorMessage(str_replace("%s", $this->provenienciaAta->caption(), $this->provenienciaAta->RequiredErrorMessage));
+            }
+        }
         if ($this->IDbenefTipo->Required) {
             if (!$this->IDbenefTipo->IsDetailKey && (EmptyValue($this->IDbenefTipo->FormValue) || strval($this->IDbenefTipo->FormValue) === "0")) {
                 $this->IDbenefTipo->addErrorMessage(str_replace("%s", $this->IDbenefTipo->caption(), $this->IDbenefTipo->RequiredErrorMessage));
@@ -4037,6 +4076,9 @@ class PBeBeneficioAdd extends PBeBeneficio
 
         // infoComplementar
         $this->infoComplementar->setDbValueDef($rsnew, $this->infoComplementar->CurrentValue, null, false);
+
+        // provenienciaAta
+        $this->provenienciaAta->setDbValueDef($rsnew, $this->provenienciaAta->CurrentValue, null, false);
 
         // IDbenefTipo
         $this->IDbenefTipo->setDbValueDef($rsnew, $this->IDbenefTipo->CurrentValue, 0, strval($this->IDbenefTipo->CurrentValue ?? "") == "");

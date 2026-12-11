@@ -36,15 +36,17 @@ if(isset($_GET["email"])){
 	$Email->Port=465;//$CONFIG["SMTP"]["SERVER_PORT"];//"465";
 	$Email->SMTPDebug=0;
 	$Email->SMTPSecure="ssl";
+	$Email->Timeout=15;
 
 	//$Email->Encoding = 'base64';
 	$Email->CharSet = 'UTF-8';
 	$Email->IsHTML(true);
 	//Cópia para o MAST
-	$Email->AddCC('suporte-prosopon@mast.br', 'Suporte Prosopon');
+	$copiaContato = emailContatoCopia();
+	if ($copiaContato != "") $Email->AddCC($copiaContato, 'Suporte Prosopon');
 	$Email->Body = $mensagem;
 	
-	$Email->addAddress("mast@ecj.com.br",'Suporte');
+	$Email->addAddress(emailContatoDestino(),'Suporte');
 	$Email->From = "mast@ecj.com.br";//$CONFIG["SMTP"]["SERVER_USERNAME"];
 	$Email->Name="mast@ecj.com.br";
 	$Email->Sender ="mast@ecj.com.br";//$CONFIG["SMTP"]["SERVER_USERNAME"];

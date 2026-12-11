@@ -549,6 +549,7 @@ class PBeBeneficioView extends PBeBeneficio
         $this->benefDeliberacaoDescricao->setVisibility();
         $this->IDbenefTipo->setVisibility();
         $this->infoComplementar->setVisibility();
+        $this->provenienciaAta->setVisibility();
         $this->IDbenefBolsaCategoria->setVisibility();
         $this->IDbenefBolsaNivel->setVisibility();
         $this->IDbenefAuxilioCategoria->setVisibility();
@@ -842,6 +843,7 @@ class PBeBeneficioView extends PBeBeneficio
         $this->benefDeliberacaoDescricao->setDbValue($row['benefDeliberacaoDescricao']);
         $this->IDbenefTipo->setDbValue($row['IDbenefTipo']);
         $this->infoComplementar->setDbValue($row['infoComplementar']);
+        $this->provenienciaAta->setDbValue($row['provenienciaAta']);
         $this->IDbenefBolsaCategoria->setDbValue($row['IDbenefBolsaCategoria']);
         $this->IDbenefBolsaNivel->setDbValue($row['IDbenefBolsaNivel']);
         $this->IDbenefAuxilioCategoria->setDbValue($row['IDbenefAuxilioCategoria']);
@@ -893,6 +895,7 @@ class PBeBeneficioView extends PBeBeneficio
         $row['benefDeliberacaoDescricao'] = $this->benefDeliberacaoDescricao->DefaultValue;
         $row['IDbenefTipo'] = $this->IDbenefTipo->DefaultValue;
         $row['infoComplementar'] = $this->infoComplementar->DefaultValue;
+        $row['provenienciaAta'] = $this->provenienciaAta->DefaultValue;
         $row['IDbenefBolsaCategoria'] = $this->IDbenefBolsaCategoria->DefaultValue;
         $row['IDbenefBolsaNivel'] = $this->IDbenefBolsaNivel->DefaultValue;
         $row['IDbenefAuxilioCategoria'] = $this->IDbenefAuxilioCategoria->DefaultValue;
@@ -979,6 +982,8 @@ class PBeBeneficioView extends PBeBeneficio
         // IDbenefTipo
 
         // infoComplementar
+
+        // provenienciaAta
 
         // IDbenefBolsaCategoria
 
@@ -1356,6 +1361,10 @@ class PBeBeneficioView extends PBeBeneficio
             // infoComplementar
             $this->infoComplementar->ViewValue = $this->infoComplementar->CurrentValue;
             $this->infoComplementar->ViewCustomAttributes = "";
+
+            // provenienciaAta
+            $this->provenienciaAta->ViewValue = $this->provenienciaAta->CurrentValue;
+            $this->provenienciaAta->ViewCustomAttributes = "";
 
             // IDbenefTipo
             $curVal = strval($this->IDbenefTipo->CurrentValue);
@@ -1908,6 +1917,11 @@ class PBeBeneficioView extends PBeBeneficio
             $this->infoComplementar->LinkCustomAttributes = "";
             $this->infoComplementar->HrefValue = "";
             $this->infoComplementar->TooltipValue = "";
+
+            // provenienciaAta
+            $this->provenienciaAta->LinkCustomAttributes = "";
+            $this->provenienciaAta->HrefValue = "";
+            $this->provenienciaAta->TooltipValue = "";
 
             // IDbenefTipo
             $this->IDbenefTipo->LinkCustomAttributes = "";

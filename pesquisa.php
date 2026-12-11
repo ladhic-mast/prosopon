@@ -2,6 +2,7 @@
 <?php
 $bioId=0;
     session_start();
+unset($_SESSION["BARRA_FILTROS"]);
 // checa se vem das biografias
 if (isset($_SESSION["FROMBIO"])){
 	if($_SESSION["FROMBIO"]=="1"){
@@ -70,6 +71,129 @@ try {
 <!-- Link Java Script de pesquisa -->
     <script src="js/funcoes.js?v=<?php echo filemtime(__DIR__ . "/js/funcoes.js"); ?>"></script>
 
+
+<script>
+var generoMarcado = null;
+function alternaGenero(radio){
+    if (generoMarcado === radio.value) {
+        radio.checked = false;
+        generoMarcado = null;
+    } else {
+        generoMarcado = radio.value;
+    }
+}
+function filtrosDaBarra(){
+    var p = new URLSearchParams();
+    var m;
+    if (generoMarcado) p.set('g', generoMarcado);
+    var sel = function(id){ var e = document.getElementById(id); return (e && e.selectedIndex > 0) ? e.value : ''; };
+    if ((m = sel('letra').match(/\u00a8(.)\u00a8/))) p.set('l', m[1]);
+    var tipo = sel('tipo');
+    if (tipo === 'aux') p.set('aux', '1');
+    else if ((m = tipo.match(/IDbenefBolsaCategoria=(\d+)/))) p.set('bolsa', m[1]);
+    if ((m = sel('estado').match(/\u00a8(.+)\u00a8/))) p.set('est', m[1]);
+    if ((m = sel('pais').match(/\u00a8(.+)\u00a8/))) p.set('pais', m[1]);
+    if ((m = sel('comissao').match(/comissao=(\d+)/))) p.set('comissao', m[1]);
+    if ((m = sel('deliberacao').match(/deliberacao=(\d+)/))) p.set('deliberacao', m[1]);
+    return p;
+}
+var CHAVES_BARRA = ['bf','g','l','aux','bolsa','est','pais','comissao','deliberacao'];
+var buscaAtual = '';
+function parametrosDaBusca(){
+    var frame = document.getElementById('ifprosopon');
+    var p = new URLSearchParams();
+    try {
+        var q = new URLSearchParams(frame.contentWindow.location.search);
+        if (q.get('cmd') === 'search') {
+            q.forEach(function(v, k){
+                if (['start','_','novo','manter','order','ordertype'].indexOf(k) < 0) p.append(k, v);
+            });
+            return p;
+        }
+    } catch (e) {}
+    if (buscaAtual) return new URLSearchParams(buscaAtual);
+    return p;
+}
+function pesquisarFiltros(){
+    var p = parametrosDaBusca();
+    try {
+        var d = document.getElementById('ifprosopon').contentDocument;
+        var campoTexto = d.getElementById('psearch');
+        if (campoTexto) {
+            if (campoTexto.value.trim() !== '') p.set('psearch', campoTexto.value.trim()); else p.delete('psearch');
+            var tipoTexto = d.querySelector('input[name="psearchtype"]');
+            if (tipoTexto && tipoTexto.value !== '') p.set('psearchtype', tipoTexto.value);
+        }
+    } catch (e) {}
+    CHAVES_BARRA.forEach(function(k){ p.delete(k); });
+    p.set('cmd', 'search');
+    p.set('bf', '1');
+    filtrosDaBarra().forEach(function(v, k){ p.set(k, v); });
+    buscaAtual = p.toString();
+    p.set('_', Date.now());
+    document.getElementById('ifprosopon').src = 'base/ppevpessoainfolist?' + p.toString();
+}
+function inserirBotaoCopiar(){
+    var frame = document.getElementById('ifprosopon');
+    ligarPesquisaSuperior();
+    try {
+        var doc = frame.contentDocument;
+        if (!doc || doc.getElementById('botao-copiar-link')) return;
+        var linha = doc.querySelector('.ew-extended-search .row');
+        if (!linha) return;
+        var col = doc.createElement('div');
+        col.className = 'col-sm-auto ms-sm-auto px-0 mb-3 text-end';
+        var b = doc.createElement('button');
+        b.type = 'button';
+        b.id = 'botao-copiar-link';
+        b.className = 'btn btn-outline-secondary';
+        b.textContent = 'Copiar link da busca';
+        b.title = 'Copiar o endereço desta busca (filtros, pesquisa simples e avançada) para compartilhar';
+        b.onclick = function(){ window.parent.copiarLinkBusca(b); };
+        col.appendChild(b);
+        linha.appendChild(col);
+    } catch (e) {}
+}
+function ligarPesquisaSuperior(){
+    var frame = document.getElementById('ifprosopon');
+    try {
+        var doc = frame.contentDocument;
+        if (!doc || !doc.getElementById('fp_pe_v_pessoa_infosrch') || doc.documentElement.getAttribute('data-barra') === '1') return;
+        doc.documentElement.setAttribute('data-barra', '1');
+        doc.addEventListener('submit', function(e){
+            if (!e.target || e.target.id !== 'fp_pe_v_pessoa_infosrch') return;
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            window.parent.pesquisarFiltros();
+        }, true);
+    } catch (err) {}
+}
+document.addEventListener('DOMContentLoaded', function(){
+    var frame = document.getElementById('ifprosopon');
+    if (frame) { frame.addEventListener('load', inserirBotaoCopiar); inserirBotaoCopiar(); }
+});
+function copiarLinkBusca(botao){
+    var p = parametrosDaBusca();
+    var url;
+    if (p.get('cmd') === 'search') {
+        if (!p.has('bf') && buscaAtual) {
+            var b = new URLSearchParams(buscaAtual);
+            CHAVES_BARRA.forEach(function(k){ if (b.has(k)) p.set(k, b.get(k)); });
+        }
+        url = new URL('base/ppevpessoainfolist?' + p.toString(), window.location.href).href;
+    } else {
+        url = new URL('base/ppevpessoainfolist', window.location.href).href;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url);
+    }
+    if (botao) {
+        var original = botao.textContent;
+        botao.textContent = 'Link copiado';
+        setTimeout(function(){ botao.textContent = original; }, 2000);
+    }
+}
+</script>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -98,7 +222,8 @@ try {
                       <li ><a class="dropdown-item"  href="sobre-o-cnpq.html">O CNPq</a></li>
                       <li ><a class="dropdown-item" href="sobre-a-base.html">A BASE</a></li>
                       <li ><a class="dropdown-item" href="sobre-equipe.html">A EQUIPE</a></li>
-                      <li ><a class="dropdown-item" href="sobre-direitos-de-uso.html">DIREITOS DE USO E COMO CITAR</a></li>
+                      <li ><a class="dropdown-item" href="sobre-direitos-de-uso.html">DIREITOS DE USO</a></li>
+                      <li ><a class="dropdown-item" href="sobre-como-citar.html">COMO CITAR</a></li>
                   </ul>
               </li>
               <li class="nav-item dropdown">
@@ -131,20 +256,20 @@ try {
       <div class="col-md-2" id="filtro-lateral">
           <p class="titulo-filtro">FILTRAR POR:</p>
           <div class="form-check" id="check-box">
-            <input class="form-check-input" type="radio" name="radioGenero" value="F" id="checkBoxGeneroF" onclick="trataGenero(this,'F','x_sexo=¨F¨');">
+            <input class="form-check-input" type="radio" name="radioGenero" value="F" id="checkBoxGeneroF" onclick="alternaGenero(this);">
             <label class="form-check-label" for="checkBoxGeneroF">
               Feminino
             </label>
           </div>
           <div class="form-check" id="check-box" >
-            <input class="form-check-input" type="radio" name="radioGenero" value="M" id="checkBoxGeneroM" onclick="trataGenero(this,'M','x_sexo=¨M¨');">
+            <input class="form-check-input" type="radio" name="radioGenero" value="M" id="checkBoxGeneroM" onclick="alternaGenero(this);">
             <label class="form-check-label" for="checkBoxGeneroM">
               Masculino
             </label>
           </div>
         <div class="lista-de-selecao">
           <div class="seletores">
-            <select class="form-select" aria-label="Default select example" style="width: 90%;" id="letra" onchange="capturaLetra(this);">
+            <select class="form-select" aria-label="Default select example" style="width: 90%;" id="letra">
               <option selected>Letra inicial</option>
               <option value="w_pessoaInicia¨A¨">A</option>
               <option value="w_pessoaInicia¨B¨">B</option>
@@ -177,7 +302,7 @@ try {
         </div>
         <div class="lista-de-selecao-area-conhecimento">
           <div class="seletores">
-            <select class="form-select" aria-label="Comissão" style="width: 90%;" id="comissao" onchange="capturaComissao(this);">
+            <select class="form-select" aria-label="Comissão" style="width: 90%;" id="comissao">
               <option selected value="">Comissão</option>
 <?php foreach ($comissoesFiltro as $comissaoFiltro) { ?>
               <option value="comissao=<?= intval($comissaoFiltro["idComissaoPadrao"]) ?>"><?= htmlspecialchars(strval($comissaoFiltro["comissaoPadrao"]), ENT_QUOTES, "UTF-8") ?></option>
@@ -185,9 +310,9 @@ try {
             </select>
           </div>
         </div>
-        <div class="lista-de-selecao-tipo-deliberacao">
+        <div class="lista-de-selecao-area-conhecimento">
           <div class="seletores">
-            <select class="form-select" aria-label="Tipo de deliberação" style="width: 90%;" id="deliberacao" onchange="capturaDeliberacao(this);">
+            <select class="form-select" aria-label="Tipo de deliberação" style="width: 90%;" id="deliberacao">
               <option selected value="">Tipo de deliberação</option>
               <option value="deliberacao=31">Aprovado</option>
               <option value="deliberacao=33">Indeferido</option>
@@ -196,17 +321,11 @@ try {
             </select>
           </div>
         </div>
-        <p class="titulos-filtro">TIPOS DE BENEFICIO:</p>
-        <div class="form-check" id="check-box">
-          <input class="form-check-input" type="checkbox" value="" id="checkboxAuxilio" onclick="trataAuxilio(this,'y_IDbenefTipo=34');">
-          <label class="form-check-label" for="flexCheckDefault">
-            Auxílio
-          </label>
-        </div>
-        <div class="lista-de-selecao-tipo-beneficio">
+        <div class="lista-de-selecao-area-conhecimento">
           <div class="seletores">
-            <select class="form-select" aria-label="Default select example" style="width: 90%;" id="tipo" onchange="capturaTipoBeneficio(this);">
-              <option selected>Bolsa</option>
+            <select class="form-select" aria-label="Tipo de benefício" style="width: 90%;" id="tipo">
+              <option selected value="">Tipo de benefício</option>
+              <option value="aux">Auxílio</option>
               <option value="y_IDbenefBolsaCategoria=37 OR IDbenefBolsaNivel=45">Estágio/iniciação científica</option>
               <option value="y_IDbenefBolsaCategoria=38 OR NOT IDbenefAuxilioCategoria=0">Pesquisa</option>
               <option value="y_IDbenefBolsaCategoria=39 OR IDbenefTipo=36">Pós-Graduação</option>
@@ -216,7 +335,7 @@ try {
         <p class="titulos-filtro">INSTITUIÇÃO/LOCAL:</p>
         <div class="lista-de-selecao-estados">
           <div class="seletores">
-            <select class="form-select" aria-label="Default select example" style="width: 90%;" id="estado" onchange="capturaEstado(this);">
+            <select class="form-select" aria-label="Default select example" style="width: 90%;" id="estado">
               <option selected>Estados do Brasil</option>
               <option value="z_nmLocal=¨AL¨">Alagoas</option>
               <option value="z_nmLocal=¨AP¨">Amapá</option>
@@ -249,7 +368,7 @@ try {
         </div>
         <div class="seletores">
           <div class="lista-de-selecao-paises">
-            <select class="form-select" aria-label="Default select example" style="width: 90%;" id="pais" onchange="capturaPais(this);">
+            <select class="form-select" aria-label="Default select example" style="width: 90%;" id="pais">
               <option selected>Outros países</option>
               <option value="z_nmLocal=¨Argentina¨">Argentina</option>
               <option value="z_nmLocal=¨Uruguai¨">Uruguai</option>
@@ -272,7 +391,7 @@ try {
           </div>
         <div class="botao-filtro">
           <a class="btn btn-primary" id="botao-limpa-filtro" onclick="troca('base/ppevpessoainfolist?cmd=reset');" href="pesquisa.php" role="button">Limpar</a>
-          <button class="btn btn-outline-secondary" type="button" onclick="copiarLinkBusca(this);" title="Copiar o endereço desta busca para compartilhar">Link permanente desta busca</button>
+          <button class="btn btn-primary" type="button" id="botao-pesquisar-filtro" onclick="pesquisarFiltros();">Pesquisar</button>
         </div>
       </div>
     </div>

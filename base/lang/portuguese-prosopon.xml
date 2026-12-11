@@ -1348,6 +1348,9 @@
       <field id="infocomplementar">
         <phrase id="fldcaption" value="Informações complementares" />
       </field>
+      <field id="provenienciaata">
+        <phrase id="fldcaption" value="Proveniência da Ata" />
+      </field>
       <field id="idbenefbolsacategoria">
         <phrase id="fldcaption" value="Categoria de bolsa" />
       </field>

@@ -25,6 +25,60 @@ $Page->showMessage();
 <?php } ?>
     </div>
 </div>
+<?php
+global $TokenNameKey, $TokenName, $TokenValueKey, $TokenValue;
+$configMsg = "";
+$configErro = "";
+if (IsAdmin()) {
+    if (IsPost() && Post("config_contato") !== null) {
+        $novoDestino = trim(strval(Post("contato_destino")));
+        $novaCopia = trim(strval(Post("contato_copia")));
+        if (!filter_var($novoDestino, FILTER_VALIDATE_EMAIL)) {
+            $configErro = "Informe um e-mail de destino válido.";
+        } elseif ($novaCopia !== "" && !filter_var($novaCopia, FILTER_VALIDATE_EMAIL)) {
+            $configErro = "O e-mail de cópia é inválido (deixe em branco para não enviar cópia).";
+        } else {
+            try {
+                configSiteGravar("contato.destino", $novoDestino);
+                configSiteGravar("contato.copia", $novaCopia === "" ? "-" : $novaCopia);
+                $configMsg = "E-mails do formulário de contato atualizados.";
+            } catch (\Throwable $e) {
+                $configErro = "Não foi possível gravar a configuração (tabela p_ge_config).";
+            }
+        }
+    }
+    $valorDestino = emailContatoDestino();
+    $valorCopia = emailContatoCopia();
+?>
+<div class="card mb-3">
+    <div class="card-header"><i class="fas fa-envelope"></i> Página de contato do site</div>
+    <div class="card-body">
+        <p class="text-muted mb-2">E-mail que recebe as mensagens enviadas pelo formulário da página de contato do site.</p>
+<?php if ($configMsg != "") { ?>
+        <div class="alert alert-success py-2"><?= HtmlEncode($configMsg) ?></div>
+<?php } ?>
+<?php if ($configErro != "") { ?>
+        <div class="alert alert-danger py-2"><?= HtmlEncode($configErro) ?></div>
+<?php } ?>
+        <form method="post" action="<?= HtmlEncode(GetUrl("admin")) ?>" class="form-inline">
+<?php if ($TokenNameKey && $TokenName) { ?>
+            <input type="hidden" name="<?= $TokenNameKey ?>" value="<?= $TokenName ?>">
+            <input type="hidden" name="<?= $TokenValueKey ?>" value="<?= $TokenValue ?>">
+<?php } ?>
+            <input type="hidden" name="config_contato" value="1">
+            <div class="form-group mr-3 mb-2">
+                <label for="contato_destino" class="mr-2">E-mail de destino</label>
+                <input type="email" class="form-control" id="contato_destino" name="contato_destino" size="36" maxlength="120" required value="<?= HtmlEncode($valorDestino) ?>">
+            </div>
+            <div class="form-group mr-3 mb-2">
+                <label for="contato_copia" class="mr-2">Com cópia para (opcional)</label>
+                <input type="email" class="form-control" id="contato_copia" name="contato_copia" size="36" maxlength="120" value="<?= HtmlEncode($valorCopia) ?>">
+            </div>
+            <button type="submit" class="btn btn-primary mb-2">Salvar</button>
+        </form>
+    </div>
+</div>
+<?php } ?>
 <div style="width:70%;">
 <h2>Pagina introdutória para as funções de <br>administração do Banco de Dados do Prosopon.</h2>
 <p>

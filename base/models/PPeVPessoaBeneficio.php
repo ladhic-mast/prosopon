@@ -4131,12 +4131,11 @@ class PPeVPessoaBeneficio extends DbTable
     		$pag=$this->pagProcesso->CurrentValue;
     		$arquivoAta=arquivoZenithDaAta($this->IDnumeroAta->CurrentValue, $ano);
     		$link = "<a target='_blank' href='" . $arquivoAta . "#page=" . $pag . "'>Texto da ata</a>";
-    		$link .= " | <a target='_blank' href='" . $arquivoAta . "'>Acervo MAST</a>";
     		$this->pagProcesso->ViewValue=$link . " na pág. " . $this->pagProcesso->CurrentValue;
     		$comissaoTexto=trim(strval($this->IDcomissao->ViewValue));
     		if (preg_match('/v[aá]rias\s+comiss/iu', $comissaoTexto)) {
     			$nomesComissao=comissoesDaPessoa($this->idPessoa->CurrentValue);
-    			if (count($nomesComissao)>0)$this->IDcomissao->ViewValue=implode("; ", $nomesComissao);
+    			if (count($nomesComissao)>0)$this->IDcomissao->ViewValue=implode("<br>", array_map("htmlspecialchars", $nomesComissao));
     		}
     	}
     	//tootip local

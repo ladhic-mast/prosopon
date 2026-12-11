@@ -40,6 +40,7 @@ loadjs.ready(["wrapper", "head"], function () {
         ["IDbenefDeliberacaoTipo", [fields.IDbenefDeliberacaoTipo.visible && fields.IDbenefDeliberacaoTipo.required ? ew.Validators.required(fields.IDbenefDeliberacaoTipo.caption) : null], fields.IDbenefDeliberacaoTipo.isInvalid],
         ["benefDeliberacaoDescricao", [fields.benefDeliberacaoDescricao.visible && fields.benefDeliberacaoDescricao.required ? ew.Validators.required(fields.benefDeliberacaoDescricao.caption) : null], fields.benefDeliberacaoDescricao.isInvalid],
         ["infoComplementar", [fields.infoComplementar.visible && fields.infoComplementar.required ? ew.Validators.required(fields.infoComplementar.caption) : null], fields.infoComplementar.isInvalid],
+        ["provenienciaAta", [fields.provenienciaAta.visible && fields.provenienciaAta.required ? ew.Validators.required(fields.provenienciaAta.caption) : null], fields.provenienciaAta.isInvalid],
         ["IDbenefTipo", [fields.IDbenefTipo.visible && fields.IDbenefTipo.required ? ew.Validators.required(fields.IDbenefTipo.caption) : null], fields.IDbenefTipo.isInvalid],
         ["IDbenefBolsaCategoria", [fields.IDbenefBolsaCategoria.visible && fields.IDbenefBolsaCategoria.required ? ew.Validators.required(fields.IDbenefBolsaCategoria.caption) : null], fields.IDbenefBolsaCategoria.isInvalid],
         ["IDbenefBolsaNivel", [fields.IDbenefBolsaNivel.visible && fields.IDbenefBolsaNivel.required ? ew.Validators.required(fields.IDbenefBolsaNivel.caption) : null], fields.IDbenefBolsaNivel.isInvalid],
@@ -368,6 +369,18 @@ loadjs.ready("fp_be_beneficioedit", function() {
 <input type="<?= $Page->pagProcesso->getInputTextType() ?>" name="x_pagProcesso" id="x_pagProcesso" data-table="p_be_beneficio" data-field="x_pagProcesso" value="<?= $Page->pagProcesso->EditValue ?>" size="30"<?= $Page->pagProcesso->editAttributes() ?> aria-describedby="x_pagProcesso_help">
 <?= $Page->pagProcesso->getCustomMessage() ?>
 <div class="invalid-feedback"><?= $Page->pagProcesso->getErrorMessage() ?></div>
+</span>
+</div></div>
+    </div>
+<?php } ?>
+<?php if ($Page->provenienciaAta->Visible) { // provenienciaAta ?>
+    <div id="r_provenienciaAta"<?= $Page->provenienciaAta->rowAttributes() ?>>
+        <label id="elh_p_be_beneficio_provenienciaAta" for="x_provenienciaAta" class="<?= $Page->LeftColumnClass ?>"><?= $Page->provenienciaAta->caption() ?><?= $Page->provenienciaAta->Required ? $Language->phrase("FieldRequiredIndicator") : "" ?></label>
+        <div class="<?= $Page->RightColumnClass ?>"><div<?= $Page->provenienciaAta->cellAttributes() ?>>
+<span id="el_p_be_beneficio_provenienciaAta">
+<input type="<?= $Page->provenienciaAta->getInputTextType() ?>" name="x_provenienciaAta" id="x_provenienciaAta" data-table="p_be_beneficio" data-field="x_provenienciaAta" value="<?= $Page->provenienciaAta->EditValue ?>" size="30" maxlength="255" placeholder="<?= HtmlEncode($Page->provenienciaAta->getPlaceHolder()) ?>"<?= $Page->provenienciaAta->editAttributes() ?> aria-describedby="x_provenienciaAta_help">
+<?= $Page->provenienciaAta->getCustomMessage() ?>
+<div class="invalid-feedback"><?= $Page->provenienciaAta->getErrorMessage() ?></div>
 </span>
 </div></div>
     </div>

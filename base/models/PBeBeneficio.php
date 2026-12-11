@@ -60,6 +60,7 @@ class PBeBeneficio extends DbTable
     public $benefDeliberacaoDescricao;
     public $IDbenefTipo;
     public $infoComplementar;
+    public $provenienciaAta;
     public $IDbenefBolsaCategoria;
     public $IDbenefBolsaNivel;
     public $IDbenefAuxilioCategoria;
@@ -686,6 +687,30 @@ class PBeBeneficio extends DbTable
         $this->infoComplementar->Nullable = true; // Allow null value
         $this->infoComplementar->Required = false; // Optional field
         $this->Fields['infoComplementar'] = &$this->infoComplementar;
+
+        // provenienciaAta
+        $this->provenienciaAta = new DbField(
+            'p_be_beneficio',
+            'p_be_beneficio',
+            'x_provenienciaAta',
+            'provenienciaAta',
+            '`provenienciaAta`',
+            '`provenienciaAta`',
+            200,
+            255,
+            -1,
+            false,
+            '`provenienciaAta`',
+            false,
+            false,
+            false,
+            'FORMATTED TEXT',
+            'TEXT'
+        );
+        $this->provenienciaAta->InputTextType = "text";
+        $this->provenienciaAta->Nullable = true; // Allow null value
+        $this->provenienciaAta->Required = false; // Optional field
+        $this->Fields['provenienciaAta'] = &$this->provenienciaAta;
 
         // IDbenefBolsaCategoria
         $this->IDbenefBolsaCategoria = new DbField(
@@ -1796,6 +1821,7 @@ class PBeBeneficio extends DbTable
         $this->benefDeliberacaoDescricao->DbValue = $row['benefDeliberacaoDescricao'];
         $this->IDbenefTipo->DbValue = $row['IDbenefTipo'];
         $this->infoComplementar->DbValue = $row['infoComplementar'];
+        $this->provenienciaAta->DbValue = $row['provenienciaAta'];
         $this->IDbenefBolsaCategoria->DbValue = $row['IDbenefBolsaCategoria'];
         $this->IDbenefBolsaNivel->DbValue = $row['IDbenefBolsaNivel'];
         $this->IDbenefAuxilioCategoria->DbValue = $row['IDbenefAuxilioCategoria'];
@@ -2159,6 +2185,7 @@ class PBeBeneficio extends DbTable
         $this->benefDeliberacaoDescricao->setDbValue($row['benefDeliberacaoDescricao']);
         $this->IDbenefTipo->setDbValue($row['IDbenefTipo']);
         $this->infoComplementar->setDbValue($row['infoComplementar']);
+        $this->provenienciaAta->setDbValue($row['provenienciaAta']);
         $this->IDbenefBolsaCategoria->setDbValue($row['IDbenefBolsaCategoria']);
         $this->IDbenefBolsaNivel->setDbValue($row['IDbenefBolsaNivel']);
         $this->IDbenefAuxilioCategoria->setDbValue($row['IDbenefAuxilioCategoria']);
@@ -2237,6 +2264,8 @@ class PBeBeneficio extends DbTable
         // IDbenefTipo
 
         // infoComplementar
+
+        // provenienciaAta
 
         // IDbenefBolsaCategoria
 
@@ -2621,6 +2650,10 @@ class PBeBeneficio extends DbTable
         // infoComplementar
         $this->infoComplementar->ViewValue = $this->infoComplementar->CurrentValue;
         $this->infoComplementar->ViewCustomAttributes = "";
+
+        // provenienciaAta
+        $this->provenienciaAta->ViewValue = $this->provenienciaAta->CurrentValue;
+        $this->provenienciaAta->ViewCustomAttributes = "";
 
         // IDbenefTipo
         $curVal = strval($this->IDbenefTipo->CurrentValue);
@@ -3179,6 +3212,11 @@ class PBeBeneficio extends DbTable
         $this->infoComplementar->HrefValue = "";
         $this->infoComplementar->TooltipValue = "";
 
+        // provenienciaAta
+        $this->provenienciaAta->LinkCustomAttributes = "";
+        $this->provenienciaAta->HrefValue = "";
+        $this->provenienciaAta->TooltipValue = "";
+
         // IDbenefTipo
         $this->IDbenefTipo->LinkCustomAttributes = "";
         $this->IDbenefTipo->HrefValue = "";
@@ -3426,6 +3464,11 @@ class PBeBeneficio extends DbTable
         $this->infoComplementar->EditCustomAttributes = "";
         $this->infoComplementar->EditValue = $this->infoComplementar->CurrentValue;
 
+        // provenienciaAta
+        $this->provenienciaAta->setupEditAttributes();
+        $this->provenienciaAta->EditCustomAttributes = "";
+        $this->provenienciaAta->EditValue = $this->provenienciaAta->CurrentValue;
+
         // IDbenefTipo
         $this->IDbenefTipo->setupEditAttributes();
         $this->IDbenefTipo->EditCustomAttributes = "";
@@ -3610,6 +3653,7 @@ class PBeBeneficio extends DbTable
                     $doc->exportCaption($this->IDbenefDeliberacaoTipo);
                     $doc->exportCaption($this->benefDeliberacaoDescricao);
                     $doc->exportCaption($this->infoComplementar);
+                    $doc->exportCaption($this->provenienciaAta);
                     $doc->exportCaption($this->IDbenefTipo);
                     $doc->exportCaption($this->IDbenefBolsaCategoria);
                     $doc->exportCaption($this->IDbenefBolsaNivel);
@@ -3726,6 +3770,7 @@ class PBeBeneficio extends DbTable
                         $doc->exportField($this->IDbenefDeliberacaoTipo);
                         $doc->exportField($this->benefDeliberacaoDescricao);
                         $doc->exportField($this->infoComplementar);
+                        $doc->exportField($this->provenienciaAta);
                         $doc->exportField($this->IDbenefTipo);
                         $doc->exportField($this->IDbenefBolsaCategoria);
                         $doc->exportField($this->IDbenefBolsaNivel);
@@ -4212,7 +4257,6 @@ WHERE (((p_be_beneficio.IDnomeOrient)>0)) AND p_be_beneficio.idGeral = " . $idGe
     	$pag=$this->pagProcesso->CurrentValue;
     	$arquivoAta=arquivoZenithDaAta($this->IDnumeroAta->CurrentValue, $ano);
     	$link = "<a target='_blank' href='" . $arquivoAta . "#page=" . $pag . "'>Texto da ata</a>";
-    	$link .= " | <a target='_blank' href='" . $arquivoAta . "'>Acervo MAST</a>";
     	$this->pagProcesso->ViewValue=$link . " na pág. " . $this->pagProcesso->CurrentValue;
     	  if ($this->IDnumeroProcessoPai->CurrentValue==0){
         	$this->IDnumeroProcessoPai->ViewValue="---";

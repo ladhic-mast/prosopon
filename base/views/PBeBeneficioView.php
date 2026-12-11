@@ -154,6 +154,17 @@ $Page->showMessage();
 </td>
     </tr>
 <?php } ?>
+<?php if ($Page->provenienciaAta->Visible) { // provenienciaAta ?>
+    <tr id="r_provenienciaAta"<?= $Page->provenienciaAta->rowAttributes() ?>>
+        <td class="<?= $Page->TableLeftColumnClass ?>"><span id="elh_p_be_beneficio_provenienciaAta"><?= $Page->provenienciaAta->caption() ?></span></td>
+        <td data-name="provenienciaAta"<?= $Page->provenienciaAta->cellAttributes() ?>>
+<span id="el_p_be_beneficio_provenienciaAta">
+<span<?= $Page->provenienciaAta->viewAttributes() ?>>
+<?= $Page->provenienciaAta->getViewValue() ?></span>
+</span>
+</td>
+    </tr>
+<?php } ?>
 <?php if ($Page->IDnumeroProcesso->Visible) { // IDnumeroProcesso ?>
     <tr id="r_IDnumeroProcesso"<?= $Page->IDnumeroProcesso->rowAttributes() ?>>
         <td class="<?= $Page->TableLeftColumnClass ?>"><span id="elh_p_be_beneficio_IDnumeroProcesso"><?= $Page->IDnumeroProcesso->caption() ?></span></td>

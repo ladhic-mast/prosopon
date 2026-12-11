@@ -1726,10 +1726,55 @@ class PPeVPessoaInfo extends DbTable
     		$filter=str_replace($tudo,"#query#",$filter);
     		$filter=str_replace("#query#",$argnew,$filter);
     	}
+    	if (isset($_GET["cmd"]) && $_GET["cmd"]=="reset")unset($_SESSION["BARRA_FILTROS"]);
+    	if (isset($_GET["bf"])){
+    		$barra=array();
+    		$g=isset($_GET["g"]) ? $_GET["g"] : "";
+    		if ($g=="F" || $g=="M")$barra["g"]=$g;
+    		$l=isset($_GET["l"]) ? $_GET["l"] : "";
+    		if (preg_match('/^[A-Z]$/',$l))$barra["l"]=$l;
+    		if (isset($_GET["aux"]) && $_GET["aux"]=="1")$barra["aux"]="1";
+    		$b=isset($_GET["bolsa"]) ? $_GET["bolsa"] : "";
+    		if (in_array($b,array("37","38","39"),true))$barra["bolsa"]=$b;
+    		$e=isset($_GET["est"]) ? $_GET["est"] : "";
+    		if (preg_match('/^[A-Z]{2}$/',$e))$barra["est"]=$e;
+    		$p=isset($_GET["pais"]) ? $_GET["pais"] : "";
+    		if (is_string($p) && preg_match('/^[\p{L} ]{2,40}$/u',$p))$barra["pais"]=$p;
+    		if (isset($_GET["comissao"]) && ctype_digit(strval($_GET["comissao"])) && intval($_GET["comissao"])>0)$barra["comissao"]=intval($_GET["comissao"]);
+    		if (isset($_GET["deliberacao"]) && ctype_digit(strval($_GET["deliberacao"])) && intval($_GET["deliberacao"])>0)$barra["deliberacao"]=intval($_GET["deliberacao"]);
+    		$_SESSION["BARRA_FILTROS"]=$barra;
+    	}
+    	if (isset($_GET["cmd"]) && $_GET["cmd"]=="search" && !empty($_SESSION["BARRA_FILTROS"]) && is_array($_SESSION["BARRA_FILTROS"])){
+    		$barra=$_SESSION["BARRA_FILTROS"];
+    		$extra=array();
+    		if (isset($barra["g"]))$extra[]="`sexo` = '" . $barra["g"] . "'";
+    		if (isset($barra["l"]))$extra[]="`nmPessoa` LIKE '" . $barra["l"] . "%'";
+    		if (isset($barra["aux"]))$extra[]="idPessoa in (select idnomeBenefPF from p_be_beneficio where IDbenefTipo=34)";
+    		if (isset($barra["bolsa"])){
+    			$mapaBolsa=array(
+    				"37"=>"IDbenefBolsaCategoria=37 OR IDbenefBolsaNivel=45",
+    				"38"=>"IDbenefBolsaCategoria=38 OR NOT IDbenefAuxilioCategoria=0",
+    				"39"=>"IDbenefBolsaCategoria=39 OR IDbenefTipo=36");
+    			$extra[]="idPessoa in (select idnomeBenefPF from p_be_beneficio where " . $mapaBolsa[$barra["bolsa"]] . ")";
+    		}
+    		if (isset($barra["est"]))$extra[]="idPessoa in (select idpessoa from p_ge_pein where nmLocal='" . $barra["est"] . "')";
+    		if (isset($barra["pais"]))$extra[]="idPessoa in (select idpessoa from p_ge_pein where nmLocal='" . $barra["pais"] . "')";
+    		if (isset($barra["comissao"]))$extra[]="idPessoa in (select IDnomeBenefPF from p_be_beneficio where IDcomissao=" . intval($barra["comissao"]) . ")";
+    		if (isset($barra["deliberacao"]))$extra[]="idPessoa in (select IDnomeBenefPF from p_be_beneficio where IDbenefDeliberacaoTipo=" . intval($barra["deliberacao"]) . ")";
+    		$extraSql="(" . implode(" AND ",$extra) . ")";
+    		if (count($extra)>0){
+    			if (trim($filter)=="")$filter=$extraSql;
+    			else $filter="(" . $filter . ") AND " . $extraSql;
+    		}
+    	}
     	if ($_SESSION["LAST_QUERY"]=="()")$_SESSION["LAST_QUERY"]="";
     	if ($_SESSION["LAST_QUERY"]<>""){
-    		//restaura query acumulativa
-    		$filter= "(" . $_SESSION["LAST_QUERY"] . ") AND " . $filter;
+    		//restaura query acumulativa (sem repetir criterios ja presentes)
+    		$ultima=$_SESSION["LAST_QUERY"];
+    		if (trim($filter)=="")$filter=$ultima;
+    		elseif (strpos($filter,$ultima)!==false){}
+    		elseif (strpos($ultima,$filter)!==false)$filter=$ultima;
+    		else $filter= "(" . $ultima . ") AND " . $filter;
     	}
     		$_SESSION["LAST_QUERY"]=$filter;
     	}
@@ -1890,7 +1935,7 @@ class PPeVPessoaInfo extends DbTable
     	$comissaoTexto=trim(strval($this->idAreaCon->ViewValue));
     	if (preg_match('/v[aá]rias\s+comiss/iu', $comissaoTexto)) {
     		$nomesComissao=comissoesDaPessoa($this->idPessoa->CurrentValue);
-    		if (count($nomesComissao)>0)$this->idAreaCon->ViewValue=implode("; ", $nomesComissao);
+    		if (count($nomesComissao)>0)$this->idAreaCon->ViewValue=implode("<br>", array_map("htmlspecialchars", $nomesComissao));
     	}
     }
 

@@ -158,6 +158,14 @@ $Page->showMessage();
 </td>
     </tr>
 <?php } ?>
+<?php $provenienciaAta = provenienciaAtaDoBeneficio($Page->idGeral->CurrentValue); if ($Page->pagProcesso->Visible && $provenienciaAta != "") { ?>
+    <tr id="r_provenienciaAta">
+        <td class="<?= $Page->TableLeftColumnClass ?>"><span id="elh_p_pe_v_pessoa_beneficio_provenienciaAta">Proveniência</span></td>
+        <td data-name="provenienciaAta">
+<span id="el_p_pe_v_pessoa_beneficio_provenienciaAta"><?= nl2br(HtmlEncode($provenienciaAta)) ?></span>
+</td>
+    </tr>
+<?php } ?>
 <?php if ($Page->IDnumeroProcessoPai->Visible) { // IDnumeroProcessoPai ?>
     <tr id="r_IDnumeroProcessoPai"<?= $Page->IDnumeroProcessoPai->rowAttributes() ?>>
         <td class="<?= $Page->TableLeftColumnClass ?>"><span id="elh_p_pe_v_pessoa_beneficio_IDnumeroProcessoPai"><?= $Page->IDnumeroProcessoPai->caption() ?></span></td>

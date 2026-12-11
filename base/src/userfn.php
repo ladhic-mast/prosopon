@@ -1412,6 +1412,54 @@ function comissoesDaPessoaTexto($idPessoa, $separador = "; ")
     return implode($separador, comissoesDaPessoa($idPessoa));
 }
 
+// Proveniencia da ata registrada no cadastro do beneficio (vazio se a coluna ainda nao existir)
+function provenienciaAtaDoBeneficio($idGeral)
+{
+    $idGeral = intval($idGeral);
+    if ($idGeral <= 0) {
+        return "";
+    }
+    try {
+        return trim(strval(ExecuteScalar("select provenienciaAta from p_be_beneficio where idGeral = " . $idGeral)));
+    } catch (\Throwable $e) {
+        return "";
+    }
+}
+
+// Configuracoes do site guardadas na tabela p_ge_config (chave/valor)
+function configSiteTabela()
+{
+    ExecuteStatement("CREATE TABLE IF NOT EXISTS `p_ge_config` (`chave` VARCHAR(60) NOT NULL, `valor` TEXT NULL, `atualizadoEm` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP, PRIMARY KEY (`chave`)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+}
+
+function configSiteLer($chave, $padrao = "")
+{
+    try {
+        $valor = ExecuteScalar("select valor from p_ge_config where chave = " . QuotedValue($chave, DATATYPE_STRING));
+        $valor = trim(strval($valor));
+        return $valor !== "" ? $valor : $padrao;
+    } catch (\Throwable $e) {
+        return $padrao;
+    }
+}
+
+function configSiteGravar($chave, $valor)
+{
+    configSiteTabela();
+    ExecuteStatement("INSERT INTO `p_ge_config` (`chave`, `valor`) VALUES (" . QuotedValue($chave, DATATYPE_STRING) . ", " . QuotedValue($valor, DATATYPE_STRING) . ") ON DUPLICATE KEY UPDATE `valor` = VALUES(`valor`)");
+}
+
+function emailContatoDestino()
+{
+    return configSiteLer("contato.destino", "mast@ecj.com.br");
+}
+
+function emailContatoCopia()
+{
+    $copia = configSiteLer("contato.copia", "suporte-prosopon@mast.br");
+    return $copia == "-" ? "" : $copia;
+}
+
 // Endereco do PDF da ata no Zenith: usa o arquivo cadastrado na ata e, na falta dele,
 // mantem o padrao historico CNPq.T.1.2.002_<ano>.pdf
 function arquivoZenithDaAta($idAta, $ano)
