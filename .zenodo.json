@@ -4,9 +4,17 @@
   "description": "<p>Código-fonte do Sistema de Informação Prosopon, base prosopográfica de cientistas brasileiros construída a partir das solicitações de bolsas e auxílios apresentadas ao CNPq entre 1951 e 1973, registradas nas atas e anais do Conselho Deliberativo do CNPq (acervo histórico do MAST).</p><p>Site: https://prosopon.mast.br</p>",
   "creators": [
     {
-      "name": "Museu de Astronomia e Ciências Afins (MAST)"
+      "name": "Silva, Juliana Marques da",
+      "affiliation": "Museu de Astronomia e Ciências Afins (MAST)",
+      "orcid": "0000-0002-1637-8505"
+    },
+    {
+      "name": "Tolmasquim, Alfredo",
+      "affiliation": "Museu de Astronomia e Ciências Afins (MAST)",
+      "orcid": "0000-0001-5970-502X"
     }
   ],
+  "license": "mit",
   "keywords": ["prosopografia", "história da ciência", "CNPq", "cientistas brasileiros", "humanidades digitais"],
   "language": "por",
   "related_identifiers": [

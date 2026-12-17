@@ -3,7 +3,15 @@ message: "Se você usar este software ou esta base de dados, cite-os conforme os
 title: "Prosopon: Sistema de Informação sobre a História Social dos Cientistas no Brasil (CNPq 1951-1973)"
 type: software
 authors:
-  - name: "Museu de Astronomia e Ciências Afins (MAST)"
+  - family-names: "Silva"
+    given-names: "Juliana Marques da"
+    orcid: "https://orcid.org/0000-0002-1637-8505"
+    affiliation: "Museu de Astronomia e Ciências Afins (MAST)"
+  - family-names: "Tolmasquim"
+    given-names: "Alfredo"
+    orcid: "https://orcid.org/0000-0001-5970-502X"
+    affiliation: "Museu de Astronomia e Ciências Afins (MAST)"
+license: MIT
 repository-code: "https://github.com/ladhic-mast/prosopon"
 url: "https://prosopon.mast.br"
 abstract: >-

@@ -14,7 +14,7 @@ Repositório: https://github.com/ladhic-mast/prosopon (remoto `origin`, ramifica
 | `README.md` | Descreve o projeto, a estrutura e a instalação |
 | `CITATION.cff` | Faz o GitHub mostrar o botão "Cite this repository" |
 | `.zenodo.json` | Metadados do depósito (título, autores, descrição, palavras-chave). Se existir, o Zenodo o usa no lugar do `CITATION.cff` |
-| `LICENSE` | Diz o que os outros podem fazer com o código. **Ainda não existe** (seção 3) |
+| `LICENSE` e `LICENSE-CC-BY-4.0.txt` | Dizem o que os outros podem fazer com o código (MIT) e com os dados e textos (CC BY 4.0). Provisórias; troca na seção 3 |
 
 Importante:
 
@@ -40,26 +40,62 @@ Importante:
 4. Revogar a senha de app do Gmail que foi compartilhada por chat e gerar uma nova, se esse chat
    puder ser visto por terceiros. Depois atualizar `smtp.Contato.php.password` em `base/src/segredos.php`.
 5. Preencher no site os textos "Como citar" e "Direitos de uso" (hoje têm marcadores de texto a ser
-   fornecido pelo MAST) e o texto da licença escolhida.
+   fornecido pelo MAST), informando as licenças MIT (código) e CC BY 4.0 (dados e textos).
 
-## 3. Escolher a licença (decisão do MAST/LADHIC)
+## 3. Licenças e como trocá-las
 
-Sem `LICENSE`, ninguém tem permissão para reutilizar o material, e o Zenodo pede uma licença no
-depósito. Sugestões comuns, a decidir pela instituição:
+Licenças adotadas provisoriamente em 17/12/2026 (decisão final do MAST/LADHIC):
 
-| Material | Opções frequentes |
-|---|---|
-| Código | MIT ou Apache-2.0 |
-| Base de dados, manuais e textos | CC BY 4.0 (ou CC BY-NC 4.0, se o uso comercial deve ser vedado) |
+| Material | Licença | Onde está registrada |
+|---|---|---|
+| Código-fonte | MIT | `LICENSE`, `CITATION.cff` (`license`), `.zenodo.json` (`"license": "mit"`), `README.md` |
+| Dados (dumps), manuais e textos | CC BY 4.0 | `LICENSE-CC-BY-4.0.txt`, `README.md`; no Zenodo, campo "License" do depósito de dados |
 
-Quando houver decisão:
+Observações: o Zenodo aceita **uma** licença por registro. O registro gerado pela integração com o
+GitHub (código) fica com `mit`. Se os dados forem enviados em registro separado (tipo "Dataset"),
+escolha `Creative Commons Attribution 4.0 International` nele. Se os dados forem anexados ao mesmo registro
+do código, a licença do registro continua `mit` e a licença dos dados vale pelo texto no README e no
+`LICENSE-CC-BY-4.0.txt`; por isso é preferível o registro separado.
 
-1. Criar o arquivo `LICENSE` na raiz com o texto da licença escolhida (modelos em https://choosealicense.com).
-2. Acrescentar em `CITATION.cff` a linha `license: MIT` (use o identificador SPDX da licença).
-3. Acrescentar em `.zenodo.json` o campo `"license": "mit"` (identificador do Zenodo, em minúsculas;
-   a lista está no formulário do Zenodo).
-4. Atualizar a seção "Licença" do `README.md`.
-5. Fazer commit e `git push` **antes** de criar a release.
+### Passo a passo para trocar a licença
+
+1. Escolher a nova licença e o identificador SPDX (lista em https://spdx.org/licenses/; modelos de texto
+   em https://choosealicense.com). Exemplos: `Apache-2.0`, `GPL-3.0-only`, `CC-BY-NC-4.0`.
+2. Substituir o texto do arquivo `LICENSE` (código) ou `LICENSE-CC-BY-4.0.txt` (dados; se mudar, renomeie o
+   arquivo e ajuste as referências no `README.md`).
+3. `CITATION.cff`: alterar a linha `license: MIT` para o identificador SPDX novo (ex.: `license: Apache-2.0`).
+4. `.zenodo.json`: alterar `"license": "mit"` para o identificador do Zenodo, em minúsculas
+   (ex.: `"apache-2.0"`). Os identificadores aceitos aparecem no campo "License" do formulário do Zenodo
+   (https://zenodo.org/api/vocabularies/licenses?q=apache).
+5. `README.md`: atualizar a seção "Licença".
+6. Atualizar o texto da página `sobre-direitos-de-uso.html` do site.
+7. Fazer commit e push (`git add -A`, `git commit -m "Troca de licenca"`, `git push origin main`).
+8. A mudança vale para as **próximas** versões. Versões já publicadas no Zenodo continuam com a licença com
+   que foram publicadas. Em um registro publicado é possível editar a licença em "Editar", mas a versão
+   antiga permanece acessível com o histórico do que foi concedido; trate isso como exceção.
+
+## 3.1 Autores e metadados: como alterar
+
+Autores atuais (17/12/2026): Juliana Marques da Silva (ORCID 0000-0002-1637-8505; Lattes
+https://busca-cv-lattes.cnpq.br/curriculo/6893642697260226) e Alfredo Tolmasquim (ORCID
+0000-0001-5970-502X), ambos com afiliação ao MAST. O vínculo institucional foi presumido e deve ser
+confirmado pelos autores.
+
+Para incluir, remover ou corrigir um autor, editar **os dois arquivos**, que precisam ficar iguais:
+
+- `CITATION.cff`, bloco `authors` (campos `family-names`, `given-names`, `orcid`, `affiliation`)
+- `.zenodo.json`, lista `creators` (campos `name` no formato "Sobrenome, Nome", `affiliation`, `orcid` sem a URL)
+
+Também ajustar a seção de autoria do `README.md`. O Lattes não tem campo próprio nesses formatos e fica só
+no README e neste guia. Título, descrição e palavras-chave também estão nos dois arquivos. Valide antes do
+commit:
+
+```bash
+python3 -c "import json;json.load(open('.zenodo.json'));print('json ok')"
+```
+
+Para a comunidade LADHIC, depois de confirmar o identificador na URL da comunidade, acrescentar ao
+`.zenodo.json`: `"communities": [{"identifier": "<identificador>"}]` (vírgula depois do campo anterior).
 
 ## 4. Preparar a integração GitHub-Zenodo
 
@@ -125,23 +161,68 @@ depósito separado, do tipo "Dataset", e ligá-lo ao do código pelo campo "Rela
 
    Um identificador errado faz o Zenodo ignorar ou rejeitar o campo.
 
-## 8. Depois de publicar
+## 8. Depois de publicar a primeira vez
 
 1. Colocar o DOI no `README.md` (substituir "DOI: a definir") e, se quiser, o selo:
    `[![DOI](https://zenodo.org/badge/DOI/<DOI>.svg)](https://doi.org/<DOI>)`.
-2. Acrescentar `doi: <DOI>` em `CITATION.cff`.
+2. Acrescentar `doi: <DOI>` em `CITATION.cff`. Use o DOI **conceito** (o que representa todas as versões,
+   mostrado no Zenodo em "Cite all versions") para não precisar trocá-lo a cada versão.
 3. Atualizar a página "Como citar" do site com o DOI e o texto de citação.
 4. Atualizar o checklist de `docs/VERSIONAMENTO.md` e fazer commit e push.
 
-## 9. Checklist
+## 9. Rotina para publicar uma nova versão (para a equipe do MAST)
+
+Use este roteiro a cada nova entrega ou correção. Número de versão: `v1.0.0`, depois `v1.1.0` para
+funcionalidades novas e `v1.0.1` para correções (ou mantenha o padrão `entrega-NN` já usado).
+
+1. No servidor, conferir o que mudou e que não há segredo:
+
+   ```bash
+   cd /var/www/html
+   git status
+   git diff
+   ```
+
+   Nunca adicionar `base/src/segredos.php`, dumps `.sql`/`.sql.gz` ou arquivos de `base/upload/`.
+2. Se mudaram autores, licença ou descrição, atualizar `CITATION.cff` e `.zenodo.json` (seção 3.1).
+3. Atualizar a documentação da entrega em `docs/` e, se houver, o número da versão citado no `README.md`.
+4. Commit e envio:
+
+   ```bash
+   git add -A
+   git commit -m "Entrega NN: descricao curta"
+   git tag -a v1.1.0 -m "Prosopon v1.1.0"
+   git push origin main --tags
+   ```
+
+5. No GitHub: **Releases**, **Draft a new release**, escolher a tag `v1.1.0`, título "Prosopon v1.1.0",
+   descrição com o que mudou, **Publish release**.
+6. Aguardar alguns minutos. Abrir https://zenodo.org/account/settings/github/ e conferir que a nova versão
+   apareceu, com um novo DOI de versão. O DOI conceito não muda.
+7. Se houver dados novos: gerar o dump sem tabelas de usuários (`docs/VERSIONAMENTO.md`, seção 5) e, no
+   registro de dados do Zenodo, **Nova versão**, trocar os arquivos, conferir e **Publicar**.
+8. Conferir no registro: título, autores, licença, arquivos. Depois de publicado não é possível apagar.
+9. Atualizar o selo/DOI no README, se usar o DOI de versão, e a página "Como citar".
+
+### Problemas comuns
+
+| Sintoma | Causa provável | O que fazer |
+|---|---|---|
+| Release criada e nada aparece no Zenodo | Repositório não estava ativado na aba GitHub do Zenodo, ou ativado depois da release | Ativar o repositório, apagar a release e recriá-la (com outra tag, se necessário) |
+| Zenodo ignora os autores ou a licença | `.zenodo.json` com JSON inválido | Validar com `python3 -c "import json;json.load(open('.zenodo.json'))"` |
+| Push recusado | O GitHub tem commits que o servidor não tem | `git pull --rebase origin main` e repetir o push; nunca forçar sem avisar o responsável |
+| Aparece `segredos.php` no GitHub | Arquivo foi versionado | Parar, avisar o responsável e **trocar todas as senhas**; apagar o arquivo do repositório não remove o histórico |
+| Erro de autenticação no push | Credencial expirada | Gerar um novo token do GitHub restrito a este repositório; não compartilhar a senha da conta |
+
+## 10. Checklist
 
 - [x] Repositório no GitHub (`ladhic-mast/prosopon`) com o histórico enviado
 - [x] `README.md`, `CITATION.cff` e `.zenodo.json` criados
+- [x] Licenças provisórias (MIT e CC BY 4.0) e autores registrados (17/12/2026)
+- [ ] Autores confirmaram a afiliação ao MAST
 - [ ] Conferido no GitHub que `segredos.php` não aparece
 - [ ] Varredura de segredos no histórico (`gitleaks`)
 - [ ] Senhas pendentes trocadas (SMTP geral, contas `root` e `zenit156_admin` do MySQL, senha de app do Gmail se exposta)
-- [ ] Licença escolhida e `LICENSE` criado; `CITATION.cff` e `.zenodo.json` atualizados
-- [ ] Autores definidos (hoje consta a instituição MAST como autora) e, se desejado, ORCID de cada pessoa
 - [ ] Integração GitHub-Zenodo ativada para o repositório
 - [ ] Release criada no GitHub e DOI obtido
 - [ ] Dump, estrutura e dicionário enviados ao Zenodo

@@ -10,7 +10,7 @@ campos no GitHub e na comunidade do LADHIC no Zenodo.
 
 | Item | Situação |
 |---|---|
-| Repositório Git | Criado na raiz do site (`/var/www/html`), ramificação `master`, **somente no servidor** |
+| Repositório Git | Criado na raiz do site (`/var/www/html`), ramificação `main`, enviada ao GitHub (`ladhic-mast/prosopon`); guia de publicação em `docs/PUBLICACAO-GITHUB-ZENODO.md` |
 | Etiquetas | `entrega-03` (entrega), `entrega-03-r1` (troca da tag do Google e documentação), `entrega-03-r2` (segurança: hash de senhas, banco local, porta do banco fechada) |
 | Autor dos commits | Equipe Prosopon `<prosopon@mast.br>` |
 | Repositório remoto (GitHub) | **Ainda não existe.** Depende do MAST criar o repositório e compartilhar o acesso (seção 4) |
@@ -61,7 +61,7 @@ git tag -a entrega-04 -m "Entrega 04 concluida"
 
 - Cada entrega recebe uma etiqueta própria (`entrega-04`, ...). Correções dentro da mesma entrega
   recebem sufixo (`entrega-04-r1`). Nenhuma etiqueta é movida ou sobrescrita.
-- Voltar a uma entrega (somente leitura): `git checkout entrega-03`; retornar com `git checkout master`.
+- Voltar a uma entrega (somente leitura): `git checkout entrega-03`; retornar com `git checkout main`.
 - Antes do commit, conferir com `git diff --cached` que não há senha nem chave.
 
 ## 4. Publicar no GitHub (pendente)
@@ -78,10 +78,10 @@ dona do código. Para enviar o histórico, a Equipe Prosopon precisa de acesso d
    ```bash
    cd /var/www/html
    git remote add origin git@github.com:<organizacao>/prosopon.git
-   git push -u origin master --tags
+   git push -u origin main --tags
    ```
 
-4. Nas entregas seguintes: `git push origin master --tags`.
+4. Nas entregas seguintes: `git push origin main --tags`.
 
 Conferir depois do envio, no próprio GitHub, que `base/src/segredos.php` não aparece.
 
@@ -151,7 +151,7 @@ Isso só funciona depois da seção 4, e arquiva apenas o código, não o dump d
 - [ ] auditoria de credenciais executada e relatório mantido fora do repositório (MAST/root)
 - [ ] troca das senhas restantes (SMTP e contas `root`/`zenit156_admin` do MySQL)
 - [ ] repositório criado pelo MAST no GitHub e acesso compartilhado
-- [ ] `git push -u origin master --tags`
+- [ ] `git push -u origin main --tags`
 - [ ] estrutura do banco e dicionário de campos gerados
 - [ ] dump de dados gerado sem a tabela de usuários
 - [ ] acesso ao depósito/comunidade LADHIC no Zenodo compartilhado

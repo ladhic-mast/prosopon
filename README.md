@@ -5,8 +5,10 @@ das solicitações de bolsas e auxílios apresentadas ao Conselho Nacional de Pe
 1951 e 1973, registradas nas atas e anais do Conselho Deliberativo do CNPq (acervo histórico sob a
 guarda do MAST).
 
-Realização: Museu de Astronomia e Ciências Afins (MAST). Laboratório de História da Ciência e
-Humanidades Digitais (LADHIC).
+Realização: Museu de Astronomia e Ciências Afins (MAST), com o LADHIC.
+
+Autoria: Juliana Marques da Silva (ORCID 0000-0002-1637-8505) e Alfredo Tolmasquim
+(ORCID 0000-0001-5970-502X).
 
 Site em produção: https://prosopon.mast.br
 
@@ -59,9 +61,15 @@ primeira publicação no Zenodo:
 
 ## Licença
 
-A licença do código e dos dados será definida pelo MAST/LADHIC. Até lá, nenhum arquivo `LICENSE`
-foi adicionado e todos os direitos permanecem com os detentores. Ver
-[`docs/PUBLICACAO-GITHUB-ZENODO.md`](docs/PUBLICACAO-GITHUB-ZENODO.md), seção "Escolher a licença".
+Licenças provisórias, adotadas em 17/12/2026 e passíveis de mudança pelo MAST/LADHIC:
+
+- **Código-fonte:** licença MIT, arquivo [`LICENSE`](LICENSE). Bibliotecas de terceiros em `base/`
+  mantêm as próprias licenças.
+- **Dados (dumps do banco), manuais e textos:** Creative Commons Atribuição 4.0 Internacional (CC BY 4.0),
+  arquivo [`LICENSE-CC-BY-4.0.txt`](LICENSE-CC-BY-4.0.txt). Aplica-se aos arquivos de dados publicados no
+  Zenodo e à pasta `docs/`.
+
+Como trocar de licença: [`docs/PUBLICACAO-GITHUB-ZENODO.md`](docs/PUBLICACAO-GITHUB-ZENODO.md), seção 3.
 
 ## Contato
 
