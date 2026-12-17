@@ -50,7 +50,7 @@ try {
     <title>Prosopon</title>
 
 <!-- Google Tag Manager -->
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PF8CHRXG"></script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KP3523BH"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -197,7 +197,7 @@ function copiarLinkBusca(botao){
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PF8CHRXG" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KP3523BH" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
   
 <!-- Início da navegação do menu superior responsivo-->

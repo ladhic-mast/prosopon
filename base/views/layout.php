@@ -211,7 +211,7 @@ ew.ready("head", [
 <?php } ?>
 <meta name="generator" content="PHPMaker 2022.12.0">
 <!-- Google Tag Manager -->
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PF8CHRXG"></script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KP3523BH"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -221,7 +221,7 @@ ew.ready("head", [
 </head>
 <body class="<?= Config("BODY_CLASS") ?>">
 <!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PF8CHRXG" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KP3523BH" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 <?php if (@!$SkipHeaderFooter) { ?>
 <?php if (!IsExport()) { ?>

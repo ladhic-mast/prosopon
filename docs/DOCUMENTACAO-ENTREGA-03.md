@@ -20,7 +20,7 @@ separa o que foi observado do que não pôde ser testado.
 | 5 | Filtro por Tipo de deliberação | Atendido |
 | 6 | URLs permanentes (registro e busca) | Atendido |
 | 7 | Gestão de biografias | Atendido (página administrativa nova) |
-| 8 | Analytics / Google Tag Manager | Implementado em todas as páginas com a tag **provisória de teste** GTM-PF8CHRXG; falta o script/tag oficial do MAST (a troca é mecânica, nos 12 arquivos) |
+| 8 | Analytics / Google Tag Manager | Implementado em todas as páginas (12 arquivos) com a tag oficial do MAST, **GTM-KP3523BH** |
 | 9 | Versionamento e sanitização de credenciais | Parcial: Git, senhas fora do código, senhas de usuário em hash e troca da maior parte das credenciais feitos (01/12/2026, etiqueta `entrega-03-r2`); troca da senha de SMTP e das contas `root`/`zenit156_admin` do MySQL, auditoria em `/root` e publicação no GitHub/Zenodo dependem do MAST |
 | 10 | Vínculo com o Zenith e dump com DOI | Campo editável criado; preenchimento das atas e depósito no Zenodo pendentes |
 
@@ -112,12 +112,12 @@ separa o que foi observado do que não pôde ser testado.
 
 ### 2.8 Monitoramento de acessos (Google Tag Manager)
 
-- Container **GTM-PF8CHRXG** (script `async` + `gtag('js', new Date())` no `<head>` e `noscript` no início do `<body>`) em
+- Container **GTM-KP3523BH** (script `async` + `gtag('js', new Date())` no `<head>` e `noscript` no início do `<body>`) em
   todas as páginas públicas: `index.html`, `contato.html`, `mensagem-enviada.html`,
   `sobre-*.html` (5), `estatistica.php`, `pesquisa.php`, `biografias.php`, e no layout do
   painel (`base/views/layout.php`).
-- A tag inicial (GTM-P6P3T6KV) foi substituída em 01/12/2026 pela tag de teste
-  (**GTM-PF8CHRXG**), usada até o MAST fornecer o script oficial,, nos mesmos 12 arquivos. Pacote: `correcao-tag-gtm/`
+- As tags provisórias de teste foram substituídas em 17/12/2026 pela tag oficial do MAST
+  (**GTM-KP3523BH**), nos mesmos 12 arquivos. Pacote: `tag-gtm-mast/`
   (`aplicar.sh`, `restaurar.sh`). O `noscript` usa o novo ID.
 - Observação técnica: o trecho fornecido carrega `gtm.js` e define `gtag()`, padrão do Google
   Analytics, e não o snippet oficial do Tag Manager (`dataLayer.push({'gtm.start': ...})`).
@@ -164,7 +164,7 @@ separa o que foi observado do que não pôde ser testado.
 | 404 "Rota 'biografias_admin'" | Rota registrada é `biografiasadmin` | Corrigido no model e na view |
 | "Várias comissões" ainda aparecia | Regex sem modificador UTF-8 | `/iu` em 3 arquivos |
 | GTM ausente em 9 páginas | Só havia em 3 | Tag adicionada em todas |
-| Troca da tag do Google | Tag de teste, até o MAST fornecer a oficial | GTM-P6P3T6KV substituída por GTM-PF8CHRXG em 12 arquivos |
+| Troca da tag do Google | Tag oficial do MAST | Tag oficial do MAST (GTM-KP3523BH) aplicada em 12 arquivos em 17/12/2026 |
 | Senhas no código | Credenciais literais em 6 arquivos | Movidas para `segredos.php` |
 
 ---
@@ -180,8 +180,8 @@ separa o que foi observado do que não pôde ser testado.
   `pesquisa.php`.
 - Ficha da Annie Prouvost Danon exibe "Biologia; Ciências Bio-Médicas".
 - Link "Direitos de uso" presente no HTML servido das 6 páginas testadas (index, pesquisa,
-  biografias, estatística, sobre-o-projeto, contato). A tag GTM-PF8CHRXG está nos 12 arquivos
-  e a antiga (GTM-P6P3T6KV) em nenhum (conferido por busca no código em 01/12/2026).
+  biografias, estatística, sobre-o-projeto, contato). A tag GTM-KP3523BH está nos 12 arquivos
+  e as anteriores em nenhum.
 - Banco: `p_ge_anexo.proveniencia` e `p_be_ata.arquivoZenith` existem; 98 biografias
   cadastradas.
 - Git: 787 arquivos versionados; `segredos.php` não versionado; etiqueta `entrega-03`.
@@ -208,7 +208,7 @@ pública testados. Detalhes restritos em `RECOMENDACOES-SEGURANCA-ENTREGA-03.md`
 ## 5. Pendências do MAST
 
 1. **Texto** da página "Direitos de uso e como citar" (página criada e publicada, aguardando o texto do MAST).
-2. **Fornecer o script/tag oficial do Google Tag Manager do MAST**, para substituir a tag de teste GTM-PF8CHRXG nos 12 arquivos (procedimento em `correcao-tag-gtm/`), e validar o recebimento no painel do Google.
+2. Validar o recebimento de dados da tag GTM-KP3523BH no painel do Google.
 3. **Trocar as credenciais restantes**. Já trocadas em 01/12/2026: senha da conta `prosopon` do
    MySQL, administração do painel, `API_LOGIN_PASSWORD` e chaves JWT. Faltam: senha do SMTP e
    contas `root` e `zenit156_admin` do MySQL. Registrar as novas em um cofre de senhas.
@@ -238,7 +238,7 @@ Em `/home/dev/prosopon_entregas/entrega3/`:
 | `sql/` | passos de banco idempotentes |
 | `docs/` | auditoria de credenciais, versionamento, documentação do banco |
 | `correcao-filtros*`, `correcao-cache-js`, `correcao-processos-pesquisador`, `correcao-pesquisa-comissoes-sobre`, `correcao-comissao-biografias` | correções incrementais após a primeira instalação |
-| `correcao-tag-gtm/` | troca da tag para GTM-PF8CHRXG (12 arquivos) |
+| `correcao-tag-gtm/` | troca da tag para GTM-KP3523BH (12 arquivos) |
 | `correcao-final/` | "Várias comissões", Analytics nas 9 páginas, senhas fora do código, `iniciar-git.sh` |
 
 Backups das aplicações: `/var/backups/prosopon/` (um por etapa, com `restaurar.sh` para
