@@ -92,8 +92,8 @@ commit:
 python3 -c "import json;json.load(open('.zenodo.json'));print('json ok')"
 ```
 
-Para a comunidade LADHIC, depois de confirmar o identificador na URL da comunidade, acrescentar ao
-`.zenodo.json`: `"communities": [{"identifier": "<identificador>"}]` (vírgula depois do campo anterior).
+A comunidade do Zenodo é `prosopon-mast` (https://zenodo.org/communities/prosopon-mast), já registrada no
+`.zenodo.json` em `"communities"`. Para trocar de comunidade, altere o `identifier` nesse campo.
 
 ## 4. Preparar a integração GitHub-Zenodo
 
@@ -145,19 +145,18 @@ No registro já publicado pela integração: **Editar**, **Nova versão**, arras
 conferir e **Publicar**. Isso gera outro DOI de versão. Uma alternativa é publicar os dados em um
 depósito separado, do tipo "Dataset", e ligá-lo ao do código pelo campo "Related works".
 
-## 7. Publicar na comunidade LADHIC
+## 7. Comunidade `prosopon-mast`
 
-1. No registro do Zenodo, em **Communities**, procurar "LADHIC" e **enviar** o registro à comunidade.
-2. Os curadores da comunidade precisam **aceitar** a submissão.
-3. Para que as próximas versões sejam enviadas à comunidade automaticamente, acrescentar ao
-   `.zenodo.json`, depois de conferir o identificador exato da comunidade na URL dela
-   (`https://zenodo.org/communities/<identificador>`):
+Comunidade criada em 17/12/2026: https://zenodo.org/communities/prosopon-mast (nome "Prosopon - MAST").
 
-   ```json
-   "communities": [{"identifier": "<identificador-da-comunidade>"}]
-   ```
-
-   Um identificador errado faz o Zenodo ignorar ou rejeitar o campo.
+1. Os registros gerados pela integração com o GitHub são enviados à comunidade automaticamente, porque o
+   `.zenodo.json` traz `"communities": [{"identifier": "prosopon-mast"}]`.
+2. Como donos da comunidade, aceitar cada envio: abrir a comunidade, aba **Requests**, e **Accept**. Em
+   comunidades em que o próprio dono publica, o registro pode entrar sem pedido; confira em **Requests**.
+3. Um registro que não entrou: abrir o registro, **Edit**, campo **Communities**, ou o botão
+   "Submit to community", escolher "Prosopon - MAST".
+4. Configurações da comunidade (descrição, tipo, logotipo, políticas de curadoria): menu da comunidade,
+   **Settings**. Colaboradores com permissão de aceitar registros: **Members**.
 
 ## 8. Depois de publicar a primeira vez
 
@@ -224,5 +223,6 @@ funcionalidades novas e `v1.0.1` para correções (ou mantenha o padrão `entreg
 - [ ] Integração GitHub-Zenodo ativada para o repositório
 - [ ] Release criada no GitHub e DOI obtido
 - [ ] Dump, estrutura e dicionário enviados ao Zenodo
-- [ ] Registro enviado à comunidade LADHIC e aceito
+- [x] Comunidade `prosopon-mast` criada no Zenodo (17/12/2026)
+- [ ] Registro enviado à comunidade e aceito
 - [ ] DOI registrado no README, no `CITATION.cff` e na página "Como citar"

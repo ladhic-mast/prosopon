@@ -15,6 +15,7 @@
     }
   ],
   "license": "mit",
+  "communities": [{"identifier": "prosopon-mast"}],
   "keywords": ["prosopografia", "história da ciência", "CNPq", "cientistas brasileiros", "humanidades digitais"],
   "language": "por",
   "related_identifiers": [
