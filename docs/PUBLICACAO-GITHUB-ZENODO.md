@@ -37,9 +37,7 @@ Importante:
 3. Trocar as senhas que ainda estão pendentes (ver `docs/DOCUMENTACAO-ENTREGA-03.md`, item 9). Se qualquer
    segredo já tiver estado em commit publicado, trocá-lo mesmo assim: apagar o arquivo depois não
    remove o histórico.
-4. Revogar a senha de app do Gmail que foi compartilhada por chat e gerar uma nova, se esse chat
-   puder ser visto por terceiros. Depois atualizar `smtp.Contato.php.password` em `base/src/segredos.php`.
-5. Preencher no site os textos "Como citar" e "Direitos de uso" (hoje têm marcadores de texto a ser
+4. Preencher no site os textos "Como citar" e "Direitos de uso" (hoje têm marcadores de texto a ser
    fornecido pelo MAST), informando as licenças MIT (código) e CC BY 4.0 (dados e textos).
 
 ## 3. Licenças e como trocá-las
@@ -222,7 +220,7 @@ funcionalidades novas e `v1.0.1` para correções (ou mantenha o padrão `entreg
 - [ ] Autores confirmaram a afiliação ao MAST
 - [ ] Conferido no GitHub que `segredos.php` não aparece
 - [ ] Varredura de segredos no histórico (`gitleaks`)
-- [ ] Senhas pendentes trocadas (SMTP geral, contas `root` e `zenit156_admin` do MySQL, senha de app do Gmail se exposta)
+- [ ] Senhas pendentes trocadas (SMTP geral, contas `root` e `zenit156_admin` do MySQL)
 - [ ] Integração GitHub-Zenodo ativada para o repositório
 - [ ] Release criada no GitHub e DOI obtido
 - [ ] Dump, estrutura e dicionário enviados ao Zenodo
