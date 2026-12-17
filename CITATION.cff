@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Se você usar este software ou esta base de dados, cite-os conforme os metadados abaixo."
+title: "Prosopon: Sistema de Informação sobre a História Social dos Cientistas no Brasil (CNPq 1951-1973)"
+type: software
+authors:
+  - name: "Museu de Astronomia e Ciências Afins (MAST)"
+repository-code: "https://github.com/ladhic-mast/prosopon"
+url: "https://prosopon.mast.br"
+abstract: >-
+  Sistema de informação de base prosopográfica sobre cientistas brasileiros, construído a partir das
+  solicitações de bolsas e auxílios apresentadas ao CNPq entre 1951 e 1973, registradas nas atas e
+  anais do Conselho Deliberativo do CNPq (acervo do MAST).
+keywords:
+  - prosopografia
+  - história da ciência
+  - CNPq
+  - cientistas brasileiros
+  - humanidades digitais
+language: por
