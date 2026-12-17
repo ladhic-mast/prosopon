@@ -11,52 +11,37 @@ $Page->showMessage();
 <?php
 //envia email do contato
 if(isset($_GET["email"])){
-	$emailContato=$_GET["email"];
+	$emailContato=trim($_GET["email"]);
 	//echo "<br>email" . $emailContato;
-	$nome=$_GET["nome"];
+	$nome=trim(str_replace(["\r","\n"], " ", $_GET["nome"] ?? ""));
 	//echo "<br>nome" . $nome;
-	$mensagem="<b>Contato de " . $nome . "<br>e-mail " . $emailContato ."</b><br><br>" . $_GET["mensagem"];
+	$mensagem="<b>Contato de " . htmlspecialchars($nome) . "<br>e-mail " . htmlspecialchars($emailContato) ."</b><br><br>" . nl2br(htmlspecialchars($_GET["mensagem"] ?? ""));
 	//echo "<br>mensagem" . $mensagem;
 	//$fromTo="mast@ecj.com.br";//$CONFIG["SMTP"]["SERVER_USERNAME"];
 
+	$SEGREDOS = require dirname(__DIR__) . "/src/segredos.php";
+	$usuarioSmtp = $SEGREDOS["smtp.Contato.php.username"];
+
 	$Email = new \PHPMailer\PHPMailer\PHPMailer();
 	$Email->IsSMTP();
-	//$Email->Host="smtp.gmail.com";
-    $Email->Host="email-ssl.com.br";
-	$Email->SMTPAuth=true;
-	/*
-	$Email->Username = "mast@ecj.com.br";//
-	$Email->Password =(require dirname(__DIR__) . "/src/segredos.php")["smtp.Contato.php.password"];// $CONFIG["SMTP"]["SERVER_PASSWORD"];
-	$Email->Port=465;//$CONFIG["SMTP"]["SERVER_PORT"];//"465";
-	$Email->SMTPDebug=1;
-	$Email->SMTPSecure="ssl";
-	*/
-	$Email->Username = "mast@ecj.com.br";//
-	$Email->Password =(require dirname(__DIR__) . "/src/segredos.php")["smtp.Contato.php.password"];// $CONFIG["SMTP"]["SERVER_PASSWORD"];
-	$Email->Port=465;//$CONFIG["SMTP"]["SERVER_PORT"];//"465";
-	$Email->SMTPDebug=0;
-	$Email->SMTPSecure="ssl";
-	$Email->Timeout=15;
-
-	//$Email->Encoding = 'base64';
+	$Email->Host = $SEGREDOS["smtp.Contato.php.host"];
+	$Email->SMTPAuth = true;
+	$Email->Username = $usuarioSmtp;
+	$Email->Password = $SEGREDOS["smtp.Contato.php.password"];
+	$Email->Port = 465;
+	$Email->SMTPSecure = "ssl";
+	$Email->SMTPDebug = 0;
+	$Email->Timeout = 15;
 	$Email->CharSet = 'UTF-8';
 	$Email->IsHTML(true);
-	//Cópia para o MAST
 	$copiaContato = emailContatoCopia();
 	if ($copiaContato != "") $Email->AddCC($copiaContato, 'Suporte Prosopon');
 	$Email->Body = $mensagem;
-	
-	$Email->addAddress(emailContatoDestino(),'Suporte');
-	$Email->From = "mast@ecj.com.br";//$CONFIG["SMTP"]["SERVER_USERNAME"];
-	$Email->Name="mast@ecj.com.br";
-	$Email->Sender ="mast@ecj.com.br";//$CONFIG["SMTP"]["SERVER_USERNAME"];
-	$Email->setFrom('mast@ecj.com.br', 'Suporte Prosopon');
-
-	
+	$Email->addAddress(emailContatoDestino(), 'Suporte');
+	$Email->setFrom($usuarioSmtp, 'Suporte Prosopon');
+	if (filter_var($emailContato, FILTER_VALIDATE_EMAIL)) $Email->addReplyTo($emailContato, $nome);
 	$Email->Subject = "Contato do Prosopon de " . $emailContato;
-	//$CONFIG["SMTP"]["SERVER_USERNAME"];//'mast@ecj.com.br';
 
-	
 	$EmailSent = $Email->Send();    // locks up page 
 	if ($EmailSent){
 ?>
@@ -68,7 +53,7 @@ if(isset($_GET["email"])){
 <?php
 	}
 	else {
-		echo "<br><br><h2>OOPS! Ocorreu um erro inesperado.</h2>" . $Email->ErrorInfo;
+		echo "<br><br><h2>OOPS! Ocorreu um erro inesperado.</h2>" . htmlspecialchars($Email->ErrorInfo);
 	}
 	//var_dump($Email);
 }
