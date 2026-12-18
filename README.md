@@ -59,13 +59,14 @@ Texto de citação e DOI: ver [`CITATION.cff`](CITATION.cff). DOI no Zenodo:
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25362711.svg)](https://doi.org/10.5281/zenodo.25362711)
 
 - DOI de todas as versões (use para citar o projeto em geral): https://doi.org/10.5281/zenodo.25362711
+- DOI da versão v1.0.1 (atual): https://doi.org/10.5281/zenodo.25390197
 - DOI da versão v1.0.0: https://doi.org/10.5281/zenodo.25362712
 
-Citação (v1.0.0):
+Citação (v1.0.1):
 
 > Silva, J. M. da, & Tolmasquim, A. (2026). *Prosopon: Sistema de Informação sobre a História Social dos
-> Cientistas no Brasil (CNPq 1951-1973)* (Version v1.0.0) [Computer software]. Zenodo.
-> https://doi.org/10.5281/zenodo.25362712
+> Cientistas no Brasil (CNPq 1951-1973)* (Version v1.0.1) [Computer software]. Zenodo.
+> https://doi.org/10.5281/zenodo.25390197
 
 ## Licença
 

@@ -654,8 +654,9 @@ o código exato do container.
 |---|---|
 | Repositório | https://github.com/ladhic-mast/prosopon, remoto `origin`, ramificação `main` |
 | Etiquetas | históricas `entrega-03` a `entrega-03-r4`; a partir da Entrega 04, `vX.Y.Z` (regra em `docs/VERSIONAMENTO.md`) |
-| Release | v1.0.0 |
+| Release | v1.0.1 (anterior: v1.0.0) |
 | DOI de todas as versões | 10.5281/zenodo.25362711 |
+| DOI da versão v1.0.1 | 10.5281/zenodo.25390197 |
 | DOI da versão v1.0.0 | 10.5281/zenodo.25362712 |
 | Comunidade no Zenodo | `prosopon-mast` (https://zenodo.org/communities/prosopon-mast) |
 | Licenças | MIT para o código; CC0 1.0 para os dados; CC BY 4.0 para textos, biografias e documentação |

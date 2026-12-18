@@ -223,6 +223,7 @@ funcionalidades novas ou entrega nova e `v1.0.1` para correções. Não se criam
 - [ ] Varredura de segredos no histórico (`gitleaks`)
 - [ ] Senhas pendentes trocadas (SMTP geral, contas `root` e `zenit156_admin` do MySQL)
 - [ ] Integração GitHub-Zenodo ativada para o repositório
+- [x] Release v1.0.1 criada (DOI da versão 10.5281/zenodo.25390197, 18/12/2026);
 - [x] Release v1.0.0 criada; DOI conceito 10.5281/zenodo.25362711, DOI da versão 10.5281/zenodo.25362712
 - [ ] Dump, estrutura e dicionário enviados ao Zenodo
 - [x] Comunidade `prosopon-mast` criada no Zenodo (17/12/2026)

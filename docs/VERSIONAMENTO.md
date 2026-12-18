@@ -30,7 +30,7 @@ campos no GitHub e no Zenodo.
 | Etiquetas | Históricas: `entrega-03`, `entrega-03-r1` (troca da tag do Google e documentação), `entrega-03-r2` (segurança: hash de senhas, banco local, porta do banco fechada), `entrega-03-r3`, `entrega-03-r4`. Release publicada: `v1.0.0` |
 | Autor dos commits | Equipe Prosopon `<prosopon@mast.br>` |
 | Repositório remoto (GitHub) | `https://github.com/ladhic-mast/prosopon`, remoto `origin`, ramificação `main` |
-| Zenodo | Release `v1.0.0` arquivada pela integração GitHub-Zenodo. DOI de todas as versões: 10.5281/zenodo.25362711; DOI da `v1.0.0`: 10.5281/zenodo.25362712. Comunidade `prosopon-mast` (envio do registro à comunidade é manual) |
+| Zenodo | Releases `v1.0.0` e `v1.0.1` arquivadas pela integração GitHub-Zenodo. DOI de todas as versões: 10.5281/zenodo.25362711; DOI da `v1.0.0`: 10.5281/zenodo.25362712; DOI da `v1.0.1`: 10.5281/zenodo.25390197. Comunidade `prosopon-mast` (envio do registro à comunidade é manual) |
 | Licenças | MIT (código), CC0 1.0 (dados) e CC BY 4.0 (textos, biografias e documentação) |
 | Credenciais no código | Retiradas. Ficam em `base/src/segredos.php`, que **não** é versionado (listado no `.gitignore`) |
 
@@ -153,6 +153,7 @@ banco, que é anexado manualmente. Nunca compartilhar senha da conta do Zenodo.
 - [x] `.git` e `docs` bloqueados na web
 - [x] repositório no GitHub (`ladhic-mast/prosopon`) com o histórico enviado
 - [x] Release `v1.0.0` publicada e arquivada no Zenodo (DOI 10.5281/zenodo.25362711; versão 10.5281/zenodo.25362712)
+- [x] Release `v1.0.1` (textos de Direitos de uso e Como citar; licenças) arquivada no Zenodo (versão 10.5281/zenodo.25390197, 18/12/2026)
 - [x] DOI registrado no `README.md` e no `CITATION.cff`
 - [ ] auditoria de credenciais executada e relatório mantido fora do repositório (MAST/root)
 - [ ] troca das senhas restantes (SMTP e contas `root`/`zenit156_admin` do MySQL)
