@@ -149,12 +149,13 @@ depósito separado, do tipo "Dataset", e ligá-lo ao do código pelo campo "Rela
 
 Comunidade criada em 17/12/2026: https://zenodo.org/communities/prosopon-mast (nome "Prosopon - MAST").
 
-1. Os registros gerados pela integração com o GitHub são enviados à comunidade automaticamente, porque o
-   `.zenodo.json` traz `"communities": [{"identifier": "prosopon-mast"}]`.
-2. Como donos da comunidade, aceitar cada envio: abrir a comunidade, aba **Requests**, e **Accept**. Em
-   comunidades em que o próprio dono publica, o registro pode entrar sem pedido; confira em **Requests**.
-3. Um registro que não entrou: abrir o registro, **Edit**, campo **Communities**, ou o botão
-   "Submit to community", escolher "Prosopon - MAST".
+1. **A integração GitHub-Zenodo não envia o registro à comunidade**, mesmo com `"communities"` no `.zenodo.json`
+   (conferido em 18/12/2026: o registro v1.0.0 foi criado sem comunidade). O envio é manual, a cada versão.
+2. Como dona da comunidade, a conta que a criou tem o envio aceito direto, sem fila de **Requests**; em outras
+   contas o pedido aparece em Requests, na comunidade, e o dono clica em **Accept**.
+3. Passo a passo do envio: abrir o registro (https://zenodo.org/records/25362712), botão **Manage record** /
+   **Edit**, seção **Communities** (ou botão "Submit to community"), escolher "Prosopon - MAST" e confirmar.
+   Repetir em cada versão nova. Se o botão não aparecer, conferir que está logado na conta dona do registro.
 4. Configurações da comunidade (descrição, tipo, logotipo, políticas de curadoria): menu da comunidade,
    **Settings**. Colaboradores com permissão de aceitar registros: **Members**.
 
@@ -221,8 +222,9 @@ funcionalidades novas e `v1.0.1` para correções (ou mantenha o padrão `entreg
 - [ ] Varredura de segredos no histórico (`gitleaks`)
 - [ ] Senhas pendentes trocadas (SMTP geral, contas `root` e `zenit156_admin` do MySQL)
 - [ ] Integração GitHub-Zenodo ativada para o repositório
-- [ ] Release criada no GitHub e DOI obtido
+- [x] Release v1.0.0 criada; DOI conceito 10.5281/zenodo.25362711, DOI da versão 10.5281/zenodo.25362712
 - [ ] Dump, estrutura e dicionário enviados ao Zenodo
 - [x] Comunidade `prosopon-mast` criada no Zenodo (17/12/2026)
-- [ ] Registro enviado à comunidade e aceito
-- [ ] DOI registrado no README, no `CITATION.cff` e na página "Como citar"
+- [ ] Registro v1.0.0 enviado à comunidade `prosopon-mast` (manual, ver seção 7)
+- [x] DOI registrado no README e no `CITATION.cff` (18/12/2026)
+- [ ] DOI na página "Como citar" do site

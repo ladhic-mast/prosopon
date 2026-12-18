@@ -54,10 +54,18 @@ Não fazem parte do repositório, por segurança: `base/src/segredos.php` (senha
 
 ## Como citar
 
-Texto de citação e DOI: ver [`CITATION.cff`](CITATION.cff). O DOI será registrado aqui depois da
-primeira publicação no Zenodo:
+Texto de citação e DOI: ver [`CITATION.cff`](CITATION.cff). DOI no Zenodo:
 
-> DOI: a definir
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25362711.svg)](https://doi.org/10.5281/zenodo.25362711)
+
+- DOI de todas as versões (use para citar o projeto em geral): https://doi.org/10.5281/zenodo.25362711
+- DOI da versão v1.0.0: https://doi.org/10.5281/zenodo.25362712
+
+Citação (v1.0.0):
+
+> Silva, J. M. da, & Tolmasquim, A. (2026). *Prosopon: Sistema de Informação sobre a História Social dos
+> Cientistas no Brasil (CNPq 1951-1973)* (Version v1.0.0) [Computer software]. Zenodo.
+> https://doi.org/10.5281/zenodo.25362712
 
 ## Licença
 
