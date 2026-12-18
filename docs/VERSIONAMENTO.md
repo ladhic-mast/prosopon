@@ -31,7 +31,7 @@ campos no GitHub e no Zenodo.
 | Autor dos commits | Equipe Prosopon `<prosopon@mast.br>` |
 | Repositório remoto (GitHub) | `https://github.com/ladhic-mast/prosopon`, remoto `origin`, ramificação `main` |
 | Zenodo | Release `v1.0.0` arquivada pela integração GitHub-Zenodo. DOI de todas as versões: 10.5281/zenodo.25362711; DOI da `v1.0.0`: 10.5281/zenodo.25362712. Comunidade `prosopon-mast` (envio do registro à comunidade é manual) |
-| Licenças | MIT (código) e CC BY 4.0 (dados, manuais e textos) |
+| Licenças | MIT (código), CC0 1.0 (dados) e CC BY 4.0 (textos, biografias e documentação) |
 | Credenciais no código | Retiradas. Ficam em `base/src/segredos.php`, que **não** é versionado (listado no `.gitignore`) |
 
 O histórico também existe neste servidor: o backup deve incluir `/var/www/html/.git`. O diretório `.git` e a pasta `docs` não são servidos pela web (resposta

@@ -68,9 +68,8 @@ submenu SOBRE e tem um título no banner superior.
 | Direitos de uso | Condições de uso dos dados e dos textos |
 | Como citar | Forma de citação da base |
 
-Observação registrada em `docs/01-historico-das-entregas.md`: os textos de **Direitos de uso** e
-**Como citar** estão publicados com marcadores e aguardam o texto final do MAST. O repositório do
-projeto declara licença MIT para o código e CC BY 4.0 para dados, manuais e textos.
+Os textos de **Direitos de uso** e **Como citar** foram fornecidos pelo MAST em 18/12/2026. O repositório do
+projeto declara licença MIT para o código, CC0 1.0 para os dados e CC BY 4.0 para textos, biografias e documentação.
 
 ## A.3 Pesquisa de cientistas (`pesquisa.php`)
 

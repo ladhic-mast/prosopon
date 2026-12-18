@@ -69,13 +69,22 @@ Citação (v1.0.0):
 
 ## Licença
 
-Licenças provisórias, adotadas em 17/12/2026 e passíveis de mudança pelo MAST/LADHIC:
+Conforme a página "Direitos de uso" do portal (texto de 18/12/2026):
 
+- **Dados** (registros de processos, benefícios, pessoas, instituições e localidades, inclusive os dumps
+  do banco publicados no Zenodo): Creative Commons CC0 1.0 Universal, arquivo
+  [`LICENSE-CC0-1.0.txt`](LICENSE-CC0-1.0.txt), que dispensa condições para o reuso.
+- **Textos autorais, biografias, textos de apresentação e documentação da base** (inclusive a pasta
+  `docs/`): Creative Commons Atribuição 4.0 Internacional (CC BY 4.0), arquivo
+  [`LICENSE-CC-BY-4.0.txt`](LICENSE-CC-BY-4.0.txt), mediante atribuição ao autor e à instituição.
+- **Documentos digitalizados** vinculados aos registros: documentos públicos; observar a indicação de
+  sua procedência arquivística.
 - **Código-fonte:** licença MIT, arquivo [`LICENSE`](LICENSE). Bibliotecas de terceiros em `base/`
   mantêm as próprias licenças.
-- **Dados (dumps do banco), manuais e textos:** Creative Commons Atribuição 4.0 Internacional (CC BY 4.0),
-  arquivo [`LICENSE-CC-BY-4.0.txt`](LICENSE-CC-BY-4.0.txt). Aplica-se aos arquivos de dados publicados no
-  Zenodo e à pasta `docs/`.
+
+A base contém dados pessoais de pesquisadores identificados, restritos a documentos públicos e à atuação
+profissional, tratados para pesquisa histórica (Lei nº 13.709/2018). Ela não deve ser utilizada para
+comprovar vínculo, titulação ou recebimento de recursos.
 
 Como trocar de licença: [`docs/PUBLICACAO-GITHUB-ZENODO.md`](docs/PUBLICACAO-GITHUB-ZENODO.md), seção 3.
 

@@ -14,7 +14,7 @@ Repositório: https://github.com/ladhic-mast/prosopon (remoto `origin`, ramifica
 | `README.md` | Descreve o projeto, a estrutura e a instalação |
 | `CITATION.cff` | Faz o GitHub mostrar o botão "Cite this repository" |
 | `.zenodo.json` | Metadados do depósito (título, autores, descrição, palavras-chave). Se existir, o Zenodo o usa no lugar do `CITATION.cff` |
-| `LICENSE` e `LICENSE-CC-BY-4.0.txt` | Dizem o que os outros podem fazer com o código (MIT) e com os dados e textos (CC BY 4.0). Provisórias; troca na seção 3 |
+| `LICENSE`, `LICENSE-CC0-1.0.txt` e `LICENSE-CC-BY-4.0.txt` | Dizem o que os outros podem fazer com o código (MIT), com os dados (CC0 1.0) e com os textos e a documentação (CC BY 4.0). Troca na seção 3 |
 
 Importante:
 
@@ -37,29 +37,29 @@ Importante:
 3. Trocar as senhas que ainda estão pendentes (ver `docs/DOCUMENTACAO-ENTREGA-03.md`, item 9). Se qualquer
    segredo já tiver estado em commit publicado, trocá-lo mesmo assim: apagar o arquivo depois não
    remove o histórico.
-4. Preencher no site os textos "Como citar" e "Direitos de uso" (hoje têm marcadores de texto a ser
-   fornecido pelo MAST), informando as licenças MIT (código) e CC BY 4.0 (dados e textos).
+4. Textos "Como citar" e "Direitos de uso" do site (fornecidos pelo MAST em 18/12/2026), que informam as licenças MIT (código), CC0 1.0 (dados) e CC BY 4.0 (textos e documentação).
 
 ## 3. Licenças e como trocá-las
 
-Licenças adotadas provisoriamente em 17/12/2026 (decisão final do MAST/LADHIC):
+Licenças conforme o texto de "Direitos de uso" fornecido pelo MAST em 18/12/2026:
 
 | Material | Licença | Onde está registrada |
 |---|---|---|
 | Código-fonte | MIT | `LICENSE`, `CITATION.cff` (`license`), `.zenodo.json` (`"license": "mit"`), `README.md` |
-| Dados (dumps), manuais e textos | CC BY 4.0 | `LICENSE-CC-BY-4.0.txt`, `README.md`; no Zenodo, campo "License" do depósito de dados |
+| Dados (dumps) | CC0 1.0 | `LICENSE-CC0-1.0.txt`, `README.md`; no Zenodo, campo "License" do depósito de dados |
+| Textos autorais, biografias, manuais e documentação | CC BY 4.0 | `LICENSE-CC-BY-4.0.txt`, `README.md` |
 
 Observações: o Zenodo aceita **uma** licença por registro. O registro gerado pela integração com o
 GitHub (código) fica com `mit`. Se os dados forem enviados em registro separado (tipo "Dataset"),
-escolha `Creative Commons Attribution 4.0 International` nele. Se os dados forem anexados ao mesmo registro
+escolha `Creative Commons Zero v1.0 Universal` (`cc0-1.0`) nele. Se os dados forem anexados ao mesmo registro
 do código, a licença do registro continua `mit` e a licença dos dados vale pelo texto no README e no
-`LICENSE-CC-BY-4.0.txt`; por isso é preferível o registro separado.
+`LICENSE-CC0-1.0.txt`; por isso é preferível o registro separado.
 
 ### Passo a passo para trocar a licença
 
 1. Escolher a nova licença e o identificador SPDX (lista em https://spdx.org/licenses/; modelos de texto
    em https://choosealicense.com). Exemplos: `Apache-2.0`, `GPL-3.0-only`, `CC-BY-NC-4.0`.
-2. Substituir o texto do arquivo `LICENSE` (código) ou `LICENSE-CC-BY-4.0.txt` (dados; se mudar, renomeie o
+2. Substituir o texto do arquivo `LICENSE` (código) ou `LICENSE-CC0-1.0.txt` ou `LICENSE-CC-BY-4.0.txt` (dados ou textos; se mudar, renomeie o
    arquivo e ajuste as referências no `README.md`).
 3. `CITATION.cff`: alterar a linha `license: MIT` para o identificador SPDX novo (ex.: `license: Apache-2.0`).
 4. `.zenodo.json`: alterar `"license": "mit"` para o identificador do Zenodo, em minúsculas
@@ -217,7 +217,7 @@ funcionalidades novas ou entrega nova e `v1.0.1` para correções. Não se criam
 
 - [x] Repositório no GitHub (`ladhic-mast/prosopon`) com o histórico enviado
 - [x] `README.md`, `CITATION.cff` e `.zenodo.json` criados
-- [x] Licenças provisórias (MIT e CC BY 4.0) e autores registrados (17/12/2026)
+- [x] Licenças (MIT, CC0 1.0 e CC BY 4.0, conforme "Direitos de uso" de 18/12/2026) e autores registrados
 - [x] Autores confirmaram a afiliação ao MAST (confirmado pelo responsável em 18/12/2026)
 - [x] Conferido no GitHub que `segredos.php` não aparece (18/12/2026)
 - [ ] Varredura de segredos no histórico (`gitleaks`)

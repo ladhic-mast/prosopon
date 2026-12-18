@@ -953,7 +953,7 @@ Situação atual da publicação, conferida em 18/12/2026:
 | DOI de todas as versões | 10.5281/zenodo.25362711 |
 | DOI da versão v1.0.0 | 10.5281/zenodo.25362712 |
 | Comunidade no Zenodo | `prosopon-mast` |
-| Licenças | MIT para o código; CC BY 4.0 para dados, manuais e textos |
+| Licenças | MIT para o código; CC0 1.0 para os dados; CC BY 4.0 para textos, biografias e documentação |
 
 Tabelas que **não** devem entrar em dump público: `p_ge_usuario`, `usuario`, `p_ge_audit` e, por
 precaução, `p_ge_config`.

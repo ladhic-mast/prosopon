@@ -658,7 +658,7 @@ o código exato do container.
 | DOI de todas as versões | 10.5281/zenodo.25362711 |
 | DOI da versão v1.0.0 | 10.5281/zenodo.25362712 |
 | Comunidade no Zenodo | `prosopon-mast` (https://zenodo.org/communities/prosopon-mast) |
-| Licenças | MIT para o código; CC BY 4.0 para dados, manuais e textos |
+| Licenças | MIT para o código; CC0 1.0 para os dados; CC BY 4.0 para textos, biografias e documentação |
 | Autores | Juliana Marques da Silva (ORCID 0000-0002-1637-8505) e Alfredo Tolmasquim (ORCID 0000-0001-5970-502X) |
 | Arquivos de metadados | `README.md`, `CITATION.cff`, `.zenodo.json`, `LICENSE`, `LICENSE-CC-BY-4.0.txt` |
 
@@ -706,7 +706,7 @@ em dump público.
 | Nove dos treze cenários do Acervo | Homologados por decisão do responsável em 14/11/2026, sem reteste individual |
 | Recebimento de dados no painel do Google Tag Manager | Depende do MAST |
 | Preenchimento de `arquivoZenith` | Nenhuma ata com o campo preenchido; todas usam o padrão histórico |
-| Textos de "Direitos de uso" e "Como citar" | Páginas publicadas com marcadores, aguardando o texto do MAST |
+| Textos de "Direitos de uso" e "Como citar" | Textos fornecidos pelo MAST em 18/12/2026 e inseridos nas páginas (sobre-direitos-de-uso.html e sobre-como-citar.html) |
 | Proveniência dos anexos | Só 2 de 3 anexos existentes tinham o campo preenchido |
 | Tempo da consulta do filtro (item 7.7) | Não medido no banco |
 | Relatório da auditoria de credenciais | Gravado em `/root`, fora do alcance do usuário `dev`; conteúdo não lido |
