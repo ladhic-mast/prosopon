@@ -149,13 +149,15 @@ depósito separado, do tipo "Dataset", e ligá-lo ao do código pelo campo "Rela
 
 Comunidade criada em 17/12/2026: https://zenodo.org/communities/prosopon-mast (nome "Prosopon - MAST").
 
-1. **A integração GitHub-Zenodo não envia o registro à comunidade**, mesmo com `"communities"` no `.zenodo.json`
-   (conferido em 18/12/2026: o registro v1.0.0 foi criado sem comunidade). O envio é manual, a cada versão.
+1. O registro v1.0.0 foi criado sem comunidade e enviado manualmente (18/12/2026). A partir daí, o Zenodo
+   herda a comunidade nas novas versões: a v1.0.1 entrou **automaticamente** na `prosopon-mast`
+   (conferido pelo usuário em 18/12/2026). Em cada versão nova, conferir se o registro aparece na comunidade;
+   se não aparecer, fazer o envio manual descrito abaixo.
 2. Como dona da comunidade, a conta que a criou tem o envio aceito direto, sem fila de **Requests**; em outras
    contas o pedido aparece em Requests, na comunidade, e o dono clica em **Accept**.
 3. Passo a passo do envio: abrir o registro (https://zenodo.org/records/25362712), botão **Manage record** /
    **Edit**, seção **Communities** (ou botão "Submit to community"), escolher "Prosopon - MAST" e confirmar.
-   Repetir em cada versão nova. Se o botão não aparecer, conferir que está logado na conta dona do registro.
+   Só é necessário se a versão nova não herdar a comunidade. Se o botão não aparecer, conferir que está logado na conta dona do registro.
 4. Configurações da comunidade (descrição, tipo, logotipo, políticas de curadoria): menu da comunidade,
    **Settings**. Colaboradores com permissão de aceitar registros: **Members**.
 
@@ -227,6 +229,6 @@ funcionalidades novas ou entrega nova e `v1.0.1` para correções. Não se criam
 - [x] Release v1.0.0 criada; DOI conceito 10.5281/zenodo.25362711, DOI da versão 10.5281/zenodo.25362712
 - [ ] Dump, estrutura e dicionário enviados ao Zenodo
 - [x] Comunidade `prosopon-mast` criada no Zenodo (17/12/2026)
-- [x] Registro v1.0.0 enviado à comunidade `prosopon-mast` (18/12/2026)
+- [x] Registro v1.0.0 enviado à comunidade `prosopon-mast` (18/12/2026); v1.0.1 entrou automaticamente
 - [x] DOI registrado no README e no `CITATION.cff` (18/12/2026)
 - [ ] DOI na página "Como citar" do site

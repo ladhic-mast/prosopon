@@ -99,8 +99,8 @@ citável) a cada depósito. Dois conceitos:
 - **Depósito (record):** conjunto de arquivos com descrição e DOI. Cada nova publicação é uma
   **nova versão** do mesmo depósito: o DOI "conceito" permanece o mesmo e cada versão ganha um DOI
   próprio.
-- **Comunidade `prosopon-mast`:** coleção do Zenodo que reúne os registros do projeto. A integração
-  GitHub-Zenodo não envia o registro à comunidade; o envio é manual a cada versão
+- **Comunidade `prosopon-mast`:** coleção do Zenodo que reúne os registros do projeto. A v1.0.0
+  foi enviada manualmente; a v1.0.1 herdou a comunidade automaticamente. Conferir a cada versão nova
   (`docs/PUBLICACAO-GITHUB-ZENODO.md`, seção 7).
 
 Caminho adotado: a integração GitHub-Zenodo. A cada Release criada no GitHub, o Zenodo arquiva o código
@@ -159,7 +159,7 @@ banco, que é anexado manualmente. Nunca compartilhar senha da conta do Zenodo.
 - [ ] troca das senhas restantes (SMTP e contas `root`/`zenit156_admin` do MySQL)
 - [ ] estrutura do banco e dicionário de campos gerados
 - [ ] dump de dados gerado sem a tabela de usuários e enviado ao Zenodo
-- [x] registro `v1.0.0` enviado à comunidade `prosopon-mast` (18/12/2026)
-- [ ] DOI na página "Como citar" do site
+- [x] registro `v1.0.0` enviado à comunidade `prosopon-mast` (18/12/2026); `v1.0.1` entrou automaticamente
+- [x] DOI na página "Como citar" do site (18/12/2026)
 
 Para o checklist completo da publicação, ver `docs/PUBLICACAO-GITHUB-ZENODO.md`, seção 10.
