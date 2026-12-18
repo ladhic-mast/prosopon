@@ -155,14 +155,9 @@ $Page->showMessage();
 <?= $Page->pagProcesso->TooltipValue ?>
 </span></span>
 </span>
-</td>
-    </tr>
+<?php $provenienciaAta = provenienciaAtaDoBeneficio($Page->idGeral->CurrentValue); if ($provenienciaAta != "") { ?>
+<span class="d-block small text-muted mb-1">Proveniência: <?= HtmlEncode($provenienciaAta) ?></span>
 <?php } ?>
-<?php $provenienciaAta = provenienciaAtaDoBeneficio($Page->idGeral->CurrentValue); if ($Page->pagProcesso->Visible && $provenienciaAta != "") { ?>
-    <tr id="r_provenienciaAta">
-        <td class="<?= $Page->TableLeftColumnClass ?>"><span id="elh_p_pe_v_pessoa_beneficio_provenienciaAta">Proveniência</span></td>
-        <td data-name="provenienciaAta">
-<span id="el_p_pe_v_pessoa_beneficio_provenienciaAta"><?= nl2br(HtmlEncode($provenienciaAta)) ?></span>
 </td>
     </tr>
 <?php } ?>
