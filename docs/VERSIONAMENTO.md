@@ -158,7 +158,7 @@ banco, que é anexado manualmente. Nunca compartilhar senha da conta do Zenodo.
 - [ ] troca das senhas restantes (SMTP e contas `root`/`zenit156_admin` do MySQL)
 - [ ] estrutura do banco e dicionário de campos gerados
 - [ ] dump de dados gerado sem a tabela de usuários e enviado ao Zenodo
-- [ ] registro `v1.0.0` enviado à comunidade `prosopon-mast`
+- [x] registro `v1.0.0` enviado à comunidade `prosopon-mast` (18/12/2026)
 - [ ] DOI na página "Como citar" do site
 
 Para o checklist completo da publicação, ver `docs/PUBLICACAO-GITHUB-ZENODO.md`, seção 10.

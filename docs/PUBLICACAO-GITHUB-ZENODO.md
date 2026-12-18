@@ -76,8 +76,7 @@ do código, a licença do registro continua `mit` e a licença dos dados vale pe
 
 Autores atuais (17/12/2026): Juliana Marques da Silva (ORCID 0000-0002-1637-8505; Lattes
 https://busca-cv-lattes.cnpq.br/curriculo/6893642697260226) e Alfredo Tolmasquim (ORCID
-0000-0001-5970-502X), ambos com afiliação ao MAST. O vínculo institucional foi presumido e deve ser
-confirmado pelos autores.
+0000-0001-5970-502X), ambos com afiliação ao MAST. Vínculo institucional confirmado pelo responsável em 18/12/2026.
 
 Para incluir, remover ou corrigir um autor, editar **os dois arquivos**, que precisam ficar iguais:
 
@@ -219,14 +218,14 @@ funcionalidades novas ou entrega nova e `v1.0.1` para correções. Não se criam
 - [x] Repositório no GitHub (`ladhic-mast/prosopon`) com o histórico enviado
 - [x] `README.md`, `CITATION.cff` e `.zenodo.json` criados
 - [x] Licenças provisórias (MIT e CC BY 4.0) e autores registrados (17/12/2026)
-- [ ] Autores confirmaram a afiliação ao MAST
-- [ ] Conferido no GitHub que `segredos.php` não aparece
+- [x] Autores confirmaram a afiliação ao MAST (confirmado pelo responsável em 18/12/2026)
+- [x] Conferido no GitHub que `segredos.php` não aparece (18/12/2026)
 - [ ] Varredura de segredos no histórico (`gitleaks`)
 - [ ] Senhas pendentes trocadas (SMTP geral, contas `root` e `zenit156_admin` do MySQL)
 - [ ] Integração GitHub-Zenodo ativada para o repositório
 - [x] Release v1.0.0 criada; DOI conceito 10.5281/zenodo.25362711, DOI da versão 10.5281/zenodo.25362712
 - [ ] Dump, estrutura e dicionário enviados ao Zenodo
 - [x] Comunidade `prosopon-mast` criada no Zenodo (17/12/2026)
-- [ ] Registro v1.0.0 enviado à comunidade `prosopon-mast` (manual, ver seção 7)
+- [x] Registro v1.0.0 enviado à comunidade `prosopon-mast` (18/12/2026)
 - [x] DOI registrado no README e no `CITATION.cff` (18/12/2026)
 - [ ] DOI na página "Como citar" do site
