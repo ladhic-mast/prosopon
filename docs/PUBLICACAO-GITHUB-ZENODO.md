@@ -117,8 +117,9 @@ A comunidade do Zenodo é `prosopon-mast` (https://zenodo.org/communities/prosop
    ```
 
 2. No GitHub: **Releases**, **Draft a new release**.
-3. Em **Choose a tag**, escolher uma tag existente (por exemplo `entrega-03-r4`) ou criar uma nova
-   (por exemplo `v1.0.0`, apontando para `main`). Título: ex. "Prosopon v1.0.0 (Entrega 03)".
+3. Em **Choose a tag**, escolher a tag de versão já criada (por exemplo `v1.1.0`) ou criar uma nova
+   apontando para `main`, sempre no formato `vMAIOR.MENOR.CORREÇÃO` (regra em `docs/VERSIONAMENTO.md`).
+   Título: ex. "Prosopon v1.1.0 (Entrega 04)".
    Descrição: resumo do que mudou. Clicar em **Publish release**.
 4. Em alguns minutos o Zenodo mostra o novo depósito em https://zenodo.org/account/settings/github/.
    Abrir o registro, conferir título, autores e descrição, e copiar o **DOI**.
@@ -171,7 +172,8 @@ Comunidade criada em 17/12/2026: https://zenodo.org/communities/prosopon-mast (n
 ## 9. Rotina para publicar uma nova versão (para a equipe do MAST)
 
 Use este roteiro a cada nova entrega ou correção. Número de versão: `v1.0.0`, depois `v1.1.0` para
-funcionalidades novas e `v1.0.1` para correções (ou mantenha o padrão `entrega-NN` já usado).
+funcionalidades novas ou entrega nova e `v1.0.1` para correções. Não se criam mais etiquetas
+`entrega-NN`; as `entrega-03*` existentes são históricas e ficam como estão (`docs/VERSIONAMENTO.md`).
 
 1. No servidor, conferir o que mudou e que não há segredo:
 
@@ -189,11 +191,11 @@ funcionalidades novas e `v1.0.1` para correções (ou mantenha o padrão `entreg
    ```bash
    git add -A
    git commit -m "Entrega NN: descricao curta"
-   git tag -a v1.1.0 -m "Prosopon v1.1.0"
+   git tag -a v1.1.0 -m "Prosopon v1.1.0 (Entrega 04)"
    git push origin main --tags
    ```
 
-5. No GitHub: **Releases**, **Draft a new release**, escolher a tag `v1.1.0`, título "Prosopon v1.1.0",
+5. No GitHub: **Releases**, **Draft a new release**, escolher a tag `v1.1.0`, título "Prosopon v1.1.0 (Entrega 04)",
    descrição com o que mudou, **Publish release**.
 6. Aguardar alguns minutos. Abrir https://zenodo.org/account/settings/github/ e conferir que a nova versão
    apareceu, com um novo DOI de versão. O DOI conceito não muda.
