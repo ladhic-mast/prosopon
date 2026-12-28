@@ -42,8 +42,9 @@ if (IsAdmin()) {
     <div class="card-body">
         <ol class="mb-2">
             <li>Entre em <a href="https://zenodo.org" target="_blank" rel="noopener">zenodo.org</a> com a conta do LADHIC/MAST.</li>
-            <li>Se o depósito de dados já existir, abra o registro e clique em <b>New version</b>; se ainda não existir, use
-                <b>New upload</b> e escolha o tipo <b>Dataset</b>.</li>
+            <li>O registro da base é o <b>Dataset</b> https://doi.org/10.5281/zenodo.25725746 (DOI de todas as versões).
+                Para uma base nova, abra esse registro e clique em <b>New version</b> (o DOI de todas as versões permanece e a
+                versão nova ganha DOI próprio); para um depósito separado, use <b>New upload</b> e o tipo <b>Dataset</b>.</li>
             <li>Envie os arquivos do <code>.zip</code>: o dump <code>prosoponf-dados-AAAAMMDD.sql.gz</code>,
                 <code>estrutura-prosoponf.sql</code>, <code>dicionario-de-campos.csv</code>, <code>dicionario-de-campos.md</code>
                 e <code>README.md</code>.</li>
