@@ -339,6 +339,12 @@ em `/home/dev/prosopon_entregas/zenodo-botao/` (`aplicar.sh`, `zenodo-botao.patc
 testado em sandbox (a geração produziu um pacote idêntico ao de 28/12/2026 e, sem login, a página
 redireciona para `/login`), mas **não foi testado logado como administrador** em produção.
 
+#### Conferir antes de aplicar (sem escrita, não precisa de root)
+
+```bash
+/home/dev/prosopon_entregas/zenodo-botao/aplicar.sh --checar
+```
+
 #### Ativar (uma vez, como root)
 
 ```bash
@@ -346,21 +352,22 @@ sudo BASE=/var/www/html/base /home/dev/prosopon_entregas/zenodo-botao/aplicar.sh
 ```
 
 O script confere os arquivos de origem, faz backup dos arquivos editados em
-`/var/backups/prosopon/zenodo-botao_<data>_<hora>/`, testa o patch (`--dry-run`), aplica o patch em
-`src/routes.php`, `src/definitions.php`, `src/userlevelsettings.php`, `views/menu.php`,
-`views/Admin.php` e `lang/portuguese-prosopon.xml`, copia os arquivos novos
-(`controllers/ExportaZenodoController.php`, `models/ExportaZenodo.php`, `views/ExportaZenodo.php`) e
-confere a sintaxe PHP e o XML. Ele exige que `docs/banco/PacoteZenodo.php` exista no site (já
-versionado no repositório). Depois de aplicar, o repositório fica com alterações em `base/` que
-precisam ser commitadas e enviadas ao GitHub (seção 9.1).
+`/var/backups/prosopon/zenodo-botao_<data>_<hora>/` (espelhando o site: `base/` e `docs/`), testa o
+patch (`--dry-run`), aplica o patch em `src/routes.php`, `src/definitions.php`,
+`src/userlevelsettings.php`, `views/menu.php`, `views/Admin.php` e `lang/portuguese-prosopon.xml`,
+copia os arquivos novos (`controllers/ExportaZenodoController.php`, `models/ExportaZenodo.php`,
+`views/ExportaZenodo.php`) com o dono e a permissão de `controllers/CadastrosController.php`
+(legíveis pelo Apache), garante `docs/banco/PacoteZenodo.php` e `docs/banco/gerar-dump-zenodo.php`
+no site (copia do pacote se faltarem ou diferirem) e confere a sintaxe PHP, o XML e a leitura pelo
+Apache. Rodar de novo depois de aplicado não altera nada (informa "Ja aplicado"). Depois de aplicar,
+o repositório fica com alterações em `base/` que precisam ser commitadas e enviadas ao GitHub
+(seção 9.1).
 
-Para reverter:
+Para reverter (restaura os arquivos do backup e remove os criados):
 
 ```bash
-sudo cp -a /var/backups/prosopon/zenodo-botao_<data>_<hora>/. /var/www/html/base/
-sudo rm -f /var/www/html/base/controllers/ExportaZenodoController.php \
-           /var/www/html/base/models/ExportaZenodo.php \
-           /var/www/html/base/views/ExportaZenodo.php
+sudo BASE=/var/www/html/base /home/dev/prosopon_entregas/zenodo-botao/aplicar.sh --reverter \
+     BACKUP=/var/backups/prosopon/zenodo-botao_<data>_<hora>
 ```
 
 #### Gerar o pacote pelo painel
