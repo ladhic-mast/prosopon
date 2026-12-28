@@ -140,6 +140,7 @@ return [
     "contato" => \DI\create(Contato::class),
     "lista_repositorio" => \DI\create(ListaRepositorio::class),
     "cadastros" => \DI\create(Cadastros::class),
+    "exportazenodo" => \DI\create(ExportaZenodo::class),
     "acervo" => \DI\create(Acervo::class),
     "biografias_admin" => \DI\create(BiografiasAdmin::class),
 

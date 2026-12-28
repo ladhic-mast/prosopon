@@ -1113,6 +1113,9 @@
     <menu id="902">
       <phrase id="menutext" value="Biografias" />
     </menu>
+    <menu id="903">
+      <phrase id="menutext" value="Pacote Zenodo" />
+    </menu>
     <menu id="468">
       <phrase id="menutext" value="Atualizações no BD" />
     </menu>
@@ -2907,6 +2910,9 @@
     </table>
     <table id="acervo">
       <phrase id="tblcaption" value="Acervo digital" />
+    </table>
+    <table id="exportazenodo">
+      <phrase id="tblcaption" value="Pacote de dados para o Zenodo" />
     </table>
   </project>
 </ew-language>

@@ -592,6 +592,9 @@ return function (App $app) {
     // cadastros
     $app->map(["GET", "POST", "OPTIONS"], '/cadastros[/{params:.*}]', CadastrosController::class)->add(PermissionMiddleware::class)->setName('cadastros-cadastros-custom'); // custom
 
+    // exportazenodo
+    $app->map(["GET", "POST", "OPTIONS"], '/exportazenodo[/{params:.*}]', ExportaZenodoController::class)->add(PermissionMiddleware::class)->setName('exportazenodo-exportazenodo-custom'); // custom
+
     // acervo
     $app->map(["GET", "POST", "OPTIONS"], '/acervo[/{params:.*}]', AcervoController::class)->add(PermissionMiddleware::class)->setName('acervo-acervo-custom'); // custom
 

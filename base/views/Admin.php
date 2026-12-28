@@ -125,6 +125,15 @@ Por outro lado, só é necessário uma chave estrangeira em p_be_pbenefício: é
 <li><a target="_blank" title="com informações para esta página." href="files/Manual de usuário - Contrato ECJ Tecnologia - Projeto MASTMULTI.pdf">Manual do usuário de administração</a></li>
 <li><a target="_blank" title="com informações técnicas do site e do banco de dados." href="files/Manual de sistema - Contrato ECJ Tecnologia - Projeto MASTMULTI.pdf">Manual de sistema</a> incluindo o Dicionário de dados</li>
 <li><a target="_blank" title="com informações da instalação e configuração do site." href="files/Manual de instalação do site Prosopon - Contrato ECJ Tecnologia - Projeto MASTMULTI.pdf">Manual de instalação</a></li>
+<?php if (IsAdmin()) { ?>
+<div class="card mb-3">
+    <div class="card-header"><i class="fas fa-file-archive"></i> Pacote de dados para o Zenodo</div>
+    <div class="card-body">
+        <p class="text-muted mb-2">Gera o pacote de dados sanitizado (estrutura, dump sem as tabelas de usuários, dicionário, README e metadados) para depósito no Zenodo. O dump completo, com senhas, não é oferecido pela web.</p>
+        <a class="btn btn-primary" href="<?= HtmlEncode(GetUrl("exportazenodo")) ?>"><i class="fas fa-file-archive"></i> Abrir a página do pacote de dados</a>
+    </div>
+</div>
+<?php } ?>
 </body>
 </html>
 

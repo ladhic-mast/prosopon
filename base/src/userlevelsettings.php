@@ -270,6 +270,10 @@ $USER_LEVEL_PRIVS = [["{365AA553-DAAB-4FCE-9DCE-C484BAB7D129}acertoinstn1n2","-2
     ["{365AA553-DAAB-4FCE-9DCE-C484BAB7D129}cadastros.php","0","0"],
     ["{365AA553-DAAB-4FCE-9DCE-C484BAB7D129}cadastros.php","1","8"],
     ["{365AA553-DAAB-4FCE-9DCE-C484BAB7D129}cadastros.php","2","8"],
+    ["{365AA553-DAAB-4FCE-9DCE-C484BAB7D129}exportazenodo.php","-2","0"],
+    ["{365AA553-DAAB-4FCE-9DCE-C484BAB7D129}exportazenodo.php","0","0"],
+    ["{365AA553-DAAB-4FCE-9DCE-C484BAB7D129}exportazenodo.php","1","0"],
+    ["{365AA553-DAAB-4FCE-9DCE-C484BAB7D129}exportazenodo.php","2","0"],
     ["{365AA553-DAAB-4FCE-9DCE-C484BAB7D129}acervo.php","-2","360"],
     ["{365AA553-DAAB-4FCE-9DCE-C484BAB7D129}acervo.php","0","0"],
     ["{365AA553-DAAB-4FCE-9DCE-C484BAB7D129}acervo.php","1","8"],
@@ -345,4 +349,5 @@ $USER_LEVEL_TABLES = [["acertoinstn1n2","acertoinstn1n2","acertoinstn 1n 2",true
     ["lista_repositorio.php","lista_repositorio","",true,"{365AA553-DAAB-4FCE-9DCE-C484BAB7D129}","listarepositorio"],
     ["cadastros.php","cadastros","Cadastros",true,"{365AA553-DAAB-4FCE-9DCE-C484BAB7D129}","cadastros"],
     ["acervo.php","acervo","Acervo digital",true,"{365AA553-DAAB-4FCE-9DCE-C484BAB7D129}","acervo"],
-    ["biografias_admin.php","biografias_admin","Biografias",true,"{365AA553-DAAB-4FCE-9DCE-C484BAB7D129}","biografias_admin"]];
+    ["biografias_admin.php","biografias_admin","Biografias",true,"{365AA553-DAAB-4FCE-9DCE-C484BAB7D129}","biografias_admin"],
+    ["exportazenodo.php","exportazenodo","Pacote de dados (Zenodo)",true,"{365AA553-DAAB-4FCE-9DCE-C484BAB7D129}","exportazenodo"]];
