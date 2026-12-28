@@ -8,7 +8,7 @@ frente, o que passou a existir ou a valer, onde está no código e no banco, com
 ficou limitado. Ele descreve o **estado atual** do sistema, não um roteiro de instalação. Os
 procedimentos operacionais estão nos demais documentos de `/docs` (ver seção 9 e o quadro do fim).
 
-Data de referência desta consolidação: 18/12/2026.
+Data de referência desta consolidação: 28/12/2026.
 
 ---
 
@@ -42,6 +42,7 @@ manualmente, arquivo por arquivo.
 | 7 | Correções da reunião de 11/12/2026 (itens 7.1 a 7.9) | 11/12/2026 | Instaladas e testadas pelo responsável |
 | 8 | Ajustes de 17/12/2026 (contato via Gmail, GTM do MAST) | 17/12/2026 | Instalados |
 | 9 | Publicação GitHub e Zenodo | 17 e 18/12/2026 | Concluída (DOI 10.5281/zenodo.25362711) |
+| 10 | Pacote de dados para o Zenodo, repositório privado e botão no painel | 28/12/2026 | Pacote gerado e conferido, não enviado; repositório privado configurado; botão pronto, aguardando aplicação |
 
 ---
 
@@ -537,10 +538,10 @@ O detalhamento requisito por requisito está em `docs/DOCUMENTACAO-ENTREGA-03.md
 - O recebimento de dados no painel do Google Tag Manager não foi verificado.
 - O preenchimento de `arquivoZenith` depende do MAST: nenhuma das 689 atas tinha o campo preenchido, e
   todas usavam o padrão histórico.
-- O relatório da auditoria de credenciais foi gravado em `/root`, fora do alcance do usuário `dev`; o
-  conteúdo não foi lido.
-- O item 9 ficou parcial na ocasião: a troca das contas `root` e `zenit156_admin` do MySQL dependia
-  do MAST.
+- O relatório da auditoria de credenciais ficou fora do site e fora do Git (documento interno da
+  instituição); o conteúdo não foi lido.
+- O item 9 ficou parcial na ocasião: a troca das credenciais de banco restantes dependia do MAST
+  (lista no documento interno da instituição).
 
 ---
 
@@ -676,6 +677,16 @@ GitHub-Zenodo, que arquiva apenas o código; esses arquivos precisam ser enviado
 As tabelas `p_ge_usuario`, `usuario` e `p_ge_audit` (e, por precaução, `p_ge_config`) não devem entrar
 em dump público.
 
+### 9.1 Pacote de dados para o Zenodo, repositório privado e botão no painel (28/12/2026)
+
+| Item | Situação |
+|---|---|
+| Geração do pacote | `docs/banco/gerar-dump-zenodo.php` (linha de comando) e `docs/banco/PacoteZenodo.php` (lógica única, sem cópia). Gera estrutura, dump sanitizado, dicionário de campos, contagem de linhas, `README.md` e `metadados-zenodo.json`, e confere o resultado no fim |
+| Pacote de 28/12/2026 | Gerado e conferido em `/home/dev/prosopon_entregas/zenodo-dados/`: 33 tabelas, 38 views, 245.339 linhas, 0 ocorrências das tabelas excluídas e de `tokenCaptchar`. **Não enviado ao Zenodo**; o DOI da base ainda não existe |
+| Repositório privado interno | Configurado em 28/12/2026: ramo `codigo` com o código público e ramo `backup-completo` com segredos, configuração do servidor, dump completo do banco e anexos, cifrados com GPG (AES256). Sincronização por `/home/dev/prosopon-privado/sync.sh`; a chave de cifragem fica fora do repositório e precisa ser guardada fora do servidor (`docs/VERSIONAMENTO.md`, seção 7) |
+| Botão no painel | "Pacote Zenodo" (`/base/exportazenodo`), só para administrador, envio por POST com token CSRF; gera o mesmo pacote em `.zip`. Testado em sandbox (geração idêntica ao pacote de 28/12/2026; sem login, redireciona para `/login`). **Ainda não aplicado no servidor**: pacote em `/home/dev/prosopon_entregas/zenodo-botao/aplicar.sh` (`docs/03-manual-de-administracao.md`, seção 4.5) |
+| Menções a contas de banco | Removidas dos arquivos atuais da documentação. O histórico público e as releases v1.0.0 e v1.0.1 no Zenodo ainda contêm as menções antigas; a solução é trocar as senhas pendentes |
+
 ---
 
 ## 10. Estado de verificação
@@ -710,8 +721,8 @@ em dump público.
 | Textos de "Direitos de uso" e "Como citar" | Textos fornecidos pelo MAST em 18/12/2026 e inseridos nas páginas (sobre-direitos-de-uso.html e sobre-como-citar.html) |
 | Proveniência dos anexos | Só 2 de 3 anexos existentes tinham o campo preenchido |
 | Tempo da consulta do filtro (item 7.7) | Não medido no banco |
-| Relatório da auditoria de credenciais | Gravado em `/root`, fora do alcance do usuário `dev`; conteúdo não lido |
-| Senhas ainda a trocar | Depende do MAST (ver `docs/DOCUMENTACAO-ENTREGA-03.md`, seção 5) |
+| Relatório da auditoria de credenciais | Guardado fora do site e fora do Git (documento interno da instituição); conteúdo não lido |
+| Senhas ainda a trocar | Depende do MAST (lista no documento interno da instituição) |
 | Dump do banco no Zenodo | Envio manual, não realizado pela integração |
 
 ---
@@ -722,10 +733,7 @@ em dump público.
 |---|---|
 | `docs/DOCUMENTACAO-ENTREGA-03.md` | Entrega 03 requisito por requisito, com pendências e estado de verificação |
 | `docs/02-manual-do-usuario.md` | Uso do sistema pelo público e pelo pesquisador |
-| `docs/03-manual-de-administracao.md` | Administração do painel, usuários, permissões e configurações |
-| `docs/04-manual-de-instalacao-e-manutencao.md` | Instalação, backup, restauração e manutenção |
-| `docs/05-manual-tecnico-do-sistema.md` | Arquitetura, rotas, models, views e banco |
-| `docs/06-seguranca.md` | Itens de segurança, situação e recomendações |
-| `docs/07-pendencias-e-proximos-passos.md` | O que falta e o que depende do MAST |
-| `docs/VERSIONAMENTO.md` | Rotina de etiquetas e credenciais |
+| `docs/03-manual-de-administracao.md` | Administração do painel, usuários, permissões, configurações, backup, restauração e publicação |
+| `docs/VERSIONAMENTO.md` | Rotina de etiquetas, credenciais e os dois repositórios (público e privado) |
 | `docs/PUBLICACAO-GITHUB-ZENODO.md` | Publicação no GitHub e no Zenodo, passo a passo |
+| `docs/banco/gerar-dump-zenodo.php` e `docs/banco/PacoteZenodo.php` | Geração do pacote de dados para o Zenodo |

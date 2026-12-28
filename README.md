@@ -23,15 +23,23 @@ Site em produção: https://prosopon.mast.br
 | `base/src/segredos.exemplo.php` | Modelo do arquivo de credenciais (sem valores) |
 | `admin/` | Redireciona para `base/admin` |
 | `docs/` | Documentação (ver abaixo) |
+| `docs/banco/` | Scripts de geração do pacote de dados para o Zenodo (`gerar-dump-zenodo.php` e `PacoteZenodo.php`) |
 
 Não fazem parte do repositório, por segurança: `base/src/segredos.php` (senhas e chaves),
 `base/vendor/`, `base/node_modules/`, `base/files/`, `base/upload/` (anexos) e os dumps do banco.
 
 ## Documentação
 
+- [`docs/01-historico-das-entregas.md`](docs/01-historico-das-entregas.md): histórico das entregas, com
+  o que foi conferido e o que ficou pendente.
+- [`docs/02-manual-do-usuario.md`](docs/02-manual-do-usuario.md): manual do usuário (site público e
+  painel administrativo).
+- [`docs/03-manual-de-administracao.md`](docs/03-manual-de-administracao.md): manual de administração
+  (usuários, permissões, configurações, backup, restauração e publicação).
 - [`docs/DOCUMENTACAO-ENTREGA-03.md`](docs/DOCUMENTACAO-ENTREGA-03.md): o que foi feito na Entrega 03 e
   o que está pendente.
-- [`docs/VERSIONAMENTO.md`](docs/VERSIONAMENTO.md): versionamento, credenciais e rotina de entregas.
+- [`docs/VERSIONAMENTO.md`](docs/VERSIONAMENTO.md): versionamento, credenciais, rotina de entregas e os
+  repositórios público e privado.
 - [`docs/PUBLICACAO-GITHUB-ZENODO.md`](docs/PUBLICACAO-GITHUB-ZENODO.md): passo a passo para publicar no
   GitHub e no Zenodo e obter o DOI.
 

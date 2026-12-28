@@ -10,4 +10,7 @@ base/upload/
 *.save
 *.log
 *.sql.gz
-senhas_encontradas_expostas.txt
+docs/banco/*.sql
+docs/banco/*.sql.gz
+docs/banco/*.csv
+docs/banco/*.md

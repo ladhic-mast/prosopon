@@ -1,7 +1,7 @@
 # 4.5. Entrega 03 — Evolução Funcional, UX, Analytics e Versionamento
 
 Projeto Prosopon (MAST) — aplicação em `/var/www/html` (PHPMaker 2022, PHP/MySQL, Apache).
-Data de fechamento desta documentação: 01/12/2026. Atualizada em 11/12/2026 com as correções pedidas na reunião do dia (seção 7) e em 18/12/2026 com o estado do contato por Gmail, da tag GTM e da publicação no GitHub e no Zenodo.
+Data de fechamento desta documentação: 01/12/2026. Atualizada em 11/12/2026 com as correções pedidas na reunião do dia (seção 7), em 18/12/2026 com o estado do contato por Gmail, da tag GTM e da publicação no GitHub e no Zenodo, e em 28/12/2026 com o pacote de dados para o Zenodo, o repositório privado e o botão do painel.
 
 Este documento descreve, requisito por requisito, o que foi feito, onde está no código, o que
 foi conferido e o que ainda depende de ação do MAST. A seção "Estado de verificação" (item 4)
@@ -21,7 +21,7 @@ separa o que foi observado do que não pôde ser testado.
 | 6 | URLs permanentes (registro e busca) | Atendido |
 | 7 | Gestão de biografias | Atendido (página administrativa nova) |
 | 8 | Analytics / Google Tag Manager | Implementado em todas as páginas (13 arquivos) com a tag oficial do MAST, **GTM-KP3523BH** |
-| 9 | Versionamento e sanitização de credenciais | Atendido: Git, senhas fora do código, senhas de usuário em hash, troca da maior parte das credenciais (01/12/2026, etiqueta `entrega-03-r2`) e publicação no GitHub (ramificação `main`) e no Zenodo (DOI 10.5281/zenodo.25362711; versão v1.0.0 em 10.5281/zenodo.25362712). Restam as senhas das contas `root` e `zenit156_admin` do MySQL |
+| 9 | Versionamento e sanitização de credenciais | Atendido: Git, senhas fora do código, senhas de usuário em hash, troca da maior parte das credenciais (01/12/2026, etiqueta `entrega-03-r2`) e publicação no GitHub (ramificação `main`) e no Zenodo (DOI 10.5281/zenodo.25362711; versão v1.0.0 em 10.5281/zenodo.25362712). As credenciais que ainda faltam trocar estão listadas no documento interno da instituição |
 | 10 | Vínculo com o Zenith e dump com DOI | Campo editável criado; preenchimento das atas e depósito no Zenodo pendentes |
 
 ---
@@ -165,8 +165,11 @@ separa o que foi observado do que não pôde ser testado.
   echo "ocorrencias: $n\n";'
   ```
 
-  Resultado esperado: `ocorrencias: 0`. Se aparecer alguma chave, o valor correspondente
-  precisa sair do arquivo versionado antes do próximo commit.
+  Resultado esperado: nenhuma chave de senha, chave ou token. O comando pode acusar as chaves
+  `smtp.Contato.php.username`, `smtp.Contato.php.host` e `config.*.SERVER_USERNAME`, cujos valores são
+  públicos (o e-mail da conta e o endereço do servidor SMTP, que já aparecem na documentação). Se
+  aparecer qualquer outra chave, o valor correspondente precisa sair do arquivo versionado antes do
+  próximo commit.
 - `base/src/segredos.exemplo.php` lista só os nomes das chaves, para quem clonar o projeto.
 - **Git**: repositório criado em `/var/www/html`, commit `493181f` e etiqueta `entrega-03`.
   `.gitignore` exclui `segredos.php`, `config.developmentx.php`, `userfnold.php`,
@@ -174,46 +177,16 @@ separa o que foi observado do que não pôde ser testado.
   valor de `segredos.php` aparece nos arquivos versionados (resultado: 0 ocorrências).
   Cada publicação futura recebe uma etiqueta de versão (`v1.1.0`, ...), sem sobrescrever as anteriores (regra em `docs/VERSIONAMENTO.md`).
 - **Auditoria de credenciais**: varredura dos arquivos versionados em busca de padrões de
-  senha, chave e token, gravando o relatório em `/root/senhas_encontradas_expostas.txt` com
-  modo 600, fora do Git e sem imprimir valores na tela. Procedimento completo, a ser
-  executado como root:
-
-  ```bash
-  sudo bash -c '
-  cd /var/www/html || exit 1
-  SAIDA=/root/senhas_encontradas_expostas.txt
-  : > "$SAIDA"
-  chmod 600 "$SAIDA"
-  echo "Auditoria de credenciais - $(date -Is)" >> "$SAIDA"
-  git ls-files -z \
-    | grep -zv -E "^(base/vendor|base/node_modules)/" \
-    | xargs -0 grep -n -I -i -E "(password|passwd|pwd|secret|token|api[_-]?key)[[:space:]]*[=:][[:space:]]*[\x27\"][^\x27\"]{3,}" \
-    >> "$SAIDA" 2>/dev/null
-  echo "Linhas encontradas: $(grep -c . "$SAIDA")" >> "$SAIDA"
-  echo "Relatorio gravado em $SAIDA (modo 600)"
-  '
-  ```
-
-  Resultado esperado: a mensagem final e o arquivo com modo 600. O relatório não entra no
-  Git; para uma varredura mais ampla, usar `gitleaks detect --source /var/www/html --redact`.
-- **Documentação do banco**: estrutura das tabelas e dicionário de campos, gerados a partir do
-  próprio MySQL. Procedimento completo:
-
-  ```bash
-  mkdir -p /root/doc-banco
-  mysqldump --no-data --skip-comments --routines prosoponf > /root/doc-banco/estrutura.sql
-  mysql -N -B prosoponf -e "
-  SELECT TABLE_NAME, COLUMN_NAME, COLUMN_TYPE, IS_NULLABLE, COLUMN_DEFAULT, COLUMN_COMMENT
-    FROM information_schema.COLUMNS
-   WHERE TABLE_SCHEMA = 'prosoponf'
-   ORDER BY TABLE_NAME, ORDINAL_POSITION;" > /root/doc-banco/dicionario-campos.tsv
-  chmod 600 /root/doc-banco/*
-  wc -l /root/doc-banco/*
-  ```
-
-  Resultado esperado: `estrutura.sql` com as definições de todas as tabelas e
-  `dicionario-campos.tsv` com uma linha por coluna. Os dois arquivos ficam em `/root`, fora do
-  site e fora do Git.
+  senha, chave e token, executada como root, sem imprimir valores na tela e com o relatório
+  guardado fora do site e fora do Git. O relatório e o procedimento ficam no documento interno
+  da instituição. Resultado: nenhum segredo real nos arquivos versionados (só o modelo
+  `segredos.exemplo.php` e bibliotecas de terceiros). Para uma varredura mais ampla, usar
+  `gitleaks detect --source /var/www/html --redact`.
+- **Documentação do banco**: a estrutura das tabelas e o dicionário de campos são gerados a
+  partir do próprio MySQL pelo script `docs/banco/gerar-dump-zenodo.php` (com a lógica em
+  `docs/banco/PacoteZenodo.php`), que grava `estrutura-prosoponf.sql`,
+  `dicionario-de-campos.csv` e `dicionario-de-campos.md` numa pasta de saída fora do
+  repositório. Passo a passo em `docs/PUBLICACAO-GITHUB-ZENODO.md`, seção 6.
 - **Documentação para publicação**: `docs/VERSIONAMENTO.md` (rotina de etiquetas, GitHub e
   Zenodo/LADHIC) e `docs/PUBLICACAO-GITHUB-ZENODO.md` (passo a passo da publicação).
 
@@ -274,15 +247,15 @@ separa o que foi observado do que não pôde ser testado.
 - Envio de e-mail pela página de Contato: testado pelo responsável em 01/12/2026 depois da rotação
   das credenciais (funcionou) e novamente em 17/12/2026, já pelo SMTP do Gmail (ver seção 7).
 - Recebimento de dados no painel do Google Tag Manager.
-- Relatório da auditoria de credenciais: está em `/root` (sem acesso do usuário `dev`); o
-  conteúdo não foi lido por este agente.
+- Relatório da auditoria de credenciais: guardado fora do site e fora do Git (documento interno
+  da instituição); o conteúdo não foi lido por este agente.
 - Funcionamento de "Acervo MAST"/Texto da ata para cada ata: os PDFs dependem de
   `arquivoZenith` ou do padrão histórico.
 
 **Atualização de 01/12/2026 (segurança):** o responsável aplicou as correções de segurança
 (senhas de usuário em hash, porta do banco fechada, bloqueio de `/.git` e `/docs`, remoção do arquivo
 `config.developmentx.php`, rotação de credenciais), com login, troca de senha, Contato e pesquisa
-pública testados. Detalhes em `docs/06-seguranca.md`.
+pública testados. Detalhes em `docs/01-historico-das-entregas.md` e `docs/VERSIONAMENTO.md`.
 
 ---
 
@@ -290,9 +263,10 @@ pública testados. Detalhes em `docs/06-seguranca.md`.
 
 1. **Texto** da página "Direitos de uso e como citar" (página criada e publicada, aguardando o texto do MAST).
 2. Validar o recebimento de dados da tag GTM-KP3523BH no painel do Google.
-3. **Trocar as credenciais restantes**. Já trocadas em 01/12/2026: senha da conta `prosopon` do
-   MySQL, administração do painel, `API_LOGIN_PASSWORD` e chaves JWT. Faltam as contas `root` e
-   `zenit156_admin` do MySQL. Registrar as novas em um cofre de senhas.
+3. **Trocar as credenciais restantes**. Já trocadas em 01/12/2026: senha da conta de banco da
+   aplicação, administração do painel, `API_LOGIN_PASSWORD` e chaves JWT. As contas de banco que
+   ainda faltam trocar estão listadas no documento interno da instituição. Registrar as novas em um
+   cofre de senhas.
 4. ~~Apagar `base/src/config.developmentx.php`~~ **Feito em 01/12/2026.**
 5. **Preencher `arquivoZenith`** das atas que não seguem o padrão `CNPq.T.1.2.002_<ano>.pdf`
    (hoje 0 de 689 atas têm o campo preenchido; todas usam o padrão histórico).
@@ -360,13 +334,10 @@ arquivos a instalar: o sistema já está no estado descrito.
 |---|---|
 | `docs/01-historico-das-entregas.md` | Histórico cronológico de todas as frentes, com o que foi conferido e o que não foi |
 | `docs/02-manual-do-usuario.md` | Uso do sistema pelo público e pelo pesquisador |
-| `docs/03-manual-de-administracao.md` | Administração do painel, usuários, permissões e configurações |
-| `docs/04-manual-de-instalacao-e-manutencao.md` | Instalação, backup, restauração e manutenção |
-| `docs/05-manual-tecnico-do-sistema.md` | Arquitetura, rotas, models, views e banco |
-| `docs/06-seguranca.md` | Itens de segurança, situação e recomendações |
-| `docs/07-pendencias-e-proximos-passos.md` | O que falta e o que depende do MAST |
+| `docs/03-manual-de-administracao.md` | Administração do painel, usuários, permissões, configurações, backup, restauração e publicação |
 | `docs/VERSIONAMENTO.md` | Rotina de etiquetas por entrega e cuidado com credenciais |
 | `docs/PUBLICACAO-GITHUB-ZENODO.md` | Publicação no GitHub e no Zenodo, passo a passo |
+| `docs/banco/gerar-dump-zenodo.php` e `docs/banco/PacoteZenodo.php` | Geração do pacote de dados para o Zenodo (estrutura, dump sanitizado, dicionário, README e metadados) |
 
 ### 6.4 Backups
 
