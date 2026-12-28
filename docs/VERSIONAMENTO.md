@@ -30,11 +30,11 @@ campos no GitHub e no Zenodo.
 | Etiquetas | Históricas: `entrega-03`, `entrega-03-r1` (troca da tag do Google e documentação), `entrega-03-r2` (segurança: hash de senhas, banco local, porta do banco fechada), `entrega-03-r3`, `entrega-03-r4`. Releases publicadas: `v1.0.0` e `v1.0.1` |
 | Autor dos commits | Equipe Prosopon `<prosopon@mast.br>` |
 | Repositório remoto (GitHub) | `https://github.com/ladhic-mast/prosopon`, remoto `origin`, ramificação `main` |
-| Zenodo | Releases `v1.0.0` e `v1.0.1` arquivadas pela integração GitHub-Zenodo. DOI de todas as versões: 10.5281/zenodo.25362711; DOI da `v1.0.0`: 10.5281/zenodo.25362712; DOI da `v1.0.1`: 10.5281/zenodo.25390197; DOI da versão de 28/12/2026, com o conjunto de dados: 10.5281/zenodo.25724951. Comunidade `prosopon-mast` (envio do registro à comunidade é manual) |
+| Zenodo | Releases `v1.0.0` e `v1.0.1` arquivadas pela integração GitHub-Zenodo. DOI de todas as versões: 10.5281/zenodo.25362711; DOI da `v1.0.0`: 10.5281/zenodo.25362712; DOI da `v1.0.1`: 10.5281/zenodo.25390197; registro próprio da base de dados (tipo Dataset, publicado em 28/12/2026): DOI de todas as versões 10.5281/zenodo.25725746, versão v1.0.1 10.5281/zenodo.25725747. Comunidade `prosopon-mast` (envio do registro à comunidade é manual) |
 | Licenças | MIT (código), CC0 1.0 (dados) e CC BY 4.0 (textos, biografias e documentação) |
 | Credenciais no código | Retiradas. Ficam em `base/src/segredos.php`, que **não** é versionado (listado no `.gitignore`) |
 | Repositório privado interno | Configurado em 28/12/2026 (seção 7): ramo `codigo` com o código público e ramo `backup-completo` com o material cifrado de recuperação |
-| Pacote de dados para o Zenodo | Gerado e conferido em 28/12/2026 e publicado no Zenodo no mesmo dia (DOI 10.5281/zenodo.25724951); botão no painel aplicado no servidor e testado em 28/12/2026 (commit `917dd18`) |
+| Pacote de dados para o Zenodo | Gerado e conferido em 28/12/2026 e publicado no Zenodo no mesmo dia em registro próprio (tipo Dataset; DOI de todas as versões 10.5281/zenodo.25725746, versão v1.0.1 10.5281/zenodo.25725747); botão no painel aplicado no servidor e testado em 28/12/2026 (commit `917dd18`) |
 
 O histórico também existe neste servidor, no diretório Git separado `/home/dev/prosopon.git` (o
 `/var/www/html/.git` é só um arquivo que aponta para ele): o backup deve incluir esse diretório. O
@@ -161,8 +161,9 @@ script exclui ou limpa tudo isso e confere o pacote no fim.
 
    Em 28/12/2026 o pacote foi gerado e conferido (33 tabelas, 38 views, 245.339 linhas; 0 ocorrências
    das exclusões acima) e está em `/home/dev/prosopon_entregas/zenodo-dados/`, com `README.md`,
-   `metadados-zenodo.json` e `PASSOS-ZENODO.md`. **Publicado no Zenodo em 28/12/2026** como nova
-   versão do registro do código: DOI 10.5281/zenodo.25724951.
+   `metadados-zenodo.json` e `PASSOS-ZENODO.md`. **Publicado no Zenodo em 28/12/2026** em
+   registro próprio (tipo Dataset): DOI de todas as versões 10.5281/zenodo.25725746, versão v1.0.1
+   10.5281/zenodo.25725747.
 
 4. Código sanitizado: `git archive --format=zip -o prosopon-v1.0.0.zip v1.0.0`
    (inclui só arquivos versionados, portanto sem `segredos.php`).
@@ -171,11 +172,13 @@ script exclui ou limpa tudo isso e confere o pacote no fim.
 
 ### Publicar
 
-1. O pacote de dados foi publicado em 28/12/2026 como **nova versão do registro do código** (DOI
-   10.5281/zenodo.25724951, arquivo `prosopon-dados-20261228.zip`). Para uma base nova, abrir o
-   registro e usar **New version**; para um depósito separado, **New upload** com o tipo **Dataset**.
-   Licença `cc0-1.0`, comunidade `prosopon-mast` e, em "Related works", o DOI conceito do código
-   (`10.5281/zenodo.25362711`). Passo a passo em `docs/PUBLICACAO-GITHUB-ZENODO.md`, seção 6.3.
+1. O pacote de dados foi publicado em 28/12/2026 em **registro próprio, separado do código** (tipo
+   Dataset, DOI de todas as versões 10.5281/zenodo.25725746, versão v1.0.1 10.5281/zenodo.25725747,
+   arquivo `prosopon-dados-20261228.zip`). Para uma base nova, abrir o registro da base
+   (https://doi.org/10.5281/zenodo.25725746) e usar **New version**; para um depósito separado,
+   **New upload** com o tipo **Dataset**. Licença `cc0-1.0`, comunidade `prosopon-mast` e, em
+   "Related works", o DOI conceito do código (`10.5281/zenodo.25362711`). Passo a passo em
+   `docs/PUBLICACAO-GITHUB-ZENODO.md`, seção 6.3.
 2. Preencher a descrição, a versão (ex.: "v1.0.1, dados de 28/12/2026") e conferir autores, licença e
    comunidade.
 3. Publicar. O Zenodo mostra o DOI da versão; registrar esse DOI no `README.md` do repositório, no
@@ -194,7 +197,7 @@ script exclui ou limpa tudo isso e confere o pacote no fim.
 - [x] DOI registrado no `README.md` e no `CITATION.cff`
 - [ ] credenciais do servidor e do banco conferidas e guardadas em cofre de senhas
 - [x] estrutura do banco, dump sanitizado e dicionário de campos gerados e conferidos (28/12/2026; script `docs/banco/gerar-dump-zenodo.php`; pacote em `/home/dev/prosopon_entregas/zenodo-dados/`)
-- [x] dump de dados enviado ao Zenodo em 28/12/2026 (nova versão do registro do código; DOI 10.5281/zenodo.25724951)
+- [x] dump de dados enviado ao Zenodo em 28/12/2026 (registro próprio da base, tipo Dataset; DOI de todas as versões 10.5281/zenodo.25725746, versão v1.0.1 10.5281/zenodo.25725747)
 - [x] registro `v1.0.0` enviado à comunidade `prosopon-mast` (18/12/2026); `v1.0.1` entrou automaticamente
 - [x] DOI na página "Como citar" do site (18/12/2026)
 - [x] repositório privado interno configurado em 28/12/2026 (seção 7): ramos `codigo` e `backup-completo`

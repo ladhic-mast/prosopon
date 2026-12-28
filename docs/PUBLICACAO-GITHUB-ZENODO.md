@@ -178,14 +178,18 @@ exclusões acima) e publicado no Zenodo em 28/12/2026 (seção 6.3).
 
 ### 6.3 Publicar no Zenodo (interface)
 
-O depósito de dados foi publicado em 28/12/2026 como **nova versão do registro do código**: o registro
-https://zenodo.org/records/25724951 (DOI **10.5281/zenodo.25724951**, da mesma família do DOI conceito
-`10.5281/zenodo.25362711`) contém o `prosopon-dados-20261228.zip` e o `ladhic-mast/prosopon-v1.0.1.zip`.
-Para publicar uma base nova:
+A base de dados foi publicada em 28/12/2026 em **registro próprio, separado do código**: o registro
+https://zenodo.org/records/25725747 (DOI **10.5281/zenodo.25725747**, tipo **Dataset**, versão v1.0.1,
+comunidade `prosopon-mast`, licença CC0 1.0) contém o `prosopon-dados-20261228.zip`. O DOI de todas as
+versões desse registro é **10.5281/zenodo.25725746** (https://doi.org/10.5281/zenodo.25725746), que deve
+ser usado para citar a base em geral. No mesmo dia, antes disso, o pacote tinha sido enviado como nova
+versão do registro do código (DOI 10.5281/zenodo.25724951, da família `10.5281/zenodo.25362711`); esse
+registro continua sendo o do código-fonte. Para publicar uma base nova:
 
 1. Entrar em https://zenodo.org com a conta do LADHIC/MAST (a mesma da comunidade `prosopon-mast`).
-2. Abrir o registro do código e clicar em **New version** (o DOI conceito permanece e a versão nova
-   ganha DOI próprio). Para um depósito separado, usar **New upload** e o tipo **Dataset**.
+2. Abrir o registro da base (https://doi.org/10.5281/zenodo.25725746) e clicar em **New version** (o
+   DOI de todas as versões permanece e a versão nova ganha DOI próprio). Para um depósito separado,
+   usar **New upload** e o tipo **Dataset**.
 3. Em **Files**, enviar o `.zip` gerado pelo botão do painel, que contém
    `prosoponf-dados-AAAAMMDD.sql.gz`, `estrutura-prosoponf.sql`, `dicionario-de-campos.csv`,
    `dicionario-de-campos.md` e `README.md` do pacote.
@@ -230,10 +234,12 @@ Comunidade criada em 17/12/2026: https://zenodo.org/communities/prosopon-mast (n
 
 ## 8. Depois de publicar a primeira vez
 
-1. Colocar o DOI do depósito de dados no `README.md` (hoje o README só tem os DOIs do código) e, se
-   quiser, o selo: `[![DOI](https://zenodo.org/badge/DOI/<DOI>.svg)](https://doi.org/<DOI>)`.
-2. Acrescentar `doi: <DOI>` em `CITATION.cff`. Use o DOI **conceito** (o que representa todas as versões,
-   mostrado no Zenodo em "Cite all versions") para não precisar trocá-lo a cada versão.
+1. Colocar o DOI do depósito de dados no `README.md` e, se quiser, o selo:
+   `[![DOI](https://zenodo.org/badge/DOI/<DOI>.svg)](https://doi.org/<DOI>)`.
+2. Acrescentar o DOI do depósito em `CITATION.cff`, no campo `identifiers`, com o DOI **conceito** do
+   registro da base (o que representa todas as versões, mostrado no Zenodo em "Cite all versions") e,
+   se quiser, também o da versão. O campo `doi` do arquivo continua sendo o DOI conceito do código
+   (`10.5281/zenodo.25362711`).
 3. Atualizar a página "Como citar" do site com o DOI e o texto de citação.
 4. Atualizar o checklist de `docs/VERSIONAMENTO.md` e fazer commit e push.
 
@@ -295,7 +301,7 @@ funcionalidades novas ou entrega nova e `v1.0.1` para correções. Não se criam
 - [x] Release v1.0.1 criada (DOI da versão 10.5281/zenodo.25390197, 18/12/2026);
 - [x] Release v1.0.0 criada; DOI conceito 10.5281/zenodo.25362711, DOI da versão 10.5281/zenodo.25362712
 - [x] Dump, estrutura e dicionário gerados e conferidos (28/12/2026; pacote em `/home/dev/prosopon_entregas/zenodo-dados/`, script `docs/banco/gerar-dump-zenodo.php`)
-- [x] Dump, estrutura e dicionário enviados ao Zenodo em 28/12/2026 (nova versão do registro do código; DOI 10.5281/zenodo.25724951)
+- [x] Dump, estrutura e dicionário enviados ao Zenodo em 28/12/2026 (registro próprio da base, tipo Dataset; DOI de todas as versões 10.5281/zenodo.25725746, versão v1.0.1 10.5281/zenodo.25725747)
 - [x] Repositório privado interno configurado em 28/12/2026 (seção 11)
 - [ ] Chave de cifragem do repositório privado copiada para fora do servidor (fica no servidor, fora de qualquer repositório; o caminho está no guia interno do repositório privado)
 - [x] Botão "Pacote de dados para o Zenodo" aplicado no servidor e testado no painel em 28/12/2026 (commit `917dd18`; pacote de instalação em `/home/dev/prosopon_entregas/zenodo-botao/aplicar.sh`)

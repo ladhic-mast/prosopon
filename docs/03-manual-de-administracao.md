@@ -415,8 +415,8 @@ administrador vê "Apenas o administrador pode gerar o pacote de dados.".
    pode ser apagado, só substituído por uma nova versão.
 9. Copiar o DOI do depósito e registrá-lo no `README.md` do repositório, na página
    `sobre-como-citar.html`, no `CITATION.cff` e nos checklists de `docs/VERSIONAMENTO.md` e
-   `docs/PUBLICACAO-GITHUB-ZENODO.md`. Em 28/12/2026 o DOI da base já foi publicado e registrado:
-   `10.5281/zenodo.25724951`.
+   `docs/PUBLICACAO-GITHUB-ZENODO.md`. Em 28/12/2026 a base já foi publicada em registro próprio (tipo
+   Dataset): DOI de todas as versões `10.5281/zenodo.25725746`, versão v1.0.1 `10.5281/zenodo.25725747`.
 
 O passo a passo completo, com a conferência dos arquivos, está em
 `docs/PUBLICACAO-GITHUB-ZENODO.md`, seção 6.
@@ -1044,7 +1044,7 @@ Situação atual da publicação, conferida em 28/12/2026:
 | DOI de todas as versões | 10.5281/zenodo.25362711 |
 | DOI da versão v1.0.1 | 10.5281/zenodo.25390197 |
 | DOI da versão v1.0.0 | 10.5281/zenodo.25362712 |
-| DOI do conjunto de dados | 10.5281/zenodo.25724951 (base de 28/12/2026, publicada como nova versão do registro do código) |
+| DOI do conjunto de dados | Registro próprio (tipo Dataset): DOI de todas as versões 10.5281/zenodo.25725746; versão v1.0.1, base de 28/12/2026: 10.5281/zenodo.25725747 |
 | Comunidade no Zenodo | `prosopon-mast` |
 | Licenças | MIT para o código; CC0 1.0 para os dados; CC BY 4.0 para textos, biografias e documentação |
 | Repositório privado interno | configurado em 28/12/2026 (`docs/VERSIONAMENTO.md`, seção 7) |
@@ -1071,5 +1071,5 @@ o histórico do Git.
 | Renovação dos certificados | o procedimento de renovação depende da configuração do servidor do MAST |
 | Recebimento de dados no painel do Google Tag Manager | depende do MAST |
 | Botão "Pacote de dados para o Zenodo" | aplicado no servidor em 28/12/2026 e testado pelo responsável no painel; o `.zip` gerado em produção não foi comparado arquivo a arquivo com o pacote de 28/12/2026 gerado pela linha de comando (seção 4.5) |
-| DOI do conjunto de dados | 10.5281/zenodo.25724951, publicado em 28/12/2026 no mesmo registro do código |
+| DOI do conjunto de dados | Registro próprio (tipo Dataset), publicado em 28/12/2026: DOI de todas as versões 10.5281/zenodo.25725746; versão v1.0.1 10.5281/zenodo.25725747 |
 | Envio de e-mail do formulário de contato | testado pelo responsável em 17/12/2026; a senha de app da conta não aparece em nenhum documento nem no código versionado |

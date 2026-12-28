@@ -70,14 +70,21 @@ Texto de citação e DOI: ver [`CITATION.cff`](CITATION.cff). DOI no Zenodo:
 - DOI de todas as versões (use para citar o projeto em geral): https://doi.org/10.5281/zenodo.25362711
 - DOI da versão v1.0.1 (atual): https://doi.org/10.5281/zenodo.25390197
 - DOI da versão v1.0.0: https://doi.org/10.5281/zenodo.25362712
-- DOI do conjunto de dados (base de 28/12/2026, no mesmo registro do código):
-  https://doi.org/10.5281/zenodo.25724951
+- DOI do conjunto de dados (registro próprio, tipo Dataset): DOI de todas as versões
+  https://doi.org/10.5281/zenodo.25725746; versão v1.0.1 (base de 28/12/2026)
+  https://doi.org/10.5281/zenodo.25725747
 
 Citação (v1.0.1):
 
 > Silva, J. M. da, & Tolmasquim, A. (2026). *Prosopon: Sistema de Informação sobre a História Social dos
 > Cientistas no Brasil (CNPq 1951-1973)* (Version v1.0.1) [Computer software]. Zenodo.
 > https://doi.org/10.5281/zenodo.25390197
+
+Citação do conjunto de dados (v1.0.1):
+
+> Marques da Silva, J., & Tolmasquim, A. (2026). *Prosopon: base de dados prosopográfica de cientistas
+> no Brasil – CNPq 1951-1973* (Version v1.0.1) [Data set]. Zenodo.
+> https://doi.org/10.5281/zenodo.25725747
 
 ## Licença
 

@@ -15,8 +15,11 @@ license: MIT
 doi: 10.5281/zenodo.25362711
 identifiers:
   - type: doi
-    value: 10.5281/zenodo.25724951
-    description: "Conjunto de dados (base de 28/12/2026), no mesmo registro do código"
+    value: 10.5281/zenodo.25725746
+    description: "Conjunto de dados (base de 28/12/2026, tipo Dataset): DOI de todas as versões"
+  - type: doi
+    value: 10.5281/zenodo.25725747
+    description: "Conjunto de dados (base de 28/12/2026, tipo Dataset): versão v1.0.1"
 repository-code: "https://github.com/ladhic-mast/prosopon"
 url: "https://prosopon.mast.br"
 abstract: >-
@@ -29,4 +32,3 @@ keywords:
   - CNPq
   - cientistas brasileiros
   - humanidades digitais
-language: por

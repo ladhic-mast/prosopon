@@ -22,7 +22,7 @@ separa o que foi observado do que não pôde ser testado.
 | 7 | Gestão de biografias | Atendido (página administrativa nova) |
 | 8 | Analytics / Google Tag Manager | Implementado em todas as páginas (13 arquivos) com a tag oficial do MAST, **GTM-KP3523BH** |
 | 9 | Versionamento e sanitização de credenciais | Atendido: Git, senhas fora do código, senhas de usuário em hash, troca da maior parte das credenciais (01/12/2026, etiqueta `entrega-03-r2`) e publicação no GitHub (ramificação `main`) e no Zenodo (DOI 10.5281/zenodo.25362711; versão v1.0.0 em 10.5281/zenodo.25362712). As credenciais que ainda faltam trocar estão listadas no documento interno da instituição |
-| 10 | Vínculo com o Zenith e dump com DOI | Campo editável criado; depósito no Zenodo publicado em 28/12/2026 (DOI 10.5281/zenodo.25724951); preenchimento das atas pendente |
+| 10 | Vínculo com o Zenith e dump com DOI | Campo editável criado; base publicada no Zenodo em 28/12/2026 em registro próprio (DOI de todas as versões 10.5281/zenodo.25725746; versão v1.0.1 10.5281/zenodo.25725747); preenchimento das atas pendente |
 
 ---
 
@@ -291,8 +291,8 @@ pública testados. Detalhes em `docs/01-historico-das-entregas.md` e `docs/VERSI
    banco (estrutura + dados + dicionário, sem as tabelas `p_ge_usuario`, `usuario` e `p_ge_audit` e,
    por precaução, sem `p_ge_config`) não é enviado pela integração GitHub-Zenodo, que arquiva apenas
    o código: esse envio é manual, conforme `docs/PUBLICACAO-GITHUB-ZENODO.md`. Em 28/12/2026 o pacote
-   de dados foi gerado, conferido e publicado no Zenodo (DOI **10.5281/zenodo.25724951**, nova versão
-   do registro do código; seção 8).
+   de dados foi gerado, conferido e publicado no Zenodo em registro próprio (tipo Dataset; DOI de todas
+   as versões **10.5281/zenodo.25725746**, versão v1.0.1 **10.5281/zenodo.25725747**; seção 8).
 
 ---
 
@@ -385,7 +385,7 @@ As alterações de banco desta seção estão no bloco SQL acima e foram executa
 
 | Item | Situação |
 |---|---|
-| Pacote de dados para o Zenodo | Gerado e conferido em 28/12/2026 em `/home/dev/prosopon_entregas/zenodo-dados/`: 33 tabelas, 38 views, 245.339 linhas, 0 ocorrências das tabelas excluídas e de `tokenCaptchar`. **Publicado no Zenodo em 28/12/2026** como nova versão do registro do código: DOI 10.5281/zenodo.25724951 (`prosopon-dados-20261228.zip`) |
+| Pacote de dados para o Zenodo | Gerado e conferido em 28/12/2026 em `/home/dev/prosopon_entregas/zenodo-dados/`: 33 tabelas, 38 views, 245.339 linhas, 0 ocorrências das tabelas excluídas e de `tokenCaptchar`. **Publicado no Zenodo em 28/12/2026** em registro próprio (tipo Dataset): DOI de todas as versões 10.5281/zenodo.25725746; versão v1.0.1 10.5281/zenodo.25725747 (`prosopon-dados-20261228.zip`) |
 | Geração do pacote | `docs/banco/gerar-dump-zenodo.php` (linha de comando) e `docs/banco/PacoteZenodo.php` (lógica única, a mesma do botão do painel) |
 | Botão no painel | **Pacote Zenodo** (`/base/exportazenodo`), último item de páginas do menu (antes dos grupos de tabelas) e cartão no fim da página Admin, só para o administrador; gera o mesmo pacote em `.zip`. Aplicado no servidor e testado pelo responsável em 28/12/2026 (commit `917dd18`) |
 | Repositório privado interno | Configurado em 28/12/2026: ramo `codigo` com o código público e ramo `backup-completo` com o material de recuperação cifrado (`docs/VERSIONAMENTO.md`, seção 7) |

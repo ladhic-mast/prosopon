@@ -42,7 +42,7 @@ manualmente, arquivo por arquivo.
 | 7 | Correções da reunião de 11/12/2026 (itens 7.1 a 7.9) | 11/12/2026 | Instaladas e testadas pelo responsável |
 | 8 | Ajustes de 17/12/2026 (contato via Gmail, GTM do MAST) | 17/12/2026 | Instalados |
 | 9 | Publicação GitHub e Zenodo | 17 e 18/12/2026 | Concluída (DOI 10.5281/zenodo.25362711) |
-| 10 | Pacote de dados para o Zenodo, repositório privado e botão no painel | 28/12/2026 | Pacote gerado, conferido e publicado no Zenodo (DOI 10.5281/zenodo.25724951); repositório privado configurado; botão aplicado e testado no painel |
+| 10 | Pacote de dados para o Zenodo, repositório privado e botão no painel | 28/12/2026 | Pacote gerado, conferido e publicado no Zenodo em registro próprio (DOI de todas as versões 10.5281/zenodo.25725746; versão v1.0.1 10.5281/zenodo.25725747); repositório privado configurado; botão aplicado e testado no painel |
 
 ---
 
@@ -659,7 +659,7 @@ o código exato do container.
 | DOI de todas as versões | 10.5281/zenodo.25362711 |
 | DOI da versão v1.0.1 | 10.5281/zenodo.25390197 |
 | DOI da versão v1.0.0 | 10.5281/zenodo.25362712 |
-| DOI do conjunto de dados | 10.5281/zenodo.25724951 (base de 28/12/2026, no mesmo registro do código) |
+| DOI do conjunto de dados | Registro próprio (tipo Dataset): DOI de todas as versões 10.5281/zenodo.25725746; versão v1.0.1, base de 28/12/2026: 10.5281/zenodo.25725747 |
 | Comunidade no Zenodo | `prosopon-mast` (https://zenodo.org/communities/prosopon-mast) |
 | Licenças | MIT para o código; CC0 1.0 para os dados; CC BY 4.0 para textos, biografias e documentação |
 | Autores | Juliana Marques da Silva (ORCID 0000-0002-1637-8505) e Alfredo Tolmasquim (ORCID 0000-0001-5970-502X) |
@@ -684,7 +684,7 @@ em dump público.
 | Item | Situação |
 |---|---|
 | Geração do pacote | `docs/banco/gerar-dump-zenodo.php` (linha de comando) e `docs/banco/PacoteZenodo.php` (lógica única, sem cópia). Gera estrutura, dump sanitizado, dicionário de campos, contagem de linhas, `README.md` e `metadados-zenodo.json`, e confere o resultado no fim |
-| Pacote de 28/12/2026 | Gerado e conferido em `/home/dev/prosopon_entregas/zenodo-dados/`: 33 tabelas, 38 views, 245.339 linhas, 0 ocorrências das tabelas excluídas e de `tokenCaptchar`. **Publicado no Zenodo em 28/12/2026** como nova versão do registro do código (DOI 10.5281/zenodo.25724951, arquivo `prosopon-dados-20261228.zip`); o arquivo baixado do Zenodo foi conferido: 0 `INSERT` das tabelas excluídas |
+| Pacote de 28/12/2026 | Gerado e conferido em `/home/dev/prosopon_entregas/zenodo-dados/`: 33 tabelas, 38 views, 245.339 linhas, 0 ocorrências das tabelas excluídas e de `tokenCaptchar`. **Publicado no Zenodo em 28/12/2026** em registro próprio (tipo Dataset; DOI de todas as versões 10.5281/zenodo.25725746, versão v1.0.1 10.5281/zenodo.25725747, arquivo `prosopon-dados-20261228.zip`); o arquivo baixado do Zenodo foi conferido: 0 `INSERT` das tabelas excluídas |
 | Repositório privado interno | Configurado em 28/12/2026: ramo `codigo` com o código público e ramo `backup-completo` com segredos, configuração do servidor, dump completo do banco e anexos, cifrados com GPG (AES256). Sincronização por `/home/dev/prosopon-privado/sync.sh`; a chave de cifragem fica fora do repositório e precisa ser guardada fora do servidor (`docs/VERSIONAMENTO.md`, seção 7) |
 | Botão no painel | "Pacote Zenodo" (`/base/exportazenodo`), último item de páginas do menu (antes dos grupos de tabelas) e cartão no fim da página Admin, só para administrador, envio por POST com token CSRF; gera o mesmo pacote em `.zip`. Testado em sandbox (geração idêntica ao pacote de 28/12/2026; sem login, redireciona para `/login`). **Aplicado no servidor em 28/12/2026** e testado pelo responsável no painel; o código está no repositório (commit `917dd18`, ramificação `main`). O pacote de instalação continua em `/home/dev/prosopon_entregas/zenodo-botao/aplicar.sh` para reaplicar ou reverter (`docs/03-manual-de-administracao.md`, seção 4.5) |
 | Menções a contas de banco | Removidas dos arquivos atuais da documentação. As versões já arquivadas (histórico público e releases v1.0.0 e v1.0.1 no Zenodo) permanecem como foram publicadas; as credenciais ainda pendentes de troca estão listadas no documento interno da instituição |
