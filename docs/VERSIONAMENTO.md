@@ -27,14 +27,14 @@ campos no GitHub e no Zenodo.
 | Item | Situação |
 |---|---|
 | Repositório Git | Criado na raiz do site (`/var/www/html`), ramificação `main`, enviada ao GitHub (`ladhic-mast/prosopon`); guia de publicação em `docs/PUBLICACAO-GITHUB-ZENODO.md` |
-| Etiquetas | Históricas: `entrega-03`, `entrega-03-r1` (troca da tag do Google e documentação), `entrega-03-r2` (segurança: hash de senhas, banco local, porta do banco fechada), `entrega-03-r3`, `entrega-03-r4`. Release publicada: `v1.0.0` |
+| Etiquetas | Históricas: `entrega-03`, `entrega-03-r1` (troca da tag do Google e documentação), `entrega-03-r2` (segurança: hash de senhas, banco local, porta do banco fechada), `entrega-03-r3`, `entrega-03-r4`. Releases publicadas: `v1.0.0` e `v1.0.1` |
 | Autor dos commits | Equipe Prosopon `<prosopon@mast.br>` |
 | Repositório remoto (GitHub) | `https://github.com/ladhic-mast/prosopon`, remoto `origin`, ramificação `main` |
-| Zenodo | Releases `v1.0.0` e `v1.0.1` arquivadas pela integração GitHub-Zenodo. DOI de todas as versões: 10.5281/zenodo.25362711; DOI da `v1.0.0`: 10.5281/zenodo.25362712; DOI da `v1.0.1`: 10.5281/zenodo.25390197. Comunidade `prosopon-mast` (envio do registro à comunidade é manual) |
+| Zenodo | Releases `v1.0.0` e `v1.0.1` arquivadas pela integração GitHub-Zenodo. DOI de todas as versões: 10.5281/zenodo.25362711; DOI da `v1.0.0`: 10.5281/zenodo.25362712; DOI da `v1.0.1`: 10.5281/zenodo.25390197; DOI da versão de 28/12/2026, com o conjunto de dados: 10.5281/zenodo.25724951. Comunidade `prosopon-mast` (envio do registro à comunidade é manual) |
 | Licenças | MIT (código), CC0 1.0 (dados) e CC BY 4.0 (textos, biografias e documentação) |
 | Credenciais no código | Retiradas. Ficam em `base/src/segredos.php`, que **não** é versionado (listado no `.gitignore`) |
 | Repositório privado interno | Configurado em 28/12/2026 (seção 7): ramo `codigo` com o código público e ramo `backup-completo` com o material cifrado de recuperação |
-| Pacote de dados para o Zenodo | Gerado e conferido em 28/12/2026 (não enviado); botão no painel pronto em `/home/dev/prosopon_entregas/zenodo-botao/`, ainda não aplicado |
+| Pacote de dados para o Zenodo | Gerado e conferido em 28/12/2026 e publicado no Zenodo no mesmo dia (DOI 10.5281/zenodo.25724951); botão no painel aplicado no servidor e testado em 28/12/2026 (commit `917dd18`) |
 
 O histórico também existe neste servidor, no diretório Git separado `/home/dev/prosopon.git` (o
 `/var/www/html/.git` é só um arquivo que aponta para ele): o backup deve incluir esse diretório. O
@@ -92,8 +92,8 @@ git push origin main --tags
 
 ## 4. Publicar no GitHub
 
-Concluído: o repositório `ladhic-mast/prosopon` existe, o histórico foi enviado e a Release `v1.0.0`
-foi criada. Nas publicações seguintes, siga a rotina da seção 3 e crie a Release no GitHub conforme
+Concluído: o repositório `ladhic-mast/prosopon` existe, o histórico foi enviado e as Releases `v1.0.0`
+e `v1.0.1` foram criadas. Nas publicações seguintes, siga a rotina da seção 3 e crie a Release no GitHub conforme
 `docs/PUBLICACAO-GITHUB-ZENODO.md`, seção 9. A autenticação no servidor deve ser por chave SSH de
 implantação ou token restrito a este repositório; **nunca compartilhar a senha da conta do GitHub**.
 
@@ -137,7 +137,7 @@ script exclui ou limpa tudo isso e confere o pacote no fim.
    `db.prosopon.mast.br.pass`) e grava `estrutura-prosoponf.sql`, `prosoponf-dados-AAAAMMDD.sql.gz`
    (data do dia da geração), `dicionario-de-campos.csv`, `dicionario-de-campos.md`,
    `contagem-tabelas.txt`, `README.md` e `metadados-zenodo.json`. O mesmo pacote pode ser gerado pelo
-   painel, em **Pacote Zenodo** (`/base/exportazenodo`), depois de aplicar o pacote do botão
+   painel, em **Pacote Zenodo** (`/base/exportazenodo`), último item de páginas do menu (antes dos grupos de tabelas)
    (`docs/03-manual-de-administracao.md`, seção 4.5).
 
 2. O que fica de fora do arquivo de dados: as tabelas `p_ge_usuario` e `usuario` (têm a coluna `senha`),
@@ -161,8 +161,8 @@ script exclui ou limpa tudo isso e confere o pacote no fim.
 
    Em 28/12/2026 o pacote foi gerado e conferido (33 tabelas, 38 views, 245.339 linhas; 0 ocorrências
    das exclusões acima) e está em `/home/dev/prosopon_entregas/zenodo-dados/`, com `README.md`,
-   `metadados-zenodo.json` e `PASSOS-ZENODO.md`. **Ainda não foi enviado ao Zenodo**: o DOI da base
-   ainda não existe.
+   `metadados-zenodo.json` e `PASSOS-ZENODO.md`. **Publicado no Zenodo em 28/12/2026** como nova
+   versão do registro do código: DOI 10.5281/zenodo.25724951.
 
 4. Código sanitizado: `git archive --format=zip -o prosopon-v1.0.0.zip v1.0.0`
    (inclui só arquivos versionados, portanto sem `segredos.php`).
@@ -171,19 +171,17 @@ script exclui ou limpa tudo isso e confere o pacote no fim.
 
 ### Publicar
 
-1. O depósito de dados é **separado** do depósito do código (a integração GitHub-Zenodo só arquiva o
-   código). No Zenodo: **New upload**, tipo **Dataset**, enviar os arquivos do pacote, licença
-   `cc0-1.0`, comunidade `prosopon-mast`, e em "Related works" os DOIs do código
-   (`10.5281/zenodo.25362711` e `10.5281/zenodo.25390197`). Passo a passo em
-   `docs/PUBLICACAO-GITHUB-ZENODO.md`, seção 6.3.
+1. O pacote de dados foi publicado em 28/12/2026 como **nova versão do registro do código** (DOI
+   10.5281/zenodo.25724951, arquivo `prosopon-dados-20261228.zip`). Para uma base nova, abrir o
+   registro e usar **New version**; para um depósito separado, **New upload** com o tipo **Dataset**.
+   Licença `cc0-1.0`, comunidade `prosopon-mast` e, em "Related works", o DOI conceito do código
+   (`10.5281/zenodo.25362711`). Passo a passo em `docs/PUBLICACAO-GITHUB-ZENODO.md`, seção 6.3.
 2. Preencher a descrição, a versão (ex.: "v1.0.1, dados de 28/12/2026") e conferir autores, licença e
    comunidade.
-3. Publicar. O Zenodo mostra o DOI do depósito; registrar esse DOI no `README.md` do pacote, no
-   `README.md` do repositório e na página "Como citar" do site. O DOI de todas as versões do código
-   não muda.
+3. Publicar. O Zenodo mostra o DOI da versão; registrar esse DOI no `README.md` do repositório, no
+   `CITATION.cff` e na página "Como citar" do site. O DOI de todas as versões do código não muda.
 4. Depois de publicado, **a versão não pode ser apagada** (só substituída por outra versão): conferir
-   os arquivos antes de clicar em publicar. Antes de publicar, o MAST deve decidir sobre os dados
-   pessoais dos currículos Lattes no dump (`docs/PUBLICACAO-GITHUB-ZENODO.md`, seção 6.4).
+   os arquivos antes de clicar em publicar.
 
 ## 6. Checklist de publicação
 
@@ -196,14 +194,13 @@ script exclui ou limpa tudo isso e confere o pacote no fim.
 - [x] DOI registrado no `README.md` e no `CITATION.cff`
 - [ ] credenciais do servidor e do banco conferidas e guardadas em cofre de senhas
 - [x] estrutura do banco, dump sanitizado e dicionário de campos gerados e conferidos (28/12/2026; script `docs/banco/gerar-dump-zenodo.php`; pacote em `/home/dev/prosopon_entregas/zenodo-dados/`)
-- [ ] dump de dados enviado ao Zenodo (gerado em 28/12/2026; depósito de dados ainda não criado, DOI da base ainda não existe)
-- [ ] decisão do MAST sobre dados pessoais dos currículos Lattes no dump (`docs/PUBLICACAO-GITHUB-ZENODO.md`, seção 6.4)
+- [x] dump de dados enviado ao Zenodo em 28/12/2026 (nova versão do registro do código; DOI 10.5281/zenodo.25724951)
 - [x] registro `v1.0.0` enviado à comunidade `prosopon-mast` (18/12/2026); `v1.0.1` entrou automaticamente
 - [x] DOI na página "Como citar" do site (18/12/2026)
 - [x] repositório privado interno configurado em 28/12/2026 (seção 7): ramos `codigo` e `backup-completo`
-- [ ] chave de cifragem do repositório privado (`/home/dev/.prosopon-backup.key`) copiada para fora do servidor
-- [ ] botão "Pacote de dados para o Zenodo" aplicado no servidor (pacote em `/home/dev/prosopon_entregas/zenodo-botao/aplicar.sh`; ainda não aplicado em 28/12/2026)
-- [ ] privilégios do usuário de banco da aplicação (`prosopon`) reduzidos (hoje tem SUPER e GRANT OPTION)
+- [ ] chave de cifragem do repositório privado copiada para fora do servidor (fica no servidor, fora de qualquer repositório; o caminho está no guia interno do repositório privado)
+- [x] botão "Pacote de dados para o Zenodo" aplicado no servidor e testado no painel em 28/12/2026 (commit `917dd18`; pacote de instalação em `/home/dev/prosopon_entregas/zenodo-botao/aplicar.sh`)
+- [ ] privilégios do usuário de banco da aplicação (`prosopon`) revistos e reduzidos ao necessário
 
 Para o checklist completo da publicação, ver `docs/PUBLICACAO-GITHUB-ZENODO.md`, seção 10.
 
@@ -212,23 +209,85 @@ Para o checklist completo da publicação, ver `docs/PUBLICACAO-GITHUB-ZENODO.md
 O projeto fica em dois repositórios: um **público**, sem senhas e segredos (`ladhic-mast/prosopon`),
 e um **privado interno** à instituição, com o material necessário para recuperação e manutenção
 (segredos, configuração do servidor, dump completo do banco e anexos, cifrados). O repositório
-privado foi configurado em 28/12/2026; o passo a passo de sincronização e de restauração está no
-próprio repositório privado (`LEIAME.md`).
+privado foi configurado em 28/12/2026; o passo a passo completo, com os caminhos do servidor, está no
+guia interno do próprio repositório privado (`LEIAME.md` e `GUIA-SINCRONIZACAO.md`).
 
-- Um segundo remoto do repositório local (`interno`) recebe o mesmo código e o mesmo histórico do
-  público, no ramo `codigo` do repositório privado. Ele não leva o que não está commitado:
-  `base/src/segredos.php`, `base/files/`, `base/vendor/` e o banco de dados.
-- O que não pode ser público vai para um repositório privado **separado**, com diretório Git próprio
-  fora da raiz web (`/home/dev/prosopon-privado`), que só tem o remoto privado. Nesse diretório, o
-  ramo `backup-completo` guarda segredos, configuração do servidor, dump completo do banco e anexos,
-  cifrados com GPG (AES256). O ramo `main` antigo do repositório privado foi preservado como estava.
-- Sincronização (reexecutável): `bash /home/dev/prosopon-privado/sync.sh`. O script gera o dump
-  completo, cifra os arquivos, atualiza o `MANIFEST.sha256`, envia o ramo `backup-completo` e envia o
-  `main` local ao ramo `codigo` do repositório privado.
-- A chave de cifragem fica em `/home/dev/.prosopon-backup.key` (modo 600), fora de qualquer
-  repositório, e **precisa ser copiada para fora do servidor** (cofre de senhas ou mídia guardada pela
-  instituição): sem ela o conteúdo do ramo `backup-completo` não é recuperável.
+### 7.1 O que vai para cada repositório
+
+| Repositório | Ramo | O que contém |
+|---|---|---|
+| Público `ladhic-mast/prosopon` | `main` | Código do site e do painel, páginas, `docs/`, licenças, `CITATION.cff`, `.zenodo.json`. **Sem** senhas, anexos e banco |
+| Privado `SuporteMast/Prosopon` | `codigo` | Espelho do `main` público (mesmos commits, mesmo histórico) |
+| Privado `SuporteMast/Prosopon` | `backup-completo` | Segredos, configuração do Apache e do PHP, dump completo do banco e anexos, todos cifrados com GPG (AES256), mais `MANIFEST.sha256`, `LEIAME.md`, `PENDENCIAS.md`, `GUIA-SINCRONIZACAO.md` e `sync.sh` |
+| Privado `SuporteMast/Prosopon` | `main` | README antigo (21/12/2026), preservado como estava; não é usado |
+
+- O repositório privado tem diretório Git próprio, fora da raiz web (o caminho está no guia interno),
+  e só tem o remoto privado. Um segundo remoto do repositório local (`interno`) aponta para ele.
+- O que não pode ser público fica no ramo `backup-completo`, nunca no repositório público.
 - O ramo `backup-completo` nunca deve existir no repositório público. Conferir com
   `git ls-remote https://github.com/ladhic-mast/prosopon.git`.
+- A chave de cifragem fica no servidor, fora de qualquer repositório (modo 600), e **precisa ser
+  copiada para fora do servidor** (cofre de senhas ou mídia guardada pela instituição): sem ela o
+  conteúdo do ramo `backup-completo` não é recuperável. O caminho está no guia interno.
 - Nunca criar um ramo com segredos no mesmo repositório que faz push ao público: o segredo iria para
   o histórico público e apagar depois não resolve.
+
+### 7.2 Guia rápido: o que cada comando faz
+
+O fluxo do dia a dia tem duas partes: **enviar o código ao público** (comandos `git`, na raiz do
+site) e **refazer o backup completo no privado** (`sync.sh`). O `sync.sh` **não envia nada ao
+repositório público**: ele só envia ao privado.
+
+| Passo | Comando | O que faz |
+|---|---|---|
+| 1 | `cd /var/www/html` | Entra na pasta do site, onde está o repositório |
+| 2 | `git status` | Lista o que foi alterado, criado ou apagado desde o último commit. Nada é enviado neste passo |
+| 3 | `git diff` | Mostra linha a linha o que mudou nos arquivos ainda não preparados |
+| 4 | `git add <arquivos>` (ou `git add -A`) | Separa o que vai entrar no próximo commit. `git add -A` pega tudo o que não está no `.gitignore` |
+| 5 | `git diff --cached` | Mostra exatamente o que será gravado no commit. **Conferir aqui que não há senha nem chave** |
+| 6 | `git commit -m "descrição curta"` | Grava a alteração no histórico local. Ainda não sai do servidor |
+| 7 | `git push origin main` | Envia o ramo `main` ao repositório **público**. Só vai o que está commitado; `base/src/segredos.php`, `base/files/`, `base/vendor/` e o banco ficam de fora pelo `.gitignore` |
+| 8 | `bash /home/dev/prosopon-privado/sync.sh` | Refaz o backup no repositório **privado** (ver abaixo) |
+
+O que o `sync.sh` faz, na ordem: lê a senha do banco de `base/src/segredos.php` sem imprimi-la; gera o
+dump **completo** do banco `prosoponf`; cifra o dump, o `segredos.php`, os arquivos antigos
+(`userfnold.php`, `config.developmentx.php`), a configuração do Apache e do PHP, a pasta `base/files`
+e os originais das documentações; grava o `MANIFEST.sha256` (sha256 do conteúdo em claro, para
+conferir a decifragem); faz commit no ramo `backup-completo` e o envia ao remoto privado; e envia o
+`main` do repositório local ao ramo `codigo` do repositório privado. Ele mantém só o dump e o
+tar dos anexos mais recentes. Pode ser rodado de novo quantas vezes for preciso.
+
+### 7.3 Como conferir que deu certo
+
+```bash
+cd /var/www/html
+git status                                   # deve dizer "nothing to commit, working tree clean"
+git log --oneline -3                         # o último commit é o que você acabou de fazer
+git ls-remote https://github.com/ladhic-mast/prosopon.git   # main = o mesmo commit; não deve aparecer backup-completo
+git ls-remote https://github.com/SuporteMast/Prosopon.git   # codigo = o mesmo commit do main público; backup-completo = commit do backup
+git -C /home/dev/prosopon-privado log --oneline -3          # último commit "backup completo AAAAMMDD"
+ls -la /home/dev/prosopon-privado/banco/                    # dump cifrado com a data de hoje
+```
+
+No GitHub, abrir o repositório público e conferir que `base/src/segredos.php` não aparece. No
+repositório privado, o ramo `backup-completo` deve ter o dump com a data do dia.
+
+### 7.4 Como restaurar
+
+- **Código:** `git clone https://github.com/ladhic-mast/prosopon.git` (ou o ramo `codigo` do
+  repositório privado).
+- **Versão anterior:** `git checkout v1.0.1` (somente leitura) e, para voltar, `git checkout main`.
+- **Backup completo (segredos, banco, anexos):** decifrar com a chave de cifragem e conferir o
+  `MANIFEST.sha256`; o passo a passo está no `LEIAME.md` do repositório privado.
+
+### 7.5 O que nunca fazer
+
+- Nunca commitar `base/src/segredos.php`, `base/files/`, `base/vendor/` nem dumps do banco.
+- Nunca criar ramo com segredos no repositório público, nem fazer merge do `backup-completo` no
+  `main`.
+- Nunca usar `git push --force` no `main` público nem mover ou apagar etiquetas já publicadas.
+- Nunca colocar a chave de cifragem em repositório, e-mail ou documento; ela só fica no servidor e na
+  cópia guardada pela instituição.
+- Nunca publicar o dump completo (o do `backup-completo` tem `p_ge_usuario`, `usuario`, `p_ge_audit`
+  e `p_ge_config`); o pacote público é o gerado por `docs/banco/gerar-dump-zenodo.php`.
+- Nunca compartilhar senha das contas do GitHub ou do Zenodo.

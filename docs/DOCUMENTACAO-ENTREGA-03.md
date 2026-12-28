@@ -22,7 +22,7 @@ separa o que foi observado do que não pôde ser testado.
 | 7 | Gestão de biografias | Atendido (página administrativa nova) |
 | 8 | Analytics / Google Tag Manager | Implementado em todas as páginas (13 arquivos) com a tag oficial do MAST, **GTM-KP3523BH** |
 | 9 | Versionamento e sanitização de credenciais | Atendido: Git, senhas fora do código, senhas de usuário em hash, troca da maior parte das credenciais (01/12/2026, etiqueta `entrega-03-r2`) e publicação no GitHub (ramificação `main`) e no Zenodo (DOI 10.5281/zenodo.25362711; versão v1.0.0 em 10.5281/zenodo.25362712). As credenciais que ainda faltam trocar estão listadas no documento interno da instituição |
-| 10 | Vínculo com o Zenith e dump com DOI | Campo editável criado; preenchimento das atas e depósito no Zenodo pendentes |
+| 10 | Vínculo com o Zenith e dump com DOI | Campo editável criado; depósito no Zenodo publicado em 28/12/2026 (DOI 10.5281/zenodo.25724951); preenchimento das atas pendente |
 
 ---
 
@@ -40,9 +40,8 @@ separa o que foi observado do que não pôde ser testado.
 - **Direitos de uso** e **Como citar**: duas páginas separadas, `sobre-direitos-de-uso.html`
   e `sobre-como-citar.html`, com o mesmo layout das demais páginas "Sobre". Os itens
   "DIREITOS DE USO" e "COMO CITAR" estão no menu SOBRE de `index.html`, `sobre-*.html`,
-  `contato.html`, `estatistica.php`, `pesquisa.php` e `biografias.php`. **As páginas existem,
-  mas sem os textos definitivos**: os textos devem ser fornecidos pela equipe do MAST para
-  serem inseridos.
+  `contato.html`, `estatistica.php`, `pesquisa.php` e `biografias.php`. Os textos definitivos foram
+  fornecidos pelo MAST em 18/12/2026 e inseridos nas duas páginas.
 - **Nova busca sem clicar em "Limpar"**: ao escolher um filtro novo, a pesquisa anterior é
   descartada automaticamente (`limparPesquisaAnterior()` em
   `base/models/PPeVPessoaInfoList.php`, acionado pelo parâmetro `novo=1`).
@@ -261,9 +260,8 @@ pública testados. Detalhes em `docs/01-historico-das-entregas.md` e `docs/VERSI
 
 ## 5. Pendências do MAST
 
-1. **Texto** da página "Direitos de uso e como citar" (página criada e publicada, aguardando o texto do MAST).
-2. Validar o recebimento de dados da tag GTM-KP3523BH no painel do Google.
-3. **Trocar as credenciais restantes**. Já trocadas em 01/12/2026: senha da conta de banco da
+1. ~~**Texto** da página "Direitos de uso e como citar"~~ **Feito em 18/12/2026:** textos fornecidos pelo MAST e inseridos em `sobre-direitos-de-uso.html` e `sobre-como-citar.html`.
+2. **Trocar as credenciais restantes**. Já trocadas em 01/12/2026: senha da conta de banco da
    aplicação, administração do painel, `API_LOGIN_PASSWORD` e chaves JWT. As contas de banco que
    ainda faltam trocar estão listadas no documento interno da instituição. Registrar as novas em um
    cofre de senhas.
@@ -287,14 +285,14 @@ pública testados. Detalhes em `docs/01-historico-das-entregas.md` e `docs/VERSI
    Resultado esperado: o `push` informa a ramificação `main` e as etiquetas enviadas. Se for
    recusado por falta de permissão, conferir o acesso de escrita da conta usada no remoto com
    `git remote -v`. Ver `docs/VERSIONAMENTO.md`.
-7. ~~Zenodo~~ **Feito em 18/12/2026.** Release v1.0.0 publicada, arquivada no Zenodo na comunidade
-   `prosopon-mast`. DOI de todas as versões: **10.5281/zenodo.25362711**; DOI da versão v1.0.0:
-   **10.5281/zenodo.25362712**. O dump do banco (estrutura + dados + dicionário, sem as tabelas
-   `p_ge_usuario`, `usuario` e `p_ge_audit` e, por precaução, sem `p_ge_config`) não é enviado pela
-   integração GitHub-Zenodo, que arquiva apenas o código: esse envio é manual, conforme
-   `docs/PUBLICACAO-GITHUB-ZENODO.md`.
-8. **Revisar a base de proveniência**: só 2 de 3 anexos existentes têm proveniência
-   preenchida.
+7. ~~Zenodo~~ **Feito em 18/12/2026.** Releases v1.0.0 e v1.0.1 publicadas e arquivadas no Zenodo na
+   comunidade `prosopon-mast`. DOI de todas as versões: **10.5281/zenodo.25362711**; DOI da versão
+   v1.0.0: **10.5281/zenodo.25362712**; DOI da versão v1.0.1: **10.5281/zenodo.25390197**. O dump do
+   banco (estrutura + dados + dicionário, sem as tabelas `p_ge_usuario`, `usuario` e `p_ge_audit` e,
+   por precaução, sem `p_ge_config`) não é enviado pela integração GitHub-Zenodo, que arquiva apenas
+   o código: esse envio é manual, conforme `docs/PUBLICACAO-GITHUB-ZENODO.md`. Em 28/12/2026 o pacote
+   de dados foi gerado, conferido e publicado no Zenodo (DOI **10.5281/zenodo.25724951**, nova versão
+   do registro do código; seção 8).
 
 ---
 
@@ -313,7 +311,8 @@ arquivos a instalar: o sistema já está no estado descrito.
 | Funções de apoio (comissões, Zenith, anexos, configurações do site) | `base/src/userfn.php` |
 | Acervo digital (proveniência) | `base/models/Acervo.php`, `base/views/Acervo.php` |
 | Gestão de biografias | `base/models/BiografiasAdmin.php`, `base/controllers/BiografiasAdminController.php`, `base/views/BiografiasAdmin.php` |
-| Rotas `/biografiasadmin`, `/acervo`, `/cadastros` | `base/src/routes.php` |
+| Rotas `/biografiasadmin`, `/acervo`, `/cadastros`, `/exportazenodo` | `base/src/routes.php` |
+| Pacote de dados para o Zenodo (botão do painel) | `base/controllers/ExportaZenodoController.php`, `base/models/ExportaZenodo.php`, `base/views/ExportaZenodo.php` |
 | Container de dependências e permissões | `base/src/definitions.php`, `base/src/userlevelsettings.php` |
 | Layout do painel e menus | `base/views/layout.php`, `base/views/menu.php`, `base/views/Admin.php` |
 | Páginas públicas | `index.html`, `contato.html`, `mensagem-enviada.html`, `sobre-*.html`, `estatistica.php`, `pesquisa.php`, `biografias.php`, `js/funcoes.js` |
@@ -372,10 +371,25 @@ Itens pedidos na reunião de 11/12/2026 e solicitações do mesmo dia. Fazem par
 
 **Banco (aplicado pelo responsável em 11/12/2026):** `ALTER TABLE p_be_beneficio ADD COLUMN provenienciaAta VARCHAR(255)` (coluna confirmada com `SHOW COLUMNS`); tabela `p_ge_config` criada (`chave`, `valor`, `atualizadoEm`) com `contato.destino` e `contato.copia`. O `ALTER` ficou preso por bloqueio de metadados causado por uma consulta de filtro de 40 min (sessão encerrada com `KILL`).
 
-**Envio de e-mail do Contato — resolvido em 17/12/2026.** Em 11/12/2026 o formulário passou a falhar com "SMTP connect() failed ... Connection timed out". Teste feito a partir do servidor (IP interno omitido nesta versão pública): portas 465, 587 e 25 para `email-ssl.com.br` (191.252.112.194) sem resposta; portas 80 e 443 funcionam; `iptables` local sem regras (política ACCEPT). Hipótese registrada: bloqueio de saída SMTP na rede/firewall do MAST ou do provedor (em 01/12/2026 o envio funcionava). Solução adotada em 17/12/2026: o formulário passou a enviar pela conta `prosopon@mast.br`, com SMTP do Gmail (`smtp.gmail.com`, porta 465, SSL), credenciais em `base/src/segredos.php` (chaves `smtp.Contato.php.username`, `smtp.Contato.php.host` e `smtp.Contato.php.password`), destino e cópia configuráveis no painel Admin (`p_ge_config`), `Reply-To` com o e-mail de quem preencheu e campos escapados. O envio foi testado pelo responsável em 17/12/2026 e passou a funcionar. O formulário mantém o tempo limite de 15 s e mostra o erro em vez de ficar carregando.
+**Envio de e-mail do Contato — resolvido em 17/12/2026.** Em 11/12/2026 o formulário passou a falhar com "SMTP connect() failed ... Connection timed out". Teste feito a partir do servidor: as conexões de saída para o servidor SMTP do provedor de e-mail não respondiam, enquanto as portas 80 e 443 funcionavam. Hipótese registrada: bloqueio de saída SMTP na rede/firewall do MAST ou do provedor (em 01/12/2026 o envio funcionava). Solução adotada em 17/12/2026: o formulário passou a enviar pela conta `prosopon@mast.br`, com SMTP do Gmail (`smtp.gmail.com`, porta 465, SSL), credenciais em `base/src/segredos.php` (chaves `smtp.Contato.php.username`, `smtp.Contato.php.host` e `smtp.Contato.php.password`), destino e cópia configuráveis no painel Admin (`p_ge_config`), `Reply-To` com o e-mail de quem preencheu e campos escapados. O envio foi testado pelo responsável em 17/12/2026 e passou a funcionar. O formulário mantém o tempo limite de 15 s e mostra o erro em vez de ficar carregando.
 
 **Testes (11/12/2026, pelo responsável, em navegador):** todos os itens 7.1 a 7.9 foram testados e passaram; o envio de e-mail do Contato, que falhou naquele dia, foi resolvido em 17/12/2026 (parágrafo acima). O tempo da consulta do item 7.7 não foi medido no banco.
 
-**Verificação de segurança antes da publicação (GitHub/Zenodo), 11/12/2026:** `base/src/segredos.php` está no `.gitignore` e nunca apareceu no histórico do Git; `Contato.php` e `config.*.php` leem as senhas de `segredos.php`; `userfnold.php`, `base/files/`, `base/upload/`, `*.bak` e `*.log` estão ignorados; nenhum remoto configurado e 5 commits com um único autor (`prosopon@mast.br`). Varreduras de senhas literais executadas pelo responsável em 11/12/2026 (padrões `password/pwd/secret/token/api_key` nos arquivos versionados, excluindo bibliotecas de terceiros): só retornaram o modelo `segredos.exemplo.php` (valores de exemplo) e bibliotecas (`bootstrap`, `swagger`); além disso, a chave `USER_PROFILE_SECRET` em `base/src/config.php` (6 caracteres, aparentemente o padrão do PHPMaker; origem a confirmar). No histórico dos 5 commits, duas varreduras (`Password`, `SERVER_PASSWORD`, `ADMIN_PASSWORD`, `['pass']`, `SECRET_KEY`, `API_LOGIN_PASSWORD`, `JWT_SECRET`, `DB_PASS`, `SERVER_USERNAME`) não encontraram segredos. Limite: são buscas por padrões comuns; para cobertura maior, usar `gitleaks detect --source . --redact`. A publicação foi concluída em 17 e 18/12/2026 (GitHub, ramificação `main`, e Zenodo, DOI 10.5281/zenodo.25362711). Regra mantida para os próximos dumps: não incluir as tabelas `p_ge_usuario`, `usuario` e `p_ge_audit` (e, por precaução, `p_ge_config`), e não versionar `Contato.php.bak`.
+**Verificação de segurança antes da publicação (GitHub/Zenodo), 11/12/2026:** `base/src/segredos.php` está no `.gitignore` e nunca apareceu no histórico do Git; `Contato.php` e `config.*.php` leem as senhas de `segredos.php`; `userfnold.php`, `base/files/`, `base/upload/`, `*.bak` e `*.log` estão ignorados; nenhum remoto configurado e 5 commits com um único autor (`prosopon@mast.br`). Varreduras de senhas literais executadas pelo responsável em 11/12/2026 (padrões `password/pwd/secret/token/api_key` nos arquivos versionados, excluindo bibliotecas de terceiros): só retornaram o modelo `segredos.exemplo.php` (valores de exemplo) e bibliotecas (`bootstrap`, `swagger`); além disso, uma constante interna de `base/src/config.php` que convém revisar (aparentemente o padrão do PHPMaker; origem a confirmar). No histórico dos 5 commits, duas varreduras (`Password`, `SERVER_PASSWORD`, `ADMIN_PASSWORD`, `['pass']`, `SECRET_KEY`, `API_LOGIN_PASSWORD`, `JWT_SECRET`, `DB_PASS`, `SERVER_USERNAME`) não encontraram segredos. Limite: são buscas por padrões comuns; para cobertura maior, usar `gitleaks detect --source . --redact`. A publicação foi concluída em 17 e 18/12/2026 (GitHub, ramificação `main`, e Zenodo, DOI 10.5281/zenodo.25362711). Regra mantida para os próximos dumps: não incluir as tabelas `p_ge_usuario`, `usuario` e `p_ge_audit` (e, por precaução, `p_ge_config`), e não versionar `Contato.php.bak`.
 
 As alterações de banco desta seção estão no bloco SQL acima e foram executadas pelo responsável em 11/12/2026; a alteração do formulário de contato está descrita em `base/views/Contato.php`, que lê as credenciais de `base/src/segredos.php`.
+
+---
+
+## 8. Atualização de 28/12/2026 — pacote de dados, repositório privado e botão do painel
+
+| Item | Situação |
+|---|---|
+| Pacote de dados para o Zenodo | Gerado e conferido em 28/12/2026 em `/home/dev/prosopon_entregas/zenodo-dados/`: 33 tabelas, 38 views, 245.339 linhas, 0 ocorrências das tabelas excluídas e de `tokenCaptchar`. **Publicado no Zenodo em 28/12/2026** como nova versão do registro do código: DOI 10.5281/zenodo.25724951 (`prosopon-dados-20261228.zip`) |
+| Geração do pacote | `docs/banco/gerar-dump-zenodo.php` (linha de comando) e `docs/banco/PacoteZenodo.php` (lógica única, a mesma do botão do painel) |
+| Botão no painel | **Pacote Zenodo** (`/base/exportazenodo`), último item de páginas do menu (antes dos grupos de tabelas) e cartão no fim da página Admin, só para o administrador; gera o mesmo pacote em `.zip`. Aplicado no servidor e testado pelo responsável em 28/12/2026 (commit `917dd18`) |
+| Repositório privado interno | Configurado em 28/12/2026: ramo `codigo` com o código público e ramo `backup-completo` com o material de recuperação cifrado (`docs/VERSIONAMENTO.md`, seção 7) |
+| Pendências que continuam | Troca das credenciais restantes e preenchimento de `arquivoZenith` |
+
+O passo a passo do depósito está em `docs/PUBLICACAO-GITHUB-ZENODO.md`, seção 6, e em
+`docs/03-manual-de-administracao.md`, seção 4.5.

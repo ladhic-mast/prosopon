@@ -56,7 +56,8 @@ Não fazem parte do repositório, por segurança: `base/src/segredos.php` (senha
 2. Instalar as dependências em `base/` com `composer install` (há `base/composer.json`).
 3. Copiar `base/src/segredos.exemplo.php` para `base/src/segredos.php` e preencher os valores
    (banco, administrador, API, SMTP). Esse arquivo nunca deve ser versionado.
-4. Restaurar a estrutura e os dados do banco (os dumps são publicados à parte, no Zenodo).
+4. Restaurar a estrutura e os dados do banco (o pacote de dados é publicado à parte, no Zenodo; ver
+   `docs/PUBLICACAO-GITHUB-ZENODO.md`).
 5. Ajustar o acesso ao banco em `base/src/config.production.php` e habilitar HTTPS.
 6. O e-mail de destino do formulário de contato é configurado no painel, em Admin.
 
@@ -69,6 +70,8 @@ Texto de citação e DOI: ver [`CITATION.cff`](CITATION.cff). DOI no Zenodo:
 - DOI de todas as versões (use para citar o projeto em geral): https://doi.org/10.5281/zenodo.25362711
 - DOI da versão v1.0.1 (atual): https://doi.org/10.5281/zenodo.25390197
 - DOI da versão v1.0.0: https://doi.org/10.5281/zenodo.25362712
+- DOI do conjunto de dados (base de 28/12/2026, no mesmo registro do código):
+  https://doi.org/10.5281/zenodo.25724951
 
 Citação (v1.0.1):
 

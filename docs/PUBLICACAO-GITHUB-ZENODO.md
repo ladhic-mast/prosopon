@@ -133,8 +133,8 @@ os arquivos manualmente (seção 6).
 
 O Zenodo permite anexar arquivos a um depósito ou criar um novo depósito e enviá-los pelo navegador.
 O pacote de dados é gerado pelo script `docs/banco/gerar-dump-zenodo.php` (linha de comando) ou pelo
-botão **Pacote Zenodo** do painel (`/base/exportazenodo`, só administrador, depois de aplicar o pacote
-do botão — `docs/03-manual-de-administracao.md`, seção 4.5). Os dois usam a mesma lógica,
+botão **Pacote Zenodo** do painel (`/base/exportazenodo`, último item de páginas do menu (antes dos grupos de tabelas), só administrador —
+`docs/03-manual-de-administracao.md`, seção 4.5). Os dois usam a mesma lógica,
 `docs/banco/PacoteZenodo.php`; o script lê a senha de `base/src/segredos.php` e não guarda nenhum
 segredo. Nenhum dos dois **usa `mysqldump`**: o comando antigo que estava em `docs/VERSIONAMENTO.md`
 deixava passar `p_ge_config`, os endereços dos currículos Lattes, o `tokenCaptchar` e os logins de quem
@@ -174,41 +174,43 @@ Conferir também que o `README.md` do pacote cita o nome do arquivo com a data c
 `contagem-tabelas.txt`. O script faz no fim uma verificação automática (`verificarPacote`): se
 aparecer alguma tabela excluída ou algum padrão sensível, ele termina com erro e lista o problema. Em
 28/12/2026 o pacote foi gerado e conferido (33 tabelas, 38 views, 245.339 linhas; 0 ocorrências das
-exclusões acima), mas **ainda não foi enviado ao Zenodo**.
+exclusões acima) e publicado no Zenodo em 28/12/2026 (seção 6.3).
 
-### 6.3 Publicar no Zenodo (interface, depósito separado do código)
+### 6.3 Publicar no Zenodo (interface)
 
-O depósito de dados é separado do depósito do código (a integração GitHub-Zenodo só arquiva o código).
-O DOI do conjunto de dados **ainda não existe**; ele nasce ao clicar em **Publish** e não pode ser
-inventado antes.
+O depósito de dados foi publicado em 28/12/2026 como **nova versão do registro do código**: o registro
+https://zenodo.org/records/25724951 (DOI **10.5281/zenodo.25724951**, da mesma família do DOI conceito
+`10.5281/zenodo.25362711`) contém o `prosopon-dados-20261228.zip` e o `ladhic-mast/prosopon-v1.0.1.zip`.
+Para publicar uma base nova:
 
 1. Entrar em https://zenodo.org com a conta do LADHIC/MAST (a mesma da comunidade `prosopon-mast`).
-2. **New upload**.
-3. Em **Files**, enviar: `prosoponf-dados-AAAAMMDD.sql.gz`, `estrutura-prosoponf.sql`,
-   `dicionario-de-campos.csv`, `dicionario-de-campos.md` e `README.md` do pacote. (Os arquivos
-   `metadados-zenodo.json`, `contagem-tabelas.txt` e o guia de passos não vão para o depósito.)
+2. Abrir o registro do código e clicar em **New version** (o DOI conceito permanece e a versão nova
+   ganha DOI próprio). Para um depósito separado, usar **New upload** e o tipo **Dataset**.
+3. Em **Files**, enviar o `.zip` gerado pelo botão do painel, que contém
+   `prosoponf-dados-AAAAMMDD.sql.gz`, `estrutura-prosoponf.sql`, `dicionario-de-campos.csv`,
+   `dicionario-de-campos.md` e `README.md` do pacote.
 4. **Resource type**: Dataset.
 5. **Title**, **Creators** (com ORCID), **Description**, **Keywords**, **Language** e **Version**:
    copiar de `metadados-zenodo.json` do pacote.
 6. **License**: Creative Commons Zero v1.0 Universal (`cc0-1.0`).
 7. **Communities**: Prosopon - MAST (`prosopon-mast`).
-8. **Related works**: *is supplement to* — DOI `10.5281/zenodo.25362711` (código, todas as versões),
-   DOI `10.5281/zenodo.25390197` (código v1.0.1) e a URL do repositório do código.
+8. **Related works**: *is supplement to* — DOI `10.5281/zenodo.25362711` (código, todas as versões)
+   e a URL do repositório do código.
 9. Conferir tudo e clicar em **Publish**. **A publicação é irreversível**: um registro publicado não
    pode ser apagado, só substituído por uma nova versão.
-10. Copiar o DOI do depósito e atualizar a documentação e o site (seção 8, itens 1 a 4): `README.md`
-    do pacote e do repositório, `sobre-como-citar.html` e os checklists de `docs/VERSIONAMENTO.md` e
-    deste guia. Só então o DOI da base passa a existir; até lá, não preencher DOI de dados em
-    `CITATION.cff` nem em `sobre-como-citar.html`.
+10. Copiar o DOI da versão e atualizar a documentação e o site (seção 8, itens 1 a 4): `README.md`
+    do repositório, `sobre-como-citar.html`, `CITATION.cff` e os checklists de `docs/VERSIONAMENTO.md`
+    e deste guia.
 
-### 6.4 Antes de publicar: dados pessoais dos currículos Lattes
+Conferência do arquivo publicado em 28/12/2026: o `prosopon-dados-20261228.zip` baixado do Zenodo tem
+0 `INSERT` das tabelas excluídas (`p_ge_usuario`, `usuario`, `p_ge_audit`, `p_ge_config`).
 
-O dump contém dados de currículos Lattes (nome, links, formação e atuação profissional, e campos como
-cidade/estado/país de nascimento e nacionalidade em `p_pe_lattes_usp`), que são dados pessoais de
-pessoas possivelmente vivas. O MAST deve decidir, antes de clicar em **Publish**, se esses campos
-permanecem no dump e se o texto de "Direitos de uso" (dados de atuação profissional extraídos de
-documentos públicos) cobre essa publicação. Se a decisão for retirar mais campos, ajustar as
-constantes `DROPCOLS`, `BLANK` e `SANITIZE` de `docs/banco/PacoteZenodo.php` e gerar o pacote de novo.
+### 6.4 Dados pessoais dos currículos Lattes
+
+O dump publicado em 28/12/2026 mantém os campos de `p_pe_lattes_usp` (nome, links, formação e atuação
+profissional, cidade/estado/país de nascimento e nacionalidade), conforme decisão do MAST. Se for
+preciso retirar campos, ajustar as constantes `DROPCOLS`, `BLANK` e `SANITIZE` de
+`docs/banco/PacoteZenodo.php` e gerar o pacote de novo.
 
 ## 7. Comunidade `prosopon-mast`
 
@@ -289,19 +291,18 @@ funcionalidades novas ou entrega nova e `v1.0.1` para correções. Não se criam
 - [x] Conferido no GitHub que `segredos.php` não aparece (18/12/2026)
 - [ ] Varredura de segredos no histórico (`gitleaks`)
 - [ ] Credenciais do servidor e do banco conferidas e guardadas em cofre de senhas
-- [ ] Integração GitHub-Zenodo ativada para o repositório
+- [x] Integração GitHub-Zenodo ativada para o repositório (releases v1.0.0 e v1.0.1 arquivadas pela integração)
 - [x] Release v1.0.1 criada (DOI da versão 10.5281/zenodo.25390197, 18/12/2026);
 - [x] Release v1.0.0 criada; DOI conceito 10.5281/zenodo.25362711, DOI da versão 10.5281/zenodo.25362712
 - [x] Dump, estrutura e dicionário gerados e conferidos (28/12/2026; pacote em `/home/dev/prosopon_entregas/zenodo-dados/`, script `docs/banco/gerar-dump-zenodo.php`)
-- [ ] Dump, estrutura e dicionário enviados ao Zenodo (depósito de dados ainda não criado; DOI da base ainda não existe)
-- [ ] Decisão do MAST sobre dados pessoais dos currículos Lattes no dump (seção 6.4)
+- [x] Dump, estrutura e dicionário enviados ao Zenodo em 28/12/2026 (nova versão do registro do código; DOI 10.5281/zenodo.25724951)
 - [x] Repositório privado interno configurado em 28/12/2026 (seção 11)
-- [ ] Chave de cifragem do repositório privado (`/home/dev/.prosopon-backup.key`) copiada para fora do servidor
-- [ ] Botão "Pacote de dados para o Zenodo" aplicado no servidor (pacote em `/home/dev/prosopon_entregas/zenodo-botao/aplicar.sh`; ainda não aplicado em 28/12/2026)
+- [ ] Chave de cifragem do repositório privado copiada para fora do servidor (fica no servidor, fora de qualquer repositório; o caminho está no guia interno do repositório privado)
+- [x] Botão "Pacote de dados para o Zenodo" aplicado no servidor e testado no painel em 28/12/2026 (commit `917dd18`; pacote de instalação em `/home/dev/prosopon_entregas/zenodo-botao/aplicar.sh`)
 - [x] Comunidade `prosopon-mast` criada no Zenodo (17/12/2026)
 - [x] Registro v1.0.0 enviado à comunidade `prosopon-mast` (18/12/2026); v1.0.1 entrou automaticamente
 - [x] DOI registrado no README e no `CITATION.cff` (18/12/2026)
-- [ ] DOI na página "Como citar" do site
+- [x] DOI na página "Como citar" do site (DOI conceito 10.5281/zenodo.25362711, 18/12/2026)
 
 ## 11. Dois repositórios: público (sanitizado) e privado interno (completo)
 
@@ -315,10 +316,11 @@ O projeto fica em dois repositórios:
   antigo do repositório privado foi preservado como estava. O passo a passo de sincronização e de
   restauração está no `LEIAME.md` do próprio repositório privado.
 
-Sincronização (reexecutável): `bash /home/dev/prosopon-privado/sync.sh`. A chave de cifragem fica em
-`/home/dev/.prosopon-backup.key` (modo 600), fora de qualquer repositório, e **precisa ser copiada
-para fora do servidor** (cofre de senhas ou mídia guardada pela instituição): sem ela o conteúdo do
-ramo `backup-completo` não é recuperável. Conferir que o ramo `backup-completo` não existe no público
+Sincronização (reexecutável): `bash /home/dev/prosopon-privado/sync.sh`. A chave de cifragem fica no
+servidor, fora de qualquer repositório (modo 600; o caminho está no guia interno do repositório
+privado), e **precisa ser copiada para fora do servidor** (cofre de senhas ou mídia guardada pela
+instituição): sem ela o conteúdo do ramo `backup-completo` não é recuperável. O fluxo do dia a dia,
+comando por comando, está em `docs/VERSIONAMENTO.md`, seção 7.2. Conferir que o ramo `backup-completo` não existe no público
 com `git ls-remote https://github.com/ladhic-mast/prosopon.git`.
 
 Regra de segurança: **nunca** criar um ramo com segredos no repositório local que faz push para o

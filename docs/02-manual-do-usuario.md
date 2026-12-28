@@ -392,9 +392,9 @@ O painel tem menu superior e menu lateral com os mesmos itens. A ordem é:
 |---|---|---|
 | Administração do Banco de Dados | `/base/admin` | página inicial do painel, com atalhos e a configuração do contato |
 | Cadastros | `/base/cadastros` | consulta e manutenção dos cadastros em 15 abas |
-| Pacote Zenodo | `/base/exportazenodo` | só para o administrador, e somente depois de aplicar o pacote do botão: gera o pacote de dados para o Zenodo (`docs/03-manual-de-administracao.md`, seção 4.5) |
-| Biografias | `/base/biografiasadmin` | inserir, substituir e remover o vínculo do PDF de biografia |
 | Anexos | `/base/acervo` | enviar, abrir, baixar e excluir documentos de processos e de benefícios |
+| Biografias | `/base/biografiasadmin` | inserir, substituir e remover o vínculo do PDF de biografia |
+| Pacote Zenodo | `/base/exportazenodo` | só para o administrador: gera o pacote de dados para o Zenodo (`docs/03-manual-de-administracao.md`, seção 4.5) |
 | Tabelas principais | — | agrupa Pessoas, Processos, Benefícios, Instituições e Localidades |
 | Tabelas de apoio | — | Comissões padrão e Outros atributos |
 | Tabelas auxiliares | — | Planilhão, Lattes e tabelas originais |
@@ -402,7 +402,9 @@ O painel tem menu superior e menu lateral com os mesmos itens. A ordem é:
 | Segurança | — | Usuários e Auditoria |
 
 O item **Anexos** só aparece para quem tem permissão de inclusão em processos; o item **Biografias**
-só aparece para quem tem permissão na página de biografias.
+só aparece para quem tem permissão na página de biografias; o item **Pacote Zenodo** só aparece para o
+administrador (nível -1). No menu lateral, **Biografias** vem antes de **Anexos**; os demais itens
+seguem a mesma ordem.
 
 ## B.4 Níveis de usuário e o que cada um vê
 
@@ -446,13 +448,13 @@ O segundo botão só aparece para quem tem permissão de inclusão em processos.
 3. Abaixo dos atalhos, o administrador (nível -1) vê o cartão **Página de contato do site**, com o
    e-mail de destino e o e-mail de cópia do formulário de contato. O preenchimento e as mensagens
    estão em `docs/03-manual-de-administracao.md`, seção 4.
-4. Depois de aplicar o pacote do botão, o administrador vê também o cartão **Pacote de dados para o
-   Zenodo**, com o botão **Abrir a página do pacote de dados** (`/base/exportazenodo`). Em 28/12/2026
-   o botão ainda não está aplicado no servidor (`docs/03-manual-de-administracao.md`, seção 4.5).
-5. O restante da página é o texto introdutório do banco de dados: a origem nas planilhas, a notação
+4. O restante da página é o texto introdutório do banco de dados: a origem nas planilhas, a notação
    dos prefixos das tabelas (`p_at`, `p_be`, `p_es`, `p_ex`, `p_ge`, `p_in`, `p_pe`), as tabelas em
    árvore de instituições e de localidades, as tabelas e views somente para consulta e os links para
    os manuais em PDF guardados em `base/files`.
+5. No fim da página, o administrador (nível -1) vê o cartão **Pacote de dados para o Zenodo**, com o
+   botão **Abrir a página do pacote de dados** (`/base/exportazenodo`). A página e o item de menu
+   **Pacote Zenodo** estão descritos em `docs/03-manual-de-administracao.md`, seção 4.5.
 
 ## B.6 Página Cadastros (`/base/cadastros`)
 

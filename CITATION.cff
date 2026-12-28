@@ -13,6 +13,10 @@ authors:
     affiliation: "Museu de Astronomia e Ciências Afins (MAST)"
 license: MIT
 doi: 10.5281/zenodo.25362711
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25724951
+    description: "Conjunto de dados (base de 28/12/2026), no mesmo registro do código"
 repository-code: "https://github.com/ladhic-mast/prosopon"
 url: "https://prosopon.mast.br"
 abstract: >-

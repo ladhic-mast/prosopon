@@ -258,7 +258,7 @@ Endereço: `https://prosopon.mast.br/base/admin` (menu **Administração do Banc
 |---|---|
 | Atalhos | botão **Cadastros** (`/base/cadastros`) e, para quem tem inclusão em processos, botão **Anexos** (`/base/acervo`) |
 | Página de contato do site | só para o nível -1: e-mail de destino e e-mail de cópia do formulário de contato |
-| Pacote de dados para o Zenodo | só para o nível -1 e somente depois de aplicar o pacote do botão (seção 4.5): atalho para `/base/exportazenodo` |
+| Pacote de dados para o Zenodo | só para o nível -1 (seção 4.5): atalho para `/base/exportazenodo`, no fim da página |
 | Texto introdutório | origem do banco, notação dos prefixos, tabelas em árvore, tabelas e views de consulta, links para os manuais em PDF |
 
 ### 4.2 A tabela `p_ge_config`
@@ -334,18 +334,25 @@ O valor `-` em `contato.copia` desliga a cópia. Qualquer outro valor precisa se
 
 ### 4.5 Botão "Pacote de dados para o Zenodo"
 
-**Situação em 28/12/2026: o botão ainda não está aplicado no servidor.** O pacote de instalação está
-em `/home/dev/prosopon_entregas/zenodo-botao/` (`aplicar.sh`, `zenodo-botao.patch` e `novos/`). Ele foi
-testado em sandbox (a geração produziu um pacote idêntico ao de 28/12/2026 e, sem login, a página
-redireciona para `/login`), mas **não foi testado logado como administrador** em produção.
+**Situação em 28/12/2026: aplicado no servidor e testado pelo responsável no painel.** O botão está
+no item **Pacote Zenodo**, último item de páginas do menu (antes dos grupos de tabelas), e no cartão
+**Pacote de dados para o Zenodo**, no fim da página Admin, visível só para o nível -1. O código está
+no repositório (commit `917dd18`, ramificação `main`, enviado ao `origin`). Antes de aplicar, o pacote
+foi testado em sandbox (a geração produziu um pacote idêntico ao de 28/12/2026 e, sem login, a página
+redireciona para `/login`).
 
-#### Conferir antes de aplicar (sem escrita, não precisa de root)
+O pacote de instalação continua em `/home/dev/prosopon_entregas/zenodo-botao/` (`aplicar.sh`,
+`zenodo-botao.patch` e `novos/`), para conferir o estado, reaplicar em outro servidor ou reverter.
+
+#### Conferir o estado (sem escrita, não precisa de root)
 
 ```bash
 /home/dev/prosopon_entregas/zenodo-botao/aplicar.sh --checar
 ```
 
-#### Ativar (uma vez, como root)
+Em servidor já aplicado, o script informa "Ja aplicado em /var/www/html/base (nada a fazer).".
+
+#### Reaplicar (por exemplo, em outro servidor; como root)
 
 ```bash
 sudo BASE=/var/www/html/base /home/dev/prosopon_entregas/zenodo-botao/aplicar.sh
@@ -359,9 +366,7 @@ copia os arquivos novos (`controllers/ExportaZenodoController.php`, `models/Expo
 `views/ExportaZenodo.php`) com o dono e a permissão de `controllers/CadastrosController.php`
 (legíveis pelo Apache), garante `docs/banco/PacoteZenodo.php` e `docs/banco/gerar-dump-zenodo.php`
 no site (copia do pacote se faltarem ou diferirem) e confere a sintaxe PHP, o XML e a leitura pelo
-Apache. Rodar de novo depois de aplicado não altera nada (informa "Ja aplicado"). Depois de aplicar,
-o repositório fica com alterações em `base/` que precisam ser commitadas e enviadas ao GitHub
-(seção 9.1).
+Apache. Rodar de novo depois de aplicado não altera nada (informa "Ja aplicado").
 
 Para reverter (restaura os arquivos do backup e remove os criados):
 
@@ -373,8 +378,9 @@ sudo BASE=/var/www/html/base /home/dev/prosopon_entregas/zenodo-botao/aplicar.sh
 #### Gerar o pacote pelo painel
 
 1. Entre com um usuário de nível -1 (administrador).
-2. Abra **Pacote Zenodo** no menu (ou o cartão **Pacote de dados para o Zenodo** em `/base/admin`).
-   Endereço: `/base/exportazenodo`.
+2. Abra **Pacote Zenodo**, último item de páginas do menu (antes dos grupos de tabelas), ou o cartão
+   **Pacote de dados para o Zenodo**, no fim da página `/base/admin`. Endereço:
+   `/base/exportazenodo`.
 3. Clique em **Gerar pacote e baixar .zip**. A geração leva alguns segundos, não altera o banco e não
    mostra nenhum segredo na tela. O envio é por POST com token CSRF.
 4. O `.zip` baixado contém: `estrutura-prosoponf.sql`, `prosoponf-dados-AAAAMMDD.sql.gz` (data do
@@ -407,14 +413,13 @@ administrador vê "Apenas o administrador pode gerar o pacote de dados.".
    (`https://github.com/ladhic-mast/prosopon`).
 8. Conferir tudo e clicar em **Publish**. **A publicação é irreversível**: um registro publicado não
    pode ser apagado, só substituído por uma nova versão.
-9. Copiar o DOI do depósito e registrá-lo no `README.md` do pacote, no `README.md` do repositório, na
-   página `sobre-como-citar.html` e nos checklists de `docs/VERSIONAMENTO.md` e
-   `docs/PUBLICACAO-GITHUB-ZENODO.md`. O DOI da base **ainda não existe** e não deve ser preenchido
-   antes de publicar.
+9. Copiar o DOI do depósito e registrá-lo no `README.md` do repositório, na página
+   `sobre-como-citar.html`, no `CITATION.cff` e nos checklists de `docs/VERSIONAMENTO.md` e
+   `docs/PUBLICACAO-GITHUB-ZENODO.md`. Em 28/12/2026 o DOI da base já foi publicado e registrado:
+   `10.5281/zenodo.25724951`.
 
-Antes de clicar em **Publish**, o MAST precisa decidir sobre os dados pessoais dos currículos Lattes
-no dump (`docs/PUBLICACAO-GITHUB-ZENODO.md`, seção 6.4). O passo a passo completo, com a conferência
-dos arquivos, está em `docs/PUBLICACAO-GITHUB-ZENODO.md`, seção 6.
+O passo a passo completo, com a conferência dos arquivos, está em
+`docs/PUBLICACAO-GITHUB-ZENODO.md`, seção 6.
 
 ## 5. Trilha de auditoria (`p_ge_audit`)
 
@@ -1025,7 +1030,7 @@ Resumo da ordem:
 3. criar a Release no GitHub com a etiqueta da versão (`vX.Y.Z`);
 4. confirmar no Zenodo o depósito gerado pela integração e o DOI novo;
 5. enviar manualmente ao Zenodo o dump do banco, a estrutura e o dicionário de campos, porque a
-   integração arquiva apenas o código — pelo botão do painel, depois de aplicado (seção 4.5), ou pelo
+   integração arquiva apenas o código — pelo botão do painel (seção 4.5), ou pelo
    script `docs/banco/gerar-dump-zenodo.php` (`docs/PUBLICACAO-GITHUB-ZENODO.md`, seção 6);
 6. atualizar `README.md` e `CITATION.cff` com o DOI, quando ele mudar.
 
@@ -1039,11 +1044,11 @@ Situação atual da publicação, conferida em 28/12/2026:
 | DOI de todas as versões | 10.5281/zenodo.25362711 |
 | DOI da versão v1.0.1 | 10.5281/zenodo.25390197 |
 | DOI da versão v1.0.0 | 10.5281/zenodo.25362712 |
-| DOI do conjunto de dados | ainda não existe (depósito de dados não publicado) |
+| DOI do conjunto de dados | 10.5281/zenodo.25724951 (base de 28/12/2026, publicada como nova versão do registro do código) |
 | Comunidade no Zenodo | `prosopon-mast` |
 | Licenças | MIT para o código; CC0 1.0 para os dados; CC BY 4.0 para textos, biografias e documentação |
 | Repositório privado interno | configurado em 28/12/2026 (`docs/VERSIONAMENTO.md`, seção 7) |
-| Botão do pacote de dados | pronto em `/home/dev/prosopon_entregas/zenodo-botao/`, ainda não aplicado (seção 4.5) |
+| Botão do pacote de dados | aplicado no servidor e testado no painel em 28/12/2026 (commit `917dd18`; seção 4.5) |
 
 Tabelas que **não** devem entrar em dump público: `p_ge_usuario`, `usuario`, `p_ge_audit` e, por
 precaução, `p_ge_config`.
@@ -1065,6 +1070,6 @@ o histórico do Git.
 | Preenchimento de `arquivoZenith` | nenhuma ata tinha o campo preenchido na última verificação; todas usavam o padrão histórico |
 | Renovação dos certificados | o procedimento de renovação depende da configuração do servidor do MAST |
 | Recebimento de dados no painel do Google Tag Manager | depende do MAST |
-| Botão "Pacote de dados para o Zenodo" | testado em sandbox, não aplicado nem testado logado como administrador em produção (seção 4.5) |
-| DOI do conjunto de dados | ainda não existe; só é criado ao clicar em **Publish** no Zenodo |
+| Botão "Pacote de dados para o Zenodo" | aplicado no servidor em 28/12/2026 e testado pelo responsável no painel; o `.zip` gerado em produção não foi comparado arquivo a arquivo com o pacote de 28/12/2026 gerado pela linha de comando (seção 4.5) |
+| DOI do conjunto de dados | 10.5281/zenodo.25724951, publicado em 28/12/2026 no mesmo registro do código |
 | Envio de e-mail do formulário de contato | testado pelo responsável em 17/12/2026; a senha de app da conta não aparece em nenhum documento nem no código versionado |

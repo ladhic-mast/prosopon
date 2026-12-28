@@ -42,7 +42,7 @@ manualmente, arquivo por arquivo.
 | 7 | Correções da reunião de 11/12/2026 (itens 7.1 a 7.9) | 11/12/2026 | Instaladas e testadas pelo responsável |
 | 8 | Ajustes de 17/12/2026 (contato via Gmail, GTM do MAST) | 17/12/2026 | Instalados |
 | 9 | Publicação GitHub e Zenodo | 17 e 18/12/2026 | Concluída (DOI 10.5281/zenodo.25362711) |
-| 10 | Pacote de dados para o Zenodo, repositório privado e botão no painel | 28/12/2026 | Pacote gerado e conferido, não enviado; repositório privado configurado; botão pronto, aguardando aplicação |
+| 10 | Pacote de dados para o Zenodo, repositório privado e botão no painel | 28/12/2026 | Pacote gerado, conferido e publicado no Zenodo (DOI 10.5281/zenodo.25724951); repositório privado configurado; botão aplicado e testado no painel |
 
 ---
 
@@ -91,10 +91,10 @@ Campos com `HtmlTag = PASSWORD` são mascarados na trilha de auditoria.
   teria de ser escrita à mão.
 - Permissões por nível conferidas em `base/src/userlevelsettings.php`: nível 1 "Edita" = 367 e nível 2
   "Consulta" = 360.
-- Os itens de segurança levantados na mesma frente (porta 3306 exposta, phpMyAdmin sem restrição de
-  origem, senhas em texto puro, credenciais literais no código, `ENVIRONMENT = "development"` em
-  produção) foram documentados e não corrigidos naquele momento; a maior parte foi tratada em
-  01/12/2026 (seção 6).
+- Os itens de segurança levantados na mesma frente (exposição da porta do banco, acesso ao phpMyAdmin
+  sem restrição de origem, senhas em texto puro, credenciais literais no código, ambiente de
+  desenvolvimento ligado em produção) foram documentados e não corrigidos naquele momento; a maior
+  parte foi tratada em 01/12/2026 (seção 6).
 
 ---
 
@@ -659,6 +659,7 @@ o código exato do container.
 | DOI de todas as versões | 10.5281/zenodo.25362711 |
 | DOI da versão v1.0.1 | 10.5281/zenodo.25390197 |
 | DOI da versão v1.0.0 | 10.5281/zenodo.25362712 |
+| DOI do conjunto de dados | 10.5281/zenodo.25724951 (base de 28/12/2026, no mesmo registro do código) |
 | Comunidade no Zenodo | `prosopon-mast` (https://zenodo.org/communities/prosopon-mast) |
 | Licenças | MIT para o código; CC0 1.0 para os dados; CC BY 4.0 para textos, biografias e documentação |
 | Autores | Juliana Marques da Silva (ORCID 0000-0002-1637-8505) e Alfredo Tolmasquim (ORCID 0000-0001-5970-502X) |
@@ -668,8 +669,9 @@ O passo a passo completo, incluindo como publicar uma nova versão, como trocar 
 autores, está em `docs/PUBLICACAO-GITHUB-ZENODO.md`. A regra de etiquetas está em
 `docs/VERSIONAMENTO.md`.
 
-**Conferido:** `git remote -v` mostra `origin` apontando para o repositório; `git tag -l` lista as cinco
-etiquetas; `git branch -a` mostra `main` e `remotes/origin/main`; os DOIs aparecem no `README.md` e no
+**Conferido:** `git remote -v` mostra `origin` apontando para o repositório; `git tag -l` lista as sete
+etiquetas (as cinco históricas `entrega-03` a `entrega-03-r4` e as releases `v1.0.0` e `v1.0.1`);
+`git branch -a` mostra `main` e `remotes/origin/main`; os DOIs aparecem no `README.md` e no
 `CITATION.cff`.
 
 **Limitação:** o dump do banco, a estrutura e o dicionário de campos não são enviados pela integração
@@ -682,10 +684,10 @@ em dump público.
 | Item | Situação |
 |---|---|
 | Geração do pacote | `docs/banco/gerar-dump-zenodo.php` (linha de comando) e `docs/banco/PacoteZenodo.php` (lógica única, sem cópia). Gera estrutura, dump sanitizado, dicionário de campos, contagem de linhas, `README.md` e `metadados-zenodo.json`, e confere o resultado no fim |
-| Pacote de 28/12/2026 | Gerado e conferido em `/home/dev/prosopon_entregas/zenodo-dados/`: 33 tabelas, 38 views, 245.339 linhas, 0 ocorrências das tabelas excluídas e de `tokenCaptchar`. **Não enviado ao Zenodo**; o DOI da base ainda não existe |
+| Pacote de 28/12/2026 | Gerado e conferido em `/home/dev/prosopon_entregas/zenodo-dados/`: 33 tabelas, 38 views, 245.339 linhas, 0 ocorrências das tabelas excluídas e de `tokenCaptchar`. **Publicado no Zenodo em 28/12/2026** como nova versão do registro do código (DOI 10.5281/zenodo.25724951, arquivo `prosopon-dados-20261228.zip`); o arquivo baixado do Zenodo foi conferido: 0 `INSERT` das tabelas excluídas |
 | Repositório privado interno | Configurado em 28/12/2026: ramo `codigo` com o código público e ramo `backup-completo` com segredos, configuração do servidor, dump completo do banco e anexos, cifrados com GPG (AES256). Sincronização por `/home/dev/prosopon-privado/sync.sh`; a chave de cifragem fica fora do repositório e precisa ser guardada fora do servidor (`docs/VERSIONAMENTO.md`, seção 7) |
-| Botão no painel | "Pacote Zenodo" (`/base/exportazenodo`), só para administrador, envio por POST com token CSRF; gera o mesmo pacote em `.zip`. Testado em sandbox (geração idêntica ao pacote de 28/12/2026; sem login, redireciona para `/login`). **Ainda não aplicado no servidor**: pacote em `/home/dev/prosopon_entregas/zenodo-botao/aplicar.sh` (`docs/03-manual-de-administracao.md`, seção 4.5) |
-| Menções a contas de banco | Removidas dos arquivos atuais da documentação. O histórico público e as releases v1.0.0 e v1.0.1 no Zenodo ainda contêm as menções antigas; a solução é trocar as senhas pendentes |
+| Botão no painel | "Pacote Zenodo" (`/base/exportazenodo`), último item de páginas do menu (antes dos grupos de tabelas) e cartão no fim da página Admin, só para administrador, envio por POST com token CSRF; gera o mesmo pacote em `.zip`. Testado em sandbox (geração idêntica ao pacote de 28/12/2026; sem login, redireciona para `/login`). **Aplicado no servidor em 28/12/2026** e testado pelo responsável no painel; o código está no repositório (commit `917dd18`, ramificação `main`). O pacote de instalação continua em `/home/dev/prosopon_entregas/zenodo-botao/aplicar.sh` para reaplicar ou reverter (`docs/03-manual-de-administracao.md`, seção 4.5) |
+| Menções a contas de banco | Removidas dos arquivos atuais da documentação. As versões já arquivadas (histórico público e releases v1.0.0 e v1.0.1 no Zenodo) permanecem como foram publicadas; as credenciais ainda pendentes de troca estão listadas no documento interno da instituição |
 
 ---
 
@@ -708,7 +710,8 @@ em dump público.
 | Correções de 11/12/2026 | Itens 7.1 a 7.9 testados em navegador pelo responsável |
 | Contato pelo Gmail | Envio testado pelo responsável em 17/12/2026 |
 | Tag GTM | `GTM-KP3523BH` em 13 arquivos, duas ocorrências cada, e nenhuma ocorrência da tag anterior, em 18/12/2026 |
-| Publicação | `origin` configurado, ramificação `main`, cinco etiquetas e os DOIs no `README.md` e no `CITATION.cff` |
+| Publicação | `origin` configurado, ramificação `main`, sete etiquetas e os DOIs no `README.md` e no `CITATION.cff` |
+| Botão "Pacote Zenodo" | aplicado no servidor em 28/12/2026 (commit `917dd18`, enviado ao `origin`); testado pelo responsável no painel, que gerou o pacote pelo botão |
 
 ### Não testado ou não confirmado
 
@@ -724,6 +727,7 @@ em dump público.
 | Relatório da auditoria de credenciais | Guardado fora do site e fora do Git (documento interno da instituição); conteúdo não lido |
 | Senhas ainda a trocar | Depende do MAST (lista no documento interno da instituição) |
 | Dump do banco no Zenodo | Envio manual, não realizado pela integração |
+| Conteúdo do `.zip` gerado pelo botão em produção | O botão foi testado pelo responsável no painel; o `.zip` gerado em produção não foi comparado arquivo a arquivo com o pacote de 28/12/2026 gerado pela linha de comando |
 
 ---
 
