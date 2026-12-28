@@ -341,39 +341,34 @@ no repositório (commit `917dd18`, ramificação `main`, enviado ao `origin`). A
 foi testado em sandbox (a geração produziu um pacote idêntico ao de 28/12/2026 e, sem login, a página
 redireciona para `/login`).
 
-O pacote de instalação continua em `/home/dev/prosopon_entregas/zenodo-botao/` (`aplicar.sh`,
-`zenodo-botao.patch` e `novos/`), para conferir o estado, reaplicar em outro servidor ou reverter.
+O pacote de instalação (`aplicar.sh`, `zenodo-botao.patch` e `novos/`) foi removido do servidor em
+28/12/2026, na limpeza das pastas de entrega; ele está preservado no arquivo cifrado do repositório
+privado (`docs-originais/arquivo-removido-20261228.tar.xz.gpg`, ramo `backup-completo`). O código
+aplicado está no repositório público (commit `917dd18`, ramificação `main`), que é a referência para
+conferir o estado ou reaplicar em outro servidor.
 
-#### Conferir o estado (sem escrita, não precisa de root)
+#### Conferir o estado
 
-```bash
-/home/dev/prosopon_entregas/zenodo-botao/aplicar.sh --checar
-```
+No servidor aplicado, os arquivos estão no site: `base/controllers/ExportaZenodoController.php`,
+`base/models/ExportaZenodo.php`, `base/views/ExportaZenodo.php`, `docs/banco/PacoteZenodo.php` e
+`docs/banco/gerar-dump-zenodo.php`; o código aplicado é o do commit `917dd18` (ou posterior) do
+repositório público.
 
-Em servidor já aplicado, o script informa "Ja aplicado em /var/www/html/base (nada a fazer).".
+#### Reaplicar em outro servidor
 
-#### Reaplicar (por exemplo, em outro servidor; como root)
+Partir do código do repositório (commit `917dd18` ou posterior). Arquivos novos:
+`controllers/ExportaZenodoController.php`, `models/ExportaZenodo.php`, `views/ExportaZenodo.php`,
+`docs/banco/PacoteZenodo.php` e `docs/banco/gerar-dump-zenodo.php`. Alterações:
+`src/routes.php`, `src/definitions.php`, `src/userlevelsettings.php`, `views/menu.php`,
+`views/Admin.php` e `lang/portuguese-prosopon.xml`. Os arquivos novos devem ficar com o dono e a
+permissão de `controllers/CadastrosController.php` (legíveis pelo Apache). O `aplicar.sh` do pacote
+antigo (no arquivo cifrado do repositório privado) fazia isso automaticamente: backup em
+`/var/backups/prosopon/zenodo-botao_<data>_<hora>/` (espelhando `base/` e `docs/`), patch, cópia dos
+arquivos novos e conferência da sintaxe PHP, do XML e da leitura pelo Apache.
 
-```bash
-sudo BASE=/var/www/html/base /home/dev/prosopon_entregas/zenodo-botao/aplicar.sh
-```
-
-O script confere os arquivos de origem, faz backup dos arquivos editados em
-`/var/backups/prosopon/zenodo-botao_<data>_<hora>/` (espelhando o site: `base/` e `docs/`), testa o
-patch (`--dry-run`), aplica o patch em `src/routes.php`, `src/definitions.php`,
-`src/userlevelsettings.php`, `views/menu.php`, `views/Admin.php` e `lang/portuguese-prosopon.xml`,
-copia os arquivos novos (`controllers/ExportaZenodoController.php`, `models/ExportaZenodo.php`,
-`views/ExportaZenodo.php`) com o dono e a permissão de `controllers/CadastrosController.php`
-(legíveis pelo Apache), garante `docs/banco/PacoteZenodo.php` e `docs/banco/gerar-dump-zenodo.php`
-no site (copia do pacote se faltarem ou diferirem) e confere a sintaxe PHP, o XML e a leitura pelo
-Apache. Rodar de novo depois de aplicado não altera nada (informa "Ja aplicado").
-
-Para reverter (restaura os arquivos do backup e remove os criados):
-
-```bash
-sudo BASE=/var/www/html/base /home/dev/prosopon_entregas/zenodo-botao/aplicar.sh --reverter \
-     BACKUP=/var/backups/prosopon/zenodo-botao_<data>_<hora>
-```
+Para reverter, restaurar os arquivos do backup feito na aplicação (em
+`/var/backups/prosopon/zenodo-botao_<data>_<hora>/`, se existir) ou voltar ao commit anterior à
+aplicação (`git checkout 917dd18^ -- base docs`).
 
 #### Gerar o pacote pelo painel
 

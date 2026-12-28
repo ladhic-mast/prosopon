@@ -144,8 +144,8 @@ editou. O pacote já exclui ou limpa tudo isso e confere o resultado no fim.
 
 ```bash
 cd /var/www/html
-mkdir -p /home/dev/prosopon_entregas/zenodo-dados
-php docs/banco/gerar-dump-zenodo.php /home/dev/prosopon_entregas/zenodo-dados
+mkdir -p ~/zenodo-dados
+php docs/banco/gerar-dump-zenodo.php ~/zenodo-dados
 ```
 
 - A pasta de saída precisa ficar **fora** do repositório (o script recusa pasta dentro de `/var/www/html`),
@@ -164,7 +164,7 @@ php docs/banco/gerar-dump-zenodo.php /home/dev/prosopon_entregas/zenodo-dados
 ### 6.2 Conferir antes de enviar
 
 ```bash
-cd /home/dev/prosopon_entregas/zenodo-dados
+cd ~/zenodo-dados
 gzip -t prosoponf-dados-*.sql.gz
 zcat prosoponf-dados-*.sql.gz | grep -c "INSERT INTO \`p_ge_usuario\`\|INSERT INTO \`usuario\`\|INSERT INTO \`p_ge_audit\`\|INSERT INTO \`p_ge_config\`"   # deve dar 0
 zcat prosoponf-dados-*.sql.gz | grep -c "tokenCaptchar"   # deve dar 0
@@ -300,11 +300,11 @@ funcionalidades novas ou entrega nova e `v1.0.1` para correções. Não se criam
 - [x] Integração GitHub-Zenodo ativada para o repositório (releases v1.0.0 e v1.0.1 arquivadas pela integração)
 - [x] Release v1.0.1 criada (DOI da versão 10.5281/zenodo.25390197, 18/12/2026);
 - [x] Release v1.0.0 criada; DOI conceito 10.5281/zenodo.25362711, DOI da versão 10.5281/zenodo.25362712
-- [x] Dump, estrutura e dicionário gerados e conferidos (28/12/2026; pacote em `/home/dev/prosopon_entregas/zenodo-dados/`, script `docs/banco/gerar-dump-zenodo.php`)
+- [x] Dump, estrutura e dicionário gerados e conferidos (28/12/2026; script `docs/banco/gerar-dump-zenodo.php`; a cópia local foi removida em 28/12/2026 e pode ser regerada pelo script ou pelo botão do painel)
 - [x] Dump, estrutura e dicionário enviados ao Zenodo em 28/12/2026 (registro próprio da base, tipo Dataset; DOI de todas as versões 10.5281/zenodo.25725746, versão v1.0.1 10.5281/zenodo.25725747)
 - [x] Repositório privado interno configurado em 28/12/2026 (seção 11)
 - [ ] Chave de cifragem do repositório privado copiada para fora do servidor (fica no servidor, fora de qualquer repositório; o caminho está no guia interno do repositório privado)
-- [x] Botão "Pacote de dados para o Zenodo" aplicado no servidor e testado no painel em 28/12/2026 (commit `917dd18`; pacote de instalação em `/home/dev/prosopon_entregas/zenodo-botao/aplicar.sh`)
+- [x] Botão "Pacote de dados para o Zenodo" aplicado no servidor e testado no painel em 28/12/2026 (commit `917dd18`; o pacote de instalação foi removido do servidor em 28/12/2026 e está preservado no arquivo cifrado do repositório privado)
 - [x] Comunidade `prosopon-mast` criada no Zenodo (17/12/2026)
 - [x] Registro v1.0.0 enviado à comunidade `prosopon-mast` (18/12/2026); v1.0.1 entrou automaticamente
 - [x] DOI registrado no README e no `CITATION.cff` (18/12/2026)

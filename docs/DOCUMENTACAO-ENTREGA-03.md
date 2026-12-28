@@ -385,7 +385,7 @@ As alterações de banco desta seção estão no bloco SQL acima e foram executa
 
 | Item | Situação |
 |---|---|
-| Pacote de dados para o Zenodo | Gerado e conferido em 28/12/2026 em `/home/dev/prosopon_entregas/zenodo-dados/`: 33 tabelas, 38 views, 245.339 linhas, 0 ocorrências das tabelas excluídas e de `tokenCaptchar`. **Publicado no Zenodo em 28/12/2026** em registro próprio (tipo Dataset): DOI de todas as versões 10.5281/zenodo.25725746; versão v1.0.1 10.5281/zenodo.25725747 (`prosopon-dados-20261228.zip`) |
+| Pacote de dados para o Zenodo | Gerado e conferido em 28/12/2026 em pasta temporária fora do repositório (a cópia local foi removida em 28/12/2026; pode ser regerada pelo script `docs/banco/gerar-dump-zenodo.php` ou pelo botão do painel): 33 tabelas, 38 views, 245.339 linhas, 0 ocorrências das tabelas excluídas e de `tokenCaptchar`. **Publicado no Zenodo em 28/12/2026** em registro próprio (tipo Dataset): DOI de todas as versões 10.5281/zenodo.25725746; versão v1.0.1 10.5281/zenodo.25725747 (`prosopon-dados-20261228.zip`) |
 | Geração do pacote | `docs/banco/gerar-dump-zenodo.php` (linha de comando) e `docs/banco/PacoteZenodo.php` (lógica única, a mesma do botão do painel) |
 | Botão no painel | **Pacote Zenodo** (`/base/exportazenodo`), último item de páginas do menu (antes dos grupos de tabelas) e cartão no fim da página Admin, só para o administrador; gera o mesmo pacote em `.zip`. Aplicado no servidor e testado pelo responsável em 28/12/2026 (commit `917dd18`) |
 | Repositório privado interno | Configurado em 28/12/2026: ramo `codigo` com o código público e ramo `backup-completo` com o material de recuperação cifrado (`docs/VERSIONAMENTO.md`, seção 7) |

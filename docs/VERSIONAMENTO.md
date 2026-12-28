@@ -129,8 +129,8 @@ script exclui ou limpa tudo isso e confere o pacote no fim.
 
    ```bash
    cd /var/www/html
-   mkdir -p /home/dev/prosopon_entregas/zenodo-dados
-   php docs/banco/gerar-dump-zenodo.php /home/dev/prosopon_entregas/zenodo-dados
+   mkdir -p ~/zenodo-dados
+   php docs/banco/gerar-dump-zenodo.php ~/zenodo-dados
    ```
 
    O script roda só em linha de comando, lê a senha de `base/src/segredos.php` (chave
@@ -153,15 +153,16 @@ script exclui ou limpa tudo isso e confere o pacote no fim.
 3. Conferir antes de publicar:
 
    ```bash
-   cd /home/dev/prosopon_entregas/zenodo-dados
+   cd ~/zenodo-dados
    gzip -t prosoponf-dados-*.sql.gz
    zcat prosoponf-dados-*.sql.gz | grep -c "INSERT INTO \`p_ge_usuario\`\|INSERT INTO \`usuario\`\|INSERT INTO \`p_ge_audit\`\|INSERT INTO \`p_ge_config\`"   # 0
    zcat prosoponf-dados-*.sql.gz | grep -c "tokenCaptchar"   # 0
    ```
 
    Em 28/12/2026 o pacote foi gerado e conferido (33 tabelas, 38 views, 245.339 linhas; 0 ocorrências
-   das exclusões acima) e está em `/home/dev/prosopon_entregas/zenodo-dados/`, com `README.md`,
-   `metadados-zenodo.json` e `PASSOS-ZENODO.md`. **Publicado no Zenodo em 28/12/2026** em
+   das exclusões acima), com `README.md`, `metadados-zenodo.json` e `PASSOS-ZENODO.md`; a cópia local
+   foi removida na limpeza de 28/12/2026 e o pacote pode ser regerado pelo script ou pelo botão do
+   painel. **Publicado no Zenodo em 28/12/2026** em
    registro próprio (tipo Dataset): DOI de todas as versões 10.5281/zenodo.25725746, versão v1.0.1
    10.5281/zenodo.25725747.
 
@@ -196,13 +197,13 @@ script exclui ou limpa tudo isso e confere o pacote no fim.
 - [x] Release `v1.0.1` (textos de Direitos de uso e Como citar; licenças) arquivada no Zenodo (versão 10.5281/zenodo.25390197, 18/12/2026)
 - [x] DOI registrado no `README.md` e no `CITATION.cff`
 - [ ] credenciais do servidor e do banco conferidas e guardadas em cofre de senhas
-- [x] estrutura do banco, dump sanitizado e dicionário de campos gerados e conferidos (28/12/2026; script `docs/banco/gerar-dump-zenodo.php`; pacote em `/home/dev/prosopon_entregas/zenodo-dados/`)
+- [x] estrutura do banco, dump sanitizado e dicionário de campos gerados e conferidos (28/12/2026; script `docs/banco/gerar-dump-zenodo.php`; a cópia local foi removida em 28/12/2026 e pode ser regerada pelo script ou pelo botão do painel)
 - [x] dump de dados enviado ao Zenodo em 28/12/2026 (registro próprio da base, tipo Dataset; DOI de todas as versões 10.5281/zenodo.25725746, versão v1.0.1 10.5281/zenodo.25725747)
 - [x] registro `v1.0.0` enviado à comunidade `prosopon-mast` (18/12/2026); `v1.0.1` entrou automaticamente
 - [x] DOI na página "Como citar" do site (18/12/2026)
 - [x] repositório privado interno configurado em 28/12/2026 (seção 7): ramos `codigo` e `backup-completo`
 - [ ] chave de cifragem do repositório privado copiada para fora do servidor (fica no servidor, fora de qualquer repositório; o caminho está no guia interno do repositório privado)
-- [x] botão "Pacote de dados para o Zenodo" aplicado no servidor e testado no painel em 28/12/2026 (commit `917dd18`; pacote de instalação em `/home/dev/prosopon_entregas/zenodo-botao/aplicar.sh`)
+- [x] botão "Pacote de dados para o Zenodo" aplicado no servidor e testado no painel em 28/12/2026 (commit `917dd18`; o pacote de instalação foi removido do servidor em 28/12/2026 e está preservado no arquivo cifrado do repositório privado)
 - [ ] privilégios do usuário de banco da aplicação (`prosopon`) revistos e reduzidos ao necessário
 
 Para o checklist completo da publicação, ver `docs/PUBLICACAO-GITHUB-ZENODO.md`, seção 10.
